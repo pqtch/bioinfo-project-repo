@@ -2,51 +2,26 @@
 #!/bin/bash
 set -euo pipefail
 
-# Required software:
-# - Conda
-# - BLAST+ (blastn and makeblastdb)
-# - NCBI Datasets CLI (datasets)
-# - unzip
-#
-# To create the Conda environment:
-# conda create -n phylo-tools -c conda-forge -c bioconda blast ncbi-datasets-cli -y
-#
-# Activate the environment:
-# conda activate phylo-tools
+# Required software: BLAST+ and NCBI Datasets CLI
+# Install with:
+# conda install -c conda-forge -c bioconda blast ncbi-datasets-cli -y
 
-# Check that required programs are available.
-for program in blastn makeblastdb datasets unzip; do
-    if ! command -v "$program" >/dev/null 2>&1; then
-        echo "Error: $program is not installed or not available in PATH."
-        echo "Please install the required dependencies and activate your Conda environment."
-        exit 1
-    fi
-done
-
-BASE="$HOME/bioinformatics"
-INPUT="$BASE/input/bioinformatics-project-data"
-DATABASE="$BASE/blast/database"
-RESULTS="$HOME/bioinfo-project-repo/results/sequence_identification_and_alignment/blast"
+REPO="$HOME/bioinfo-project-repo"
+INPUT="$REPO/data/raw"
+DATABASE="$HOME/bioinformatics/blast/database"
+RESULTS="$REPO/results/sequence_identification_and_alignment/blast"
 
 CDS="$DATABASE/mouse_GRCm39/ncbi_dataset/data/GCF_000001635.27/cds_from_genomic.fna"
 DB="$DATABASE/mouse_cds_db"
 
-# Check that input files exist.
-if [ ! -d "$INPUT" ]; then
-    echo "Error: Input directory not found: $INPUT"
-    exit 1
-fi
-
 mkdir -p "$DATABASE" "$RESULTS"
 
-# Download and extract the mouse CDS reference.
+# Download and extract the mouse CDS reference if needed.
 if [ ! -f "$CDS" ]; then
     cd "$DATABASE"
-    if [ ! -f mouse_GRCm39_cds.zip ]; then
-        datasets download genome accession GCF_000001635.27 \
-            --include cds \
-            --filename mouse_GRCm39_cds.zip
-    fi
+    datasets download genome accession GCF_000001635.27 \
+        --include cds \
+        --filename mouse_GRCm39_cds.zip
     unzip -o mouse_GRCm39_cds.zip -d mouse_GRCm39
 fi
 
@@ -73,5 +48,3 @@ for i in {51..60}; do
 
     echo "Finished locus ${i}"
 done
-
-echo "BLAST analysis complete."
