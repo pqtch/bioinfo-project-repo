@@ -1,15 +1,17 @@
+
 #!/bin/bash
 set -euo pipefail
 
-# Run after activating the phylo-tools conda environment.
+# Required software: MAFFT
+# Install with: conda install -c conda-forge -c bioconda mafft -y
 
-INPUT="$HOME/bioinformatics/input/bioinformatics-project-data"
-OUTPUT="$HOME/bioinfo-project-repo/results/sequence_identification_and_alignment/alignments"
+REPO="$HOME/bioinfo-project-repo"
+INPUT="$REPO/data/raw"
+OUTPUT="$REPO/results/sequence_identification_and_alignment/alignments"
 
 mkdir -p "$OUTPUT"
 
-command -v mafft >/dev/null
-
+# Align each locus independently.
 for i in {51..60}; do
     mafft --auto \
         "$INPUT/locus_${i}.fasta" \
@@ -17,5 +19,3 @@ for i in {51..60}; do
 
     echo "Finished locus ${i}"
 done
-
-echo "MAFFT alignment complete."
