@@ -1,0 +1,10 @@
+Query= Monodelphis_domestica	NC_000070.7_cds_XP_011238862.1_22966 [gene=Csmd2] [db_xref=GeneID...  9095    0.0   
+Query= Tursiops_truncatus	NC_000070.7_cds_NP_001268884.1_22967 [gene=Csmd2] [db_xref=CCDS:C...  7772    0.0   
+Query= Ornithorhynchus_anatinus	NC_000070.7_cds_NP_001268884.1_22967 [gene=Csmd2] [db_xref=CCDS:C...  7265    0.0   
+Query= Pongo_abelii	NC_000070.7_cds_NP_001268884.1_22967 [gene=Csmd2] [db_xref=CCDS:C...  13047   0.0   
+Query= Canis_familiaris	NC_000070.7_cds_NP_001268884.1_22967 [gene=Csmd2] [db_xref=CCDS:C...  7957    0.0   
+Query= Myotis_brandtii	NC_000070.7_cds_XP_011238862.1_22966 [gene=Csmd2] [db_xref=GeneID...  11971   0.0   
+Query= Mus_musculus	NC_000070.7_cds_NP_001268884.1_22967 [gene=Csmd2] [db_xref=CCDS:C...  19174   0.0   
+Query= Loxodonta_africana	NC_000070.7_cds_NP_001268884.1_22967 [gene=Csmd2] [db_xref=CCDS:C...  10844   0.0   
+Query= Dasypus_novemcinctus	NC_000070.7_cds_NP_001268884.1_22967 [gene=Csmd2] [db_xref=CCDS:C...  10534   0.0   
+Query= Tupaia_belangeri	NC_000070.7_cds_XP_036020091.1_22968 [gene=Csmd2] [db_xref=GeneID...  2846    0.0  

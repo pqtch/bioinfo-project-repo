@@ -1,0 +1,10 @@
+Query= Pongo_abelii	NC_000074.7_cds_NP_034061.2_44906 [gene=Col4a1] [db_xref=CCDS:CCD...  2439    0.0   
+Query= Tursiops_truncatus	NC_000074.7_cds_NP_034061.2_44906 [gene=Col4a1] [db_xref=CCDS:CCD...  4612    0.0   
+Query= Loxodonta_africana	NC_000074.7_cds_NP_034061.2_44906 [gene=Col4a1] [db_xref=CCDS:CCD...  4010    0.0   
+Query= Canis_familiaris	NC_000074.7_cds_NP_034061.2_44906 [gene=Col4a1] [db_xref=CCDS:CCD...  3956    0.0   
+Query= Dasypus_novemcinctus	NC_000074.7_cds_NP_034061.2_44906 [gene=Col4a1] [db_xref=CCDS:CCD...  4902    0.0   
+Query= Monodelphis_domestica	NC_000074.7_cds_NP_034061.2_44906 [gene=Col4a1] [db_xref=CCDS:CCD...  3419    0.0   
+Query= Tupaia_belangeri	NC_000074.7_cds_NP_034061.2_44906 [gene=Col4a1] [db_xref=CCDS:CCD...  1021    0.0   
+Query= Mus_musculus	NC_000074.7_cds_NP_034061.2_44906 [gene=Col4a1] [db_xref=CCDS:CCD...  9015    0.0   
+Query= Myotis_brandtii	NC_000074.7_cds_NP_034061.2_44906 [gene=Col4a1] [db_xref=CCDS:CCD...  4829    0.0   
+Query= Ornithorhynchus_anatinus	NC_000074.7_cds_NP_034061.2_44906 [gene=Col4a1] [db_xref=CCDS:CCD...  1737    0.0   

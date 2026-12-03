@@ -1,0 +1,10 @@
+Query= Dasypus_novemcinctus	NC_000086.8_cds_NP_062528.2_94044 [gene=Cacna1f] [db_xref=CCDS:CC...  3799    0.0  
+Query= Loxodonta_africana	NC_000086.8_cds_NP_062528.2_94044 [gene=Cacna1f] [db_xref=CCDS:CC...  3866    0.0  
+Query= Monodelphis_domestica	NC_000086.8_cds_NP_062528.2_94044 [gene=Cacna1f] [db_xref=CCDS:CC...  1197    0.0   
+Query= Canis_familiaris	NC_000086.8_cds_NP_062528.2_94044 [gene=Cacna1f] [db_xref=CCDS:CC...  6919    0.0  
+Query= Tupaia_belangeri	NC_000086.8_cds_NP_062528.2_94044 [gene=Cacna1f] [db_xref=CCDS:CC...  3740    0.0  
+Query= Myotis_brandtii	NC_000086.8_cds_NP_062528.2_94044 [gene=Cacna1f] [db_xref=CCDS:CC...  7175    0.0  
+Query= Mus_musculus	NC_000086.8_cds_NP_062528.2_94044 [gene=Cacna1f] [db_xref=CCDS:CC...  10617   0.0  
+Query= Tursiops_truncatus	NC_000086.8_cds_NP_062528.2_94044 [gene=Cacna1f] [db_xref=CCDS:CC...  2368    0.0  
+Query= Pongo_abelii	NC_000086.8_cds_NP_062528.2_94044 [gene=Cacna1f] [db_xref=CCDS:CC...  3991    0.0  
+Query= Ornithorhynchus_anatinus	NC_000086.8_cds_NP_062528.2_94044 [gene=Cacna1f] [db_xref=CCDS:CC...  1416    0.0  

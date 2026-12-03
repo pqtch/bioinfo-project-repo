@@ -1,0 +1,10 @@
+Query= Canis_familiaris	NC_000075.7_cds_NP_083150.1_50189 [gene=Snx19] [db_xref=CCDS:CCDS...  2702    0.0  
+Query= Tursiops_truncatus	NC_000075.7_cds_NP_083150.1_50189 [gene=Snx19] [db_xref=CCDS:CCDS...  2744    0.0  
+Query= Loxodonta_africana	NC_000075.7_cds_NP_083150.1_50189 [gene=Snx19] [db_xref=CCDS:CCDS...  2850    0.0  
+Query= Monodelphis_domestica	NC_000075.7_cds_XP_006509969.1_50191 [gene=Snx19] [db_xref=GeneID...  1295    0.0  
+Query= Myotis_brandtii	NC_000075.7_cds_NP_083150.1_50189 [gene=Snx19] [db_xref=CCDS:CCDS...  2283    0.0  
+Query= Dasypus_novemcinctus	NC_000075.7_cds_NP_083150.1_50189 [gene=Snx19] [db_xref=CCDS:CCDS...  2585    0.0  
+Query= Pongo_abelii	NC_000075.7_cds_NP_083150.1_50189 [gene=Snx19] [db_xref=CCDS:CCDS...  3023    0.0  
+Query= Tupaia_belangeri	NC_000075.7_cds_NP_083150.1_50189 [gene=Snx19] [db_xref=CCDS:CCDS...  1137    0.0  
+Query= Mus_musculus	NC_000075.7_cds_NP_083150.1_50189 [gene=Snx19] [db_xref=CCDS:CCDS...  5395    0.0  
+Query= Ornithorhynchus_anatinus	NC_000075.7_cds_XP_006509969.1_50191 [gene=Snx19] [db_xref=GeneID...  399     8e-110

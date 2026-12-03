@@ -1,0 +1,10 @@
+Query= Tupaia_belangeri	NC_000068.8_cds_XP_036014173.1_11569 [gene=Fbn1] [db_xref=GeneID:...  3808    0.0  
+Query= Monodelphis_domestica	NC_000068.8_cds_XP_006498810.1_11568 [gene=Fbn1] [db_xref=GeneID:...  8697    0.0  
+Query= Myotis_brandtii	NC_000068.8_cds_XP_006498810.1_11568 [gene=Fbn1] [db_xref=GeneID:...  9720    0.0  
+Query= Canis_familiaris	NC_000068.8_cds_XP_006498810.1_11568 [gene=Fbn1] [db_xref=GeneID:...  10964   0.0  
+Query= Pongo_abelii	NC_000068.8_cds_XP_006498810.1_11568 [gene=Fbn1] [db_xref=GeneID:...  11235   0.0  
+Query= Mus_musculus	NC_000068.8_cds_XP_006498810.1_11568 [gene=Fbn1] [db_xref=GeneID:...  15544   0.0  
+Query= Tursiops_truncatus	NC_000068.8_cds_XP_006498810.1_11568 [gene=Fbn1] [db_xref=GeneID:...  2806    0.0  
+Query= Loxodonta_africana	NC_000068.8_cds_XP_006498810.1_11568 [gene=Fbn1] [db_xref=GeneID:...  10769   0.0  
+Query= Dasypus_novemcinctus	NC_000068.8_cds_XP_006498810.1_11568 [gene=Fbn1] [db_xref=GeneID:...  10672   0.0  
+Query= Ornithorhynchus_anatinus	NC_000068.8_cds_XP_006498810.1_11568 [gene=Fbn1] [db_xref=GeneID:...  1599    0.0  

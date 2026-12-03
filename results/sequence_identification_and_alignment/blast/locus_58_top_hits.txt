@@ -1,0 +1,10 @@
+Query= Loxodonta_africana	NC_000067.7_cds_XP_017168108.1_4494 [gene=Cacna1e] [db_xref=GeneI...  4074    0.0  
+Query= Myotis_brandtii	NC_000067.7_cds_XP_017168108.1_4494 [gene=Cacna1e] [db_xref=GeneI...  4639    0.0  
+Query= Tupaia_belangeri	NC_000067.7_cds_XP_017168284.1_4487 [gene=Cacna1e] [db_xref=GeneI...  5259    0.0  
+Query= Dasypus_novemcinctus	NC_000067.7_cds_XP_017168108.1_4494 [gene=Cacna1e] [db_xref=GeneI...  9323    0.0  
+Query= Canis_familiaris	NC_000067.7_cds_XP_017168108.1_4494 [gene=Cacna1e] [db_xref=GeneI...  9082    0.0  
+Query= Monodelphis_domestica	NC_000067.7_cds_NP_033912.2_4503 [gene=Cacna1e] [db_xref=CCDS:CCD...  4125    0.0  
+Query= Ornithorhynchus_anatinus	NC_000067.7_cds_XP_017168108.1_4494 [gene=Cacna1e] [db_xref=GeneI...  4242    0.0  
+Query= Mus_musculus	NC_000067.7_cds_NP_033912.2_4503 [gene=Cacna1e] [db_xref=CCDS:CCD...  12250   0.0  
+Query= Pongo_abelii	NC_000067.7_cds_XP_006529168.1_4507 [gene=Cacna1e] [db_xref=GeneI...  6783    0.0  
+Query= Tursiops_truncatus	NC_000067.7_cds_XP_017168108.1_4494 [gene=Cacna1e] [db_xref=GeneI...  4642    0.0  

@@ -1,0 +1,10 @@
+Query= Mus_musculus	NC_000068.8_cds_NP_932150.2_7609 [gene=Setx] [db_xref=CCDS:CCDS38...  6394    0.0  
+Query= Canis_familiaris	NC_000068.8_cds_NP_932150.2_7609 [gene=Setx] [db_xref=CCDS:CCDS38...  6374    0.0  
+Query= Monodelphis_domestica	NC_000068.8_cds_NP_932150.2_7609 [gene=Setx] [db_xref=CCDS:CCDS38...  1759    0.0  
+Query= Dasypus_novemcinctus	NC_000068.8_cds_NP_932150.2_7609 [gene=Setx] [db_xref=CCDS:CCDS38...  6670    0.0  
+Query= Loxodonta_africana	NC_000068.8_cds_NP_932150.2_7609 [gene=Setx] [db_xref=CCDS:CCDS38...  3489    0.0  
+Query= Tursiops_truncatus	NC_000068.8_cds_NP_932150.2_7609 [gene=Setx] [db_xref=CCDS:CCDS38...  3279    0.0  
+Query= Tupaia_belangeri	NC_000068.8_cds_NP_932150.2_7609 [gene=Setx] [db_xref=CCDS:CCDS38...  1200    0.0  
+Query= Myotis_brandtii	NC_000068.8_cds_NP_932150.2_7609 [gene=Setx] [db_xref=CCDS:CCDS38...  5123    0.0  
+Query= Pongo_abelii	NC_000068.8_cds_NP_932150.2_7609 [gene=Setx] [db_xref=CCDS:CCDS38...  6846    0.0  
+Query= Ornithorhynchus_anatinus	NC_000068.8_cds_NP_932150.2_7609 [gene=Setx] [db_xref=CCDS:CCDS38...  490     4e-137
