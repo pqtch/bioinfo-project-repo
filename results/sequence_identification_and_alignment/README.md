@@ -2,7 +2,7 @@
 
 ## Overview
 
-This directory contains the results of sequence identification and multiple sequence alignment for ten nucleotide loci (loci 51–60) across ten mammalian species. These analyses prepare the sequences for downstream phylogenetic analyses.
+This directory contains the results of sequence identification and multiple sequence alignment for ten nucleotide loci (loci 51–60) across ten mammalian species. 
 
 ## Species
 
