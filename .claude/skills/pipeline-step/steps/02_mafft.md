@@ -5,11 +5,11 @@
 
 **Reads:** `data/raw/*.fasta`.
 
-**Method.** `mafft --auto <locus>.fasta > results/02_mafft/<locus>_aligned.fasta`, one alignment per locus (class 25 tutorial).
+**Method.** L-INS-i (`--localpair --maxiterate 1000`) on every locus, one alignment per locus. The class 25 tutorial used `--auto`, but `--auto` picks by data size: on ten-species loci of about 1,000 to 10,000 sites it chose L-INS-i for the short ones and FFT-NS-i or FFT-NS-2 for the long ones, so loci were aligned by different methods. Forcing L-INS-i keeps one method for all.
 
-**Options to explain.** `--auto` (MAFFT picks the strategy by data size; for ten sequences it picks an accurate iterative one such as L-INS-i); `--maxiterate`, `--localpair`/`--globalpair` as the alternatives; `--thread`.
+**Options to explain.** `--localpair --maxiterate 1000` (L-INS-i: local pairwise alignment plus iterative refinement); `--auto` and why it is not used; `--globalpair` (G-INS-i) as the alternative for sequences alike along their whole length; `--thread`.
 
-**Outputs.** `<locus>_aligned.fasta`; `alignment_lengths.tsv` (`locus`, `sites`), measured by the script from the aligned file (length of the first sequence), not typed in.
+**Outputs.** `<locus>_aligned.fasta`; `<locus>_mafft.log` (MAFFT's progress report); `strategies.tsv` (`locus`, `strategy`: the strategy MAFFT reports, to confirm L-INS-i ran); `alignment_lengths.tsv` (`locus`, `sites`), measured by the script from the aligned file (length of the first sequence), not typed in.
 
 **Caveats.** This aligns coding DNA as plain nucleotides, so gaps can break the reading frame. A codon-aware aligner (MACSE, or translate–align–back-translate) is the alternative to name in About. Short or partial sequences in a locus (check `data/` for them) become long gap runs.
 
