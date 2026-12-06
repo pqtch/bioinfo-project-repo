@@ -6,17 +6,17 @@ Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
 Host:    erdos.dsm.fordham.edu (AVX512, FMA3, 156 GB RAM)
 Command: /u/erdos/students/pshields/.conda/envs/bioinformatics/bin/iqtree -s results/02_mafft/locus_58_aligned.fasta -m MFP -B 1000 -bnni -T 4 --seed 12345 --prefix results/03_gene_trees/locus_58 -redo
 Seed:    12345 (Using SPRNG - Scalable Parallel Random Number Generator)
-Time:    Sun Dec  6 18:15:47 2026
+Time:    Sun Dec  6 18:33:06 2026
 Kernel:  AVX+FMA - 4 threads (80 CPU cores detected)
 
 Reading alignment file results/02_mafft/locus_58_aligned.fasta ... Fasta format detected
-Reading fasta file: done in 0.00396609 secs using 73.37% CPU
+Reading fasta file: done in 0.0038569 secs using 93.42% CPU
 Alignment most likely contains DNA/RNA sequences
-Constructing alignment: done in 0.00995302 secs using 338.3% CPU
+Constructing alignment: done in 0.00964284 secs using 337.7% CPU
 Alignment has 10 sequences with 6948 columns, 1378 distinct patterns
 909 parsimony-informative, 1086 singleton sites, 4953 constant sites
                           Gap/Ambiguity  Composition  p-value
-Analyzing sequences: done in 6.60419e-05 secs using 78.74% CPU
+Analyzing sequences: done in 6.81877e-05 secs using 99.72% CPU
    1  Loxodonta_africana         21.85%    passed     94.69%
    2  Myotis_brandtii             2.89%    failed      0.00%
    3  Tupaia_belangeri           20.84%    passed     62.40%
@@ -28,7 +28,7 @@ Analyzing sequences: done in 6.60419e-05 secs using 78.74% CPU
    9  Pongo_abelii                2.72%    passed     99.90%
   10  Tursiops_truncatus          4.03%    failed      2.95%
 ****  TOTAL                       8.15%  3 sequences failed composition chi2 test (p-value<5%; df=3)
-Checking for duplicate sequences: done in 9.5129e-05 secs using 384.7% CPU
+Checking for duplicate sequences: done in 8.70228e-05 secs using 404.5% CPU
 
 
 Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.001 seconds
@@ -42,8 +42,8 @@ Rate parameters:  A-C: 1.56391  A-G: 5.03368  A-T: 0.67269  C-G: 0.98775  C-T: 8
 Base frequencies:  A: 0.233  C: 0.278  G: 0.268  T: 0.222
 Proportion of invariable sites: 0.353
 Gamma shape alpha: 0.489
-Parameters optimization took 1 rounds (0.004 sec)
-Time for fast ML tree search: 0.059 seconds
+Parameters optimization took 1 rounds (0.006 sec)
+Time for fast ML tree search: 0.072 seconds
 
 NOTE: ModelFinder requires 9 MB RAM!
 ModelFinder will test up to 968 DNA models (sample size: 6948 epsilon: 0.100) ...
@@ -53,32 +53,32 @@ Bayesian Information Criterion:         GTR+F+I+R2
 Best-fit model: GTR+F+I+R2 chosen according to BIC
 
 All model information printed to results/03_gene_trees/locus_58.model.gz
-CPU time for ModelFinder: 10.198 seconds (0h:0m:10s)
-Wall-clock time for ModelFinder: 2.565 seconds (0h:0m:2s)
+CPU time for ModelFinder: 10.433 seconds (0h:0m:10s)
+Wall-clock time for ModelFinder: 2.625 seconds (0h:0m:2s)
 Generating 1000 samples for ultrafast bootstrap (seed: 12345)...
 
 NOTE: 6 MB RAM (0 GB) is required!
 Estimate model parameters (epsilon = 0.100)
 1. Initial log-likelihood: -25531.837
 Optimal log-likelihood: -25531.826
-Rate parameters:  A-C: 1.58048  A-G: 5.11392  A-T: 0.63545  C-G: 1.03593  C-T: 8.72541  G-T: 1.00000
+Rate parameters:  A-C: 1.58040  A-G: 5.11371  A-T: 0.63542  C-G: 1.03586  C-T: 8.72474  G-T: 1.00000
 Base frequencies:  A: 0.233  C: 0.278  G: 0.268  T: 0.222
 Proportion of invariable sites: 0.585
-Site proportion and rates:  (0.342,1.401) (0.073,7.162)
+Site proportion and rates:  (0.342,1.402) (0.073,7.162)
 Parameters optimization took 1 rounds (0.004 sec)
 Wrote distance file to... 
 Computing ML distances based on estimated model parameters...
-Calculating distance matrix: done in 0.000145912 secs using 411.2% CPU
-Computing ML distances took 0.000197 sec (of wall-clock time) 0.000792 sec (of CPU time)
-Setting up auxiliary I and S matrices: done in 5.29289e-05 secs using 844.5% CPU
-Constructing RapidNJ tree: done in 0.000160933 secs using 195.7% CPU
-Computing RapidNJ tree took 0.000246 sec (of wall-clock time) 0.001405 sec (of CPU time)
+Calculating distance matrix: done in 0.000151157 secs using 414.1% CPU
+Computing ML distances took 0.000216 sec (of wall-clock time) 0.000852 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 4.69685e-05 secs using 900.6% CPU
+Constructing RapidNJ tree: done in 0.000164032 secs using 196.3% CPU
+Computing RapidNJ tree took 0.000234 sec (of wall-clock time) 0.000856 sec (of CPU time)
 Log-likelihood of RapidNJ tree: -25571.453
 --------------------------------------------------------------------
 |             INITIALIZING CANDIDATE TREE SET                      |
 --------------------------------------------------------------------
-Generating 98 parsimony trees... 0.119 second
-Computing log-likelihood of 84 initial trees ... 0.077 seconds
+Generating 98 parsimony trees... 0.116 second
+Computing log-likelihood of 84 initial trees ... 0.074 seconds
 Current best score: -25531.826
 
 Do NNI search on 20 best initial trees
@@ -89,22 +89,22 @@ BETTER TREE FOUND at iteration 7: -25514.930
 Iteration 10 / LogL: -25531.884 / Time: 0h:0m:3s
 Iteration 20 / LogL: -25515.220 / Time: 0h:0m:3s
 Finish initializing candidate tree set (2)
-Current best tree score: -25514.930 / CPU time: 0.456
+Current best tree score: -25514.930 / CPU time: 0.450
 Number of iterations: 20
 --------------------------------------------------------------------
 |               OPTIMIZING CANDIDATE TREE SET                      |
 --------------------------------------------------------------------
 UPDATE BEST LOG-LIKELIHOOD: -25514.930
-Iteration 30 / LogL: -25514.961 / Time: 0h:0m:3s (0h:0m:1s left)
+Iteration 30 / LogL: -25514.960 / Time: 0h:0m:3s (0h:0m:1s left)
 UPDATE BEST LOG-LIKELIHOOD: -25514.930
-Iteration 40 / LogL: -25531.919 / Time: 0h:0m:3s (0h:0m:1s left)
+Iteration 40 / LogL: -25531.918 / Time: 0h:0m:3s (0h:0m:1s left)
 UPDATE BEST LOG-LIKELIHOOD: -25514.929
 Iteration 50 / LogL: -25514.931 / Time: 0h:0m:3s (0h:0m:1s left)
 UPDATE BEST LOG-LIKELIHOOD: -25514.929
 Iteration 60 / LogL: -25514.952 / Time: 0h:0m:3s (0h:0m:0s left)
 Iteration 70 / LogL: -25514.954 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 80 / LogL: -25520.499 / Time: 0h:0m:3s (0h:0m:0s left)
-Iteration 90 / LogL: -25514.938 / Time: 0h:0m:3s (0h:0m:0s left)
+Iteration 80 / LogL: -25520.498 / Time: 0h:0m:3s (0h:0m:0s left)
+Iteration 90 / LogL: -25514.937 / Time: 0h:0m:4s (0h:0m:0s left)
 Iteration 100 / LogL: -25514.932 / Time: 0h:0m:4s (0h:0m:0s left)
 Refining ufboot trees with NNI 1 branch...
 100 samples done
@@ -117,7 +117,7 @@ Refining ufboot trees with NNI 1 branch...
 800 samples done
 900 samples done
 1000 samples done
-Total 115 ufboot trees refined
+Total 113 ufboot trees refined
 TREE SEARCH COMPLETED AFTER 108 ITERATIONS / Time: 0h:0m:9s
 
 --------------------------------------------------------------------
@@ -126,31 +126,31 @@ TREE SEARCH COMPLETED AFTER 108 ITERATIONS / Time: 0h:0m:9s
 Performs final model parameters optimization
 Estimate model parameters (epsilon = 0.010)
 1. Initial log-likelihood: -25514.929
-2. Current log-likelihood: -25514.897
-3. Current log-likelihood: -25514.869
+2. Current log-likelihood: -25514.896
+3. Current log-likelihood: -25514.868
 4. Current log-likelihood: -25514.844
-5. Current log-likelihood: -25514.822
+5. Current log-likelihood: -25514.821
 6. Current log-likelihood: -25514.801
-7. Current log-likelihood: -25514.785
+7. Current log-likelihood: -25514.784
 8. Current log-likelihood: -25514.771
 9. Current log-likelihood: -25514.758
 10. Current log-likelihood: -25514.747
 Optimal log-likelihood: -25514.737
-Rate parameters:  A-C: 1.57492  A-G: 5.05272  A-T: 0.63030  C-G: 1.03997  C-T: 8.74593  G-T: 1.00000
+Rate parameters:  A-C: 1.57483  A-G: 5.05248  A-T: 0.63027  C-G: 1.03990  C-T: 8.74544  G-T: 1.00000
 Base frequencies:  A: 0.233  C: 0.278  G: 0.268  T: 0.222
 Proportion of invariable sites: 0.587
-Site proportion and rates:  (0.346,1.443) (0.066,7.553)
-Parameters optimization took 10 rounds (0.039 sec)
+Site proportion and rates:  (0.346,1.443) (0.066,7.554)
+Parameters optimization took 10 rounds (0.040 sec)
 BEST SCORE FOUND : -25514.737
 Creating bootstrap support values...
 Split supports printed to NEXUS file results/03_gene_trees/locus_58.splits.nex
 Total tree length: 0.845
 
 Total number of iterations: 108
-CPU time used for tree search: 26.278 sec (0h:0m:26s)
-Wall-clock time used for tree search: 6.624 sec (0h:0m:6s)
-Total CPU time used: 37.278 sec (0h:0m:37s)
-Total wall-clock time used: 9.393 sec (0h:0m:9s)
+CPU time used for tree search: 26.473 sec (0h:0m:26s)
+Wall-clock time used for tree search: 6.683 sec (0h:0m:6s)
+Total CPU time used: 37.713 sec (0h:0m:37s)
+Total wall-clock time used: 9.515 sec (0h:0m:9s)
 UFBoot trees printed to results/03_gene_trees/locus_58.ufboot
 
 Computing bootstrap consensus tree...
@@ -171,4 +171,4 @@ Ultrafast bootstrap approximation results written to:
   UFBoot trees:                  results/03_gene_trees/locus_58.ufboot
   Screen log file:               results/03_gene_trees/locus_58.log
 
-Date and Time: Sun Dec  6 18:15:57 2026
+Date and Time: Sun Dec  6 18:33:16 2026

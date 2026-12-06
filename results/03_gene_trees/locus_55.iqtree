@@ -228,7 +228,7 @@ Numbers in parentheses are  ultrafast bootstrap support (%)
 
 Tree in newick format:
 
-(Pongo_abelii:0.0965789291,((((Tursiops_truncatus:0.0914958101,Canis_familiaris:0.0875928827)98:0.0126693187,Myotis_brandtii:0.1004486873)100:0.0180484523,(Loxodonta_africana:0.0763410797,(Dasypus_novemcinctus:0.0626340871,(Monodelphis_domestica:0.1507321509,Ornithorhynchus_anatinus:0.3087167701)100:0.1114929341)48:0.0072976619)100:0.0275975263)95:0.0155249337,Mus_musculus:0.1570741262)57:0.0130494941,Tupaia_belangeri:0.1117522670);
+(Pongo_abelii:0.0965789294,((((Tursiops_truncatus:0.0914958104,Canis_familiaris:0.0875928830)98:0.0126693186,Myotis_brandtii:0.1004486877)100:0.0180484523,(Loxodonta_africana:0.0763410799,(Dasypus_novemcinctus:0.0626340874,(Monodelphis_domestica:0.1507321518,Ornithorhynchus_anatinus:0.3087167723)100:0.1114929350)48:0.0072976619)100:0.0275975263)95:0.0155249336,Mus_musculus:0.1570741268)57:0.0130494940,Tupaia_belangeri:0.1117522674);
 
 CONSENSUS TREE
 --------------
@@ -264,7 +264,7 @@ Numbers in parentheses are bootstrap supports (%)
 
 Consensus tree in newick format: 
 
-(Pongo_abelii:0.0965850298,((((Tursiops_truncatus:0.0914989969,Canis_familiaris:0.0875969673)98:0.0126663311,Myotis_brandtii:0.1004545821)100:0.0180522327,(Loxodonta_africana:0.0763434091,(Dasypus_novemcinctus:0.0626283156,(Monodelphis_domestica:0.1507339552,Ornithorhynchus_anatinus:0.3087404789)100:0.1115065532)48:0.0072993822)100:0.0275952136)95:0.0155253121,Mus_musculus:0.1570801653)57:0.0130416554,Tupaia_belangeri:0.1117573820);
+(Pongo_abelii:0.0965850299,((((Tursiops_truncatus:0.0914989970,Canis_familiaris:0.0875969675)98:0.0126663310,Myotis_brandtii:0.1004545823)100:0.0180522328,(Loxodonta_africana:0.0763434092,(Dasypus_novemcinctus:0.0626283157,(Monodelphis_domestica:0.1507339558,Ornithorhynchus_anatinus:0.3087404804)100:0.1115065536)48:0.0072993821)100:0.0275952136)95:0.0155253121,Mus_musculus:0.1570801657)57:0.0130416553,Tupaia_belangeri:0.1117573822);
 
 ALISIM COMMAND
 --------------
@@ -285,7 +285,7 @@ For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
 TIME STAMP
 ----------
 
-Date and time: Sun Dec  6 18:15:22 2026
-Total CPU time used: 45.454155 seconds (0h:0m:45s)
-Total wall-clock time used: 11.49088097 seconds (0h:0m:11s)
+Date and time: Sun Dec  6 18:32:40 2026
+Total CPU time used: 43.526035 seconds (0h:0m:43s)
+Total wall-clock time used: 11.00467896 seconds (0h:0m:11s)
 
