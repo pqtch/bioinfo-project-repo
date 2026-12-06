@@ -60,8 +60,34 @@ ls "$OUT"/*.treefile | wc -l
 ### show the first gene tree (Newick, UFBoot support on the branches)
 head -n 1 "$(ls "$OUT"/*.treefile | head -n 1)"
 
-### count IQ-TREE's warnings in each log (read them in one log; || true because grep fails when no log has one)
-grep -c WARNING "$OUT"/*.log || true
+### record IQ-TREE's warnings: each distinct WARNING line of each log and how often it appears
+### (|| true: grep fails on a log without warnings)
+printf "locus\tcount\twarning\n" > "$OUT/warnings.tsv"
+for file in results/02_mafft/*_aligned.fasta; do
+    locus=$(basename "$file" _aligned.fasta)
+    grep '^WARNING' "$OUT/${locus}.log" | sort | uniq -c | awk -v locus="$locus" '{ n = $1; sub(/^ *[0-9]+ /, ""); print locus "\t" n "\t" $0 }' >> "$OUT/warnings.tsv" || true
+done
+cat "$OUT/warnings.tsv"
+
+### record IQ-TREE's per-sequence checks: percent gaps/ambiguity and the composition chi-square test
+### (the table between the "Gap/Ambiguity" header and the TOTAL line of each log; p-value in percent)
+printf "locus\ttaxon\tgaps_pct\tcomposition\tp_value_pct\n" > "$OUT/sequence_checks.tsv"
+for file in results/02_mafft/*_aligned.fasta; do
+    locus=$(basename "$file" _aligned.fasta)
+    awk -v locus="$locus" '/Gap\/Ambiguity/ { t = 1; next } /TOTAL/ { t = 0 } t && $4 ~ /^(passed|failed)$/ { sub(/%/, "", $3); sub(/%/, "", $5); print locus "\t" $2 "\t" $3 "\t" $4 "\t" $5 }' "$OUT/${locus}.log" >> "$OUT/sequence_checks.tsv"
+done
+
+### show the sequences that are more than 50% gaps or fail the composition test
+awk -F'\t' 'NR == 1 || $3 > 50 || $4 == "failed"' "$OUT/sequence_checks.tsv" | column -t
+
+### stop if a locus is missing from the per-sequence table (IQ-TREE changed its log format)
+for file in results/02_mafft/*_aligned.fasta; do
+    locus=$(basename "$file" _aligned.fasta)
+    if ! grep -q "^${locus}"$'\t' "$OUT/sequence_checks.tsv"; then
+        echo "${locus}: no per-sequence table found in ${locus}.log" >&2
+        exit 1
+    fi
+done
 
 ### record the best-fit model of each locus (the text after "Best-fit model according to BIC:" in the .iqtree report)
 printf "locus\tmodel\n" > "$OUT/best_models.tsv"
