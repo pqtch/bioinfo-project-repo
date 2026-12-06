@@ -94,3 +94,4 @@ Written automatically by `.claude/hooks/log_ai_use.sh` (prompts, file changes, c
 - 2026-12-06 18:44 · 70b7849a · Edit · README.md
 - 2026-12-06 18:44 · 70b7849a · Bash · python3 - <<'PY' p="CLAUDE.md"; s=open(p).read() a=s[s.index("- **Next:**"):].split("\n")[0] s=s.replace(a,"- **Next:** re-run step 04 (its model parser was fi…
 - 2026-12-06 18:49 · 70b7849a · prompt · "Ending the session here. Patch will pick up with those results."
+- 2026-12-06 18:49 · 70b7849a · Bash · git status --short
