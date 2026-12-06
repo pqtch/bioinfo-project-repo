@@ -54,6 +54,36 @@ The script then gives each locus the gene that most of its species hit best, and
 
 **Result.** *To be written after the run on erdos:* the gene of each locus, from `results/01_blast/gene_identifications.tsv`.
 
+### Step 02 — align each locus with MAFFT
+
+**Script:** [`scripts/02_mafft.sh`](scripts/02_mafft.sh) · **Writes:** `results/02_mafft/` · **Spec step:** 3
+
+**Tool.** MAFFT builds a multiple sequence alignment: it inserts gaps so that homologous positions of all sequences line up in the same column. Its fast strategies (FFT-NS-2, FFT-NS-i) find matching regions quickly with a fast Fourier transform and then build a progressive alignment, which FFT-NS-i refines over several rounds. Its accurate strategy (L-INS-i) refines the alignment iteratively using local pairwise alignments of every pair of sequences (Katoh & Standley 2013; see Bibliography).
+
+**Why this tool.** The spec names MAFFT, and we used it in class (class 25). It is fast and accurate for a few sequences thousands of sites long. A codon-aware aligner is the alternative (see About).
+
+**Options.**
+| Option | What it does | Our value |
+|---|---|---|
+| `--auto` | MAFFT picks a strategy from the data size: L-INS-i for small data, FFT-NS-i or FFT-NS-2 for larger | on; the script records the choice for each locus in `results/02_mafft/strategies.tsv` |
+| `--localpair --maxiterate 1000` | forces L-INS-i (accurate, slow) | not used: `--auto` decides |
+| `--globalpair --maxiterate 1000` | G-INS-i, for sequences that align along their whole length | not used |
+| `--thread` | CPU threads | `THREADS` from `config.sh` |
+
+**Caveats.**
+- MAFFT aligns coding DNA as plain nucleotides, so a gap whose length is not a multiple of 3 can break the reading frame. A codon-aware aligner (MACSE, or translate, align as protein and back-translate) avoids this.
+- Short or partial sequences become long runs of gaps at the ends. In our loci the treeshrew is shorter than mouse and orangutan in all ten loci, the platypus is partial in loci 53, 54 and 57, and the elephant is about half-length in locus 57. Gaps count as missing data in IQ-TREE (step 03), but long gap runs leave a sequence with little information for its position in the tree.
+- Dog in locus 60 has a length that is not divisible by 3, so its reading frame is broken somewhere in the input already.
+- A few loci contain `N` (unknown base); MAFFT aligns it as an ordinary character.
+- The script stops if the sequences in an alignment differ in length. It writes each alignment's length (the number of sites, for the locus table) to `results/02_mafft/alignment_lengths.tsv`.
+
+**Command.**
+```bash
+mafft --auto --thread "$THREADS" "$file" > "$OUT/${locus}_aligned.fasta" 2> "$OUT/${locus}_mafft.log"
+```
+
+**Result.** *To be written after the run on erdos:* alignment lengths from `results/02_mafft/alignment_lengths.tsv`, strategies from `results/02_mafft/strategies.tsv`.
+
 ## Challenges
 
 *To be written.*
@@ -61,6 +91,7 @@ The script then gives each locus the gene that most of its species hit best, and
 ## Bibliography
 
 - Camacho C, Coulouris G, Avagyan V, Ma N, Papadopoulos J, Bealer K, Madden TL. 2009. BLAST+: architecture and applications. *BMC Bioinformatics* 10: 421. https://doi.org/10.1186/1471-2105-10-421
+- Katoh K, Standley DM. 2013. MAFFT multiple sequence alignment software version 7: improvements in performance and usability. *Molecular Biology and Evolution* 30(4): 772–780. https://doi.org/10.1093/molbev/mst010
 - O'Leary NA, Cox E, Holmes JB, et al. 2024. Exploring and retrieving sequence and metadata for species across the tree of life with NCBI Datasets. *Scientific Data* 11: 732. https://doi.org/10.1038/s41597-024-03571-y
 - Shah N, Nute MG, Warnow T, Pop M. 2019. Misunderstood parameter of NCBI BLAST impacts the correctness of bioinformatics workflows. *Bioinformatics* 35(9): 1613–1614. https://doi.org/10.1093/bioinformatics/bty833
 
