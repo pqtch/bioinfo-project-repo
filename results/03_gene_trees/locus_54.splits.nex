@@ -1,0 +1,62 @@
+#nexus
+
+BEGIN Taxa;
+DIMENSIONS ntax=10;
+TAXLABELS
+[1] 'Tupaia_belangeri'
+[2] 'Monodelphis_domestica'
+[3] 'Myotis_brandtii'
+[4] 'Pongo_abelii'
+[5] 'Dasypus_novemcinctus'
+[6] 'Tursiops_truncatus'
+[7] 'Mus_musculus'
+[8] 'Loxodonta_africana'
+[9] 'Ornithorhynchus_anatinus'
+[10] 'Canis_familiaris'
+;
+END; [Taxa]
+
+BEGIN Splits;
+DIMENSIONS ntax=10 nsplits=37;
+FORMAT labels=no weights=yes confidences=no intervals=no;
+MATRIX
+	100	 2,
+	100	 9,
+	77	 2 9,
+	100	 5,
+	46	 2 5 9,
+	100	 8,
+	76	 2 5 8 9,
+	100	 3,
+	100	 6,
+	40	 3 6,
+	100	 10,
+	86	 3 6 10,
+	90	 1 4 7,
+	100	 7,
+	40	 1 4,
+	100	 4,
+	100	 1,
+	8	 2 8 9,
+	54	 1 7,
+	29	 5 8,
+	24	 2 5 8,
+	14	 3 9,
+	5	 3 6 9,
+	14	 3 6 9 10,
+	16	 2 5,
+	19	 3 10,
+	1	 2 8,
+	33	 6 10,
+	3	 3 9 10,
+	10	 1 4 7 9,
+	10	 7 9,
+	5	 1 7 9,
+	0	 4 7,
+	0	 1 4 5 7 8,
+	0	 1 3 6 7 10,
+	0	 1 3 6 10,
+	0	 3 6 7 10,
+;
+END; [Splits]
+

@@ -1,0 +1,169 @@
+IQ-TREE version 3.1.4 for Linux x86 64-bit built Sep 29 2026
+Developed by Bui Quang Minh, Thomas Wong, Nhan Ly-Trong, Huaiyan Ren
+Contributed by Lam-Tung Nguyen, Dominik Schrempf, Chris Bielow,
+Olga Chernomor, Michael Woodhams, Diep Thi Hoang, Heiko Schmidt
+
+Host:    erdos.dsm.fordham.edu (AVX512, FMA3, 156 GB RAM)
+Command: /u/erdos/students/pshields/.conda/envs/bioinformatics/bin/iqtree -s results/02_mafft/locus_57_aligned.fasta -m MFP -B 1000 -bnni -T 4 --seed 12345 --prefix results/03_gene_trees/locus_57 -redo
+Seed:    12345 (Using SPRNG - Scalable Parallel Random Number Generator)
+Time:    Sun Dec  6 18:15:32 2026
+Kernel:  AVX+FMA - 4 threads (80 CPU cores detected)
+
+Reading alignment file results/02_mafft/locus_57_aligned.fasta ... Fasta format detected
+Reading fasta file: done in 0.00377512 secs using 77.22% CPU
+Alignment most likely contains DNA/RNA sequences
+Constructing alignment: done in 0.0100591 secs using 354.4% CPU
+Alignment has 10 sequences with 8121 columns, 2757 distinct patterns
+1318 parsimony-informative, 2554 singleton sites, 4249 constant sites
+                          Gap/Ambiguity  Composition  p-value
+Analyzing sequences: done in 6.29425e-05 secs using 92.15% CPU
+   1  Mus_musculus                8.09%    passed     23.89%
+   2  Canis_familiaris            7.87%    passed     90.33%
+   3  Monodelphis_domestica      23.53%    failed      0.00%
+   4  Dasypus_novemcinctus        1.51%    failed      0.03%
+   5  Loxodonta_africana         53.01%    passed     32.42%
+   6  Tursiops_truncatus         10.36%    passed     17.56%
+   7  Tupaia_belangeri           20.99%    passed      6.30%
+   8  Myotis_brandtii             4.40%    failed      0.00%
+   9  Pongo_abelii                1.11%    passed     88.15%
+  10  Ornithorhynchus_anatinus   90.73%    failed      3.29%
+WARNING: 2 sequences contain more than 50% gaps/ambiguity
+****  TOTAL                      22.16%  4 sequences failed composition chi2 test (p-value<5%; df=3)
+Checking for duplicate sequences: done in 0.000123024 secs using 309.7% CPU
+
+
+Create initial parsimony tree by phylogenetic likelihood library (PLL)... 0.002 seconds
+Perform fast likelihood tree search using GTR+I+G model...
+Estimate model parameters (epsilon = 5.000)
+Perform nearest neighbor interchange...
+Estimate model parameters (epsilon = 1.000)
+1. Initial log-likelihood: -36764.256
+Optimal log-likelihood: -36763.730
+Rate parameters:  A-C: 1.07127  A-G: 4.37890  A-T: 0.62703  C-G: 1.09602  C-T: 4.41306  G-T: 1.00000
+Base frequencies:  A: 0.322  C: 0.197  G: 0.217  T: 0.263
+Proportion of invariable sites: 0.253
+Gamma shape alpha: 2.003
+Parameters optimization took 1 rounds (0.011 sec)
+Time for fast ML tree search: 0.117 seconds
+
+NOTE: ModelFinder requires 19 MB RAM!
+ModelFinder will test up to 968 DNA models (sample size: 8121 epsilon: 0.100) ...
+Akaike Information Criterion:           TVM+F+I+G4
+Corrected Akaike Information Criterion: TVM+F+I+G4
+Bayesian Information Criterion:         TVM+F+I+G4
+Best-fit model: TVM+F+I+G4 chosen according to BIC
+
+All model information printed to results/03_gene_trees/locus_57.model.gz
+CPU time for ModelFinder: 8.853 seconds (0h:0m:8s)
+Wall-clock time for ModelFinder: 2.229 seconds (0h:0m:2s)
+Generating 1000 samples for ultrafast bootstrap (seed: 12345)...
+
+NOTE: 14 MB RAM (0 GB) is required!
+Estimate model parameters (epsilon = 0.100)
+Thoroughly optimizing +I+G parameters from 10 start values...
+Init pinv, alpha: 0.000, 1.971 / Estimate: 0.000, 0.747 / LogL: -36768.908
+Init pinv, alpha: 0.058, 1.971 / Estimate: 0.058, 0.877 / LogL: -36767.580
+Init pinv, alpha: 0.116, 1.971 / Estimate: 0.116, 1.060 / LogL: -36766.001
+Init pinv, alpha: 0.174, 1.971 / Estimate: 0.175, 1.334 / LogL: -36764.381
+Init pinv, alpha: 0.233, 1.971 / Estimate: 0.232, 1.785 / LogL: -36763.356
+Init pinv, alpha: 0.291, 1.971 / Estimate: 0.286, 2.566 / LogL: -36764.412
+Init pinv, alpha: 0.349, 1.971 / Estimate: 0.288, 2.604 / LogL: -36764.478
+Init pinv, alpha: 0.407, 1.971 / Estimate: 0.288, 2.613 / LogL: -36764.500
+Init pinv, alpha: 0.465, 1.971 / Estimate: 0.289, 2.628 / LogL: -36764.542
+Init pinv, alpha: 0.523, 1.971 / Estimate: 0.288, 2.615 / LogL: -36764.507
+Optimal pinv,alpha: 0.232, 1.785 / LogL: -36763.356
+
+Parameters optimization took 1.412 sec
+Wrote distance file to... 
+Computing ML distances based on estimated model parameters...
+Calculating distance matrix: done in 0.000230074 secs using 425.1% CPU
+Computing ML distances took 0.000390 sec (of wall-clock time) 0.001560 sec (of CPU time)
+Setting up auxiliary I and S matrices: done in 5.60284e-05 secs using 706.8% CPU
+Constructing RapidNJ tree: done in 0.000148058 secs
+Computing RapidNJ tree took 0.000229 sec (of wall-clock time) 0.000399 sec (of CPU time)
+Log-likelihood of RapidNJ tree: -36860.643
+--------------------------------------------------------------------
+|             INITIALIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+Generating 98 parsimony trees... 0.206 second
+Computing log-likelihood of 95 initial trees ... 0.214 seconds
+Current best score: -36763.356
+
+Do NNI search on 20 best initial trees
+Estimate model parameters (epsilon = 0.100)
+BETTER TREE FOUND at iteration 1: -36763.350
+Iteration 10 / LogL: -36764.096 / Time: 0h:0m:4s
+Iteration 20 / LogL: -36768.602 / Time: 0h:0m:4s
+Finish initializing candidate tree set (3)
+Current best tree score: -36763.350 / CPU time: 0.962
+Number of iterations: 20
+--------------------------------------------------------------------
+|               OPTIMIZING CANDIDATE TREE SET                      |
+--------------------------------------------------------------------
+UPDATE BEST LOG-LIKELIHOOD: -36763.350
+Iteration 30 / LogL: -36763.350 / Time: 0h:0m:5s (0h:0m:6s left)
+Iteration 40 / LogL: -36763.364 / Time: 0h:0m:5s (0h:0m:4s left)
+Iteration 50 / LogL: -36763.419 / Time: 0h:0m:5s (0h:0m:3s left)
+Iteration 60 / LogL: -36763.373 / Time: 0h:0m:5s (0h:0m:2s left)
+UPDATE BEST LOG-LIKELIHOOD: -36763.350
+Iteration 70 / LogL: -36763.350 / Time: 0h:0m:6s (0h:0m:1s left)
+Iteration 80 / LogL: -36781.042 / Time: 0h:0m:6s (0h:0m:1s left)
+Iteration 90 / LogL: -36780.274 / Time: 0h:0m:6s (0h:0m:0s left)
+Iteration 100 / LogL: -36763.399 / Time: 0h:0m:6s (0h:0m:0s left)
+Refining ufboot trees with NNI 1 branch...
+100 samples done
+200 samples done
+300 samples done
+400 samples done
+500 samples done
+600 samples done
+700 samples done
+800 samples done
+900 samples done
+1000 samples done
+Total 181 ufboot trees refined
+TREE SEARCH COMPLETED AFTER 102 ITERATIONS / Time: 0h:0m:15s
+
+--------------------------------------------------------------------
+|                    FINALIZING TREE SEARCH                        |
+--------------------------------------------------------------------
+Performs final model parameters optimization
+Estimate model parameters (epsilon = 0.010)
+1. Initial log-likelihood: -36763.350
+Optimal log-likelihood: -36763.347
+Rate parameters:  A-C: 1.06062  A-G: 4.35212  A-T: 0.62377  C-G: 1.08431  C-T: 4.35212  G-T: 1.00000
+Base frequencies:  A: 0.322  C: 0.197  G: 0.217  T: 0.263
+Proportion of invariable sites: 0.233
+Gamma shape alpha: 1.785
+Parameters optimization took 1 rounds (0.013 sec)
+BEST SCORE FOUND : -36763.347
+Creating bootstrap support values...
+Split supports printed to NEXUS file results/03_gene_trees/locus_57.splits.nex
+Total tree length: 1.473
+
+Total number of iterations: 102
+CPU time used for tree search: 46.529 sec (0h:0m:46s)
+Wall-clock time used for tree search: 11.743 sec (0h:0m:11s)
+Total CPU time used: 61.839 sec (0h:1m:1s)
+Total wall-clock time used: 15.601 sec (0h:0m:15s)
+UFBoot trees printed to results/03_gene_trees/locus_57.ufboot
+
+Computing bootstrap consensus tree...
+Reading input file results/03_gene_trees/locus_57.splits.nex...
+10 taxa and 38 splits.
+Consensus tree written to results/03_gene_trees/locus_57.contree
+Reading input trees file results/03_gene_trees/locus_57.contree
+Log-likelihood of consensus tree: -36763.348
+
+Analysis results written to: 
+  IQ-TREE report:                results/03_gene_trees/locus_57.iqtree
+  Maximum-likelihood tree:       results/03_gene_trees/locus_57.treefile
+  Likelihood distances:          results/03_gene_trees/locus_57.mldist
+
+Ultrafast bootstrap approximation results written to:
+  Split support values:          results/03_gene_trees/locus_57.splits.nex
+  Consensus tree:                results/03_gene_trees/locus_57.contree
+  UFBoot trees:                  results/03_gene_trees/locus_57.ufboot
+  Screen log file:               results/03_gene_trees/locus_57.log
+
+Date and Time: Sun Dec  6 18:15:47 2026
