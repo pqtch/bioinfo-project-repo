@@ -1,0 +1,3 @@
+count	warning
+2	WARNING: 1 sequences contain more than 50% gaps/ambiguity
+1	WARNING: 2 sequences contain more than 50% gaps/ambiguity

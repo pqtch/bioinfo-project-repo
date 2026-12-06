@@ -1,0 +1,24 @@
+#nexus
+begin sets;
+  charset locus_51_aligned.fasta = results/04_concat/alignments/locus_51_aligned.fasta: ;
+  charset locus_52_aligned.fasta = results/04_concat/alignments/locus_52_aligned.fasta: ;
+  charset locus_53_aligned.fasta = results/04_concat/alignments/locus_53_aligned.fasta: ;
+  charset locus_54_aligned.fasta = results/04_concat/alignments/locus_54_aligned.fasta: ;
+  charset locus_55_aligned.fasta = results/04_concat/alignments/locus_55_aligned.fasta: ;
+  charset locus_56_aligned.fasta = results/04_concat/alignments/locus_56_aligned.fasta: ;
+  charset locus_57_aligned.fasta = results/04_concat/alignments/locus_57_aligned.fasta: ;
+  charset locus_58_aligned.fasta = results/04_concat/alignments/locus_58_aligned.fasta: ;
+  charset locus_59_aligned.fasta = results/04_concat/alignments/locus_59_aligned.fasta: ;
+  charset locus_60_aligned.fasta = results/04_concat/alignments/locus_60_aligned.fasta: ;
+  charpartition mymodels =
+    HKY+F+G4: locus_51_aligned.fasta,
+    HKY+F+G4: locus_52_aligned.fasta,
+    TPM3u+F+G4: locus_53_aligned.fasta,
+    GTR+F+G4: locus_54_aligned.fasta,
+    GTR+F+I+R2: locus_55_aligned.fasta,
+    TVM+F+G4: locus_56_aligned.fasta,
+    TVM+F+I+G4: locus_57_aligned.fasta,
+    GTR+F+R3: locus_58_aligned.fasta,
+    SYM+I+G4: locus_59_aligned.fasta,
+    TIM2+F+R3: locus_60_aligned.fasta;
+end;

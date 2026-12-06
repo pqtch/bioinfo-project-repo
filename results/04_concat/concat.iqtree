@@ -1,0 +1,208 @@
+IQ-TREE 3.1.4 built Sep 29 2026
+
+Partition file name: results/04_concat/alignments
+Type of analysis: ModelFinder + tree reconstruction + ultrafast bootstrap (1000 replicates)
+Random seed number: 12345
+
+REFERENCES
+----------
+
+To cite IQ-TREE 3 please use:
+
+Thomas K.F. Wong, Nhan Ly-Trong, Huaiyan Ren, Piyumal Demotte, Hector Banos,
+Andrew J. Roger, Edward Susko, Chris Bielow, Nicola De Maio, Nick Goldman,
+Matthew W. Hahn, Mario dos Reis, Le Sy Vinh, Gavin Huttley, Robert Lanfear, Bui Quang Minh (2026)
+IQ-TREE 3: Phylogenomic Inference Software using Complex Evolutionary Models.
+Molecular Biology and Evolution, msag117.
+https://doi.org/10.1093/molbev/msag117
+
+Since you used ModelFinder please also cite: 
+
+Subha Kalyaanamoorthy, Bui Quang Minh, Thomas KF Wong, Arndt von Haeseler,
+and Lars S Jermiin (2017) ModelFinder: Fast model selection for
+accurate phylogenetic estimates. Nature Methods, 14:587–589.
+https://doi.org/10.1038/nmeth.4285
+
+Since you used ultrafast bootstrap (UFBoot) please also cite: 
+
+Diep Thi Hoang, Olga Chernomor, Arndt von Haeseler, Bui Quang Minh,
+and Le Sy Vinh (2018) UFBoot2: Improving the ultrafast bootstrap
+approximation. Mol. Biol. Evol., 35:518–522.
+https://doi.org/10.1093/molbev/msx281
+
+Since you used partition models please also cite:
+
+Olga Chernomor, Arndt von Haeseler, and Bui Quang Minh (2016)
+Terrace aware data structure for phylogenomic inference from
+supermatrices. Syst. Biol., 65:997-1008.
+https://doi.org/10.1093/sysbio/syw037
+
+SEQUENCE ALIGNMENT
+------------------
+
+NOTE: Alignment sequence type is auto-detected. If in doubt, specify it via -st option.
+Input data: 10 taxa with 10 partitions and 55286 total sites (0% missing data)
+
+  ID	Type	Seq	Site	Unique	Infor	Invar	Const	Name
+   1	DNA	10	990	350	199	562	562	locus_51_aligned.fasta
+   2	DNA	10	1998	545	305	1223	1223	locus_52_aligned.fasta
+   3	DNA	10	3019	1170	631	1452	1452	locus_53_aligned.fasta
+   4	DNA	10	3987	1617	727	1734	1734	locus_54_aligned.fasta
+   5	DNA	10	5013	1815	1232	2821	2821	locus_55_aligned.fasta
+   6	DNA	10	5946	1707	879	3813	3813	locus_56_aligned.fasta
+   7	DNA	10	8121	2757	1318	4249	4249	locus_57_aligned.fasta
+   8	DNA	10	6948	1378	909	4953	4953	locus_58_aligned.fasta
+   9	DNA	10	8625	1638	1457	5690	5690	locus_59_aligned.fasta
+  10	DNA	10	10639	2201	1721	6938	6938	locus_60_aligned.fasta
+
+Column meanings:
+  Unique: Number of unique site patterns
+  Infor:  Number of parsimony-informative sites
+  Invar:  Number of invariant sites
+  Const:  Number of constant sites (can be subset of invariant sites)
+
+ModelFinder
+-----------
+
+Best-fit model according to BIC: HKY+F+G4:locus_51_aligned.fasta,HKY+F+G4:locus_52_aligned.fasta,TPM3u+F+G4:locus_53_aligned.fasta,GTR+F+G4:locus_54_aligned.fasta,GTR+F+I+R2:locus_55_aligned.fasta,TVM+F+G4:locus_56_aligned.fasta,TVM+F+I+G4:locus_57_aligned.fasta,GTR+F+R3:locus_58_aligned.fasta,SYM+I+G4:locus_59_aligned.fasta,TIM2+F+R3:locus_60_aligned.fasta
+
+List of best-fit models per partition:
+
+  ID  Model                  LogL         AIC      w-AIC        AICc     w-AICc         BIC      w-BIC
+   1  HKY+F+G4          -4731.014    9474.028 - 6.95e-310    9474.114 - 6.95e-310    9503.415 - 4.94e-324
+   2  HKY+F+G4          -8367.484   16746.967 - 6.95e-310   16747.010 - 6.95e-310   16780.567 - 4.94e-324
+   3  TPM3u+F+G4       -15209.391   30432.781 - 6.95e-310   30432.818 - 6.95e-310   30474.870 - 4.94e-324
+   4  GTR+F+G4         -19865.458   39750.916 - 6.95e-310   39750.971 - 6.95e-310   39813.824 - 4.94e-324
+   5  GTR+F+I+R2       -26260.311   52544.621 - 6.95e-310   52544.683 - 6.95e-310   52622.858 - 4.94e-324
+   6  TVM+F+G4         -23754.974   47527.948 - 6.95e-310   47527.978 - 6.95e-310   47588.162 - 4.94e-324
+   7  TVM+F+I+G4       -36883.828   73787.656 - 6.95e-310   73787.683 - 6.95e-310   73857.678 - 4.94e-324
+   8  GTR+F+R3         -25555.475   51136.950 - 6.95e-310   51137.003 - 6.95e-310   51225.951 - 4.94e-324
+   9  SYM+I+G4         -35341.652   70699.304 - 6.95e-310   70699.321 - 6.95e-310   70755.804 - 4.94e-324
+  10  TIM2+F+R3        -43938.007   87898.015 - 6.95e-310   87898.040 - 6.95e-310   87978.010 - 4.94e-324
+
+AIC, w-AIC   : Akaike information criterion scores and weights.
+AICc, w-AICc : Corrected AIC scores and weights.
+BIC, w-BIC   : Bayesian information criterion scores and weights.
+
+Plus signs denote the 95% confidence sets.
+Minus signs denote significant exclusion.
+
+SUBSTITUTION PROCESS
+--------------------
+
+Edge-linked-proportional partition model with separate substitution models and separate rates across sites
+
+  ID  Model           Speed  Parameters
+   1  HKY+F+G4       1.0258  HKY{4.73175}+F{0.201301,0.324835,0.21837,0.255494}+G4{0.377817}
+   2  HKY+F+G4       0.7346  HKY{5.97798}+F{0.210195,0.289857,0.281141,0.218806}+G4{0.426136}
+   3  TPM3u+F+G4     1.2727  TPM3u{1.39426,5.7386}+F{0.24254,0.271262,0.272342,0.213856}+G4{0.700696}
+   4  GTR+F+G4       1.3108  GTR{1.15358,3.6241,0.554004,0.935904,4.57983}+F{0.330942,0.215557,0.217343,0.236158}+G4{1.23993}
+   5  GTR+F+I+R2     1.3316  GTR{1.66465,3.06776,2.41395,0.471618,7.04383}+F{0.235102,0.26995,0.325619,0.16933}+I{0.411191}+R2{0.471311,0.857821,0.117498,5.06986}
+   6  TVM+F+G4       0.8519  TVM{1.96322,6.30705,1.08114,0.903644}+F{0.215354,0.287498,0.269228,0.22792}+G4{0.311285}
+   7  TVM+F+I+G4     1.2423  TVM{1.05724,4.40904,0.607342,1.09812}+F{0.322191,0.197045,0.217468,0.263296}+I{0.243105}+G4{1.73218}
+   8  GTR+F+R3       0.7365  GTR{1.59352,5.5386,0.643385,1.01955,9.22393}+F{0.232533,0.277817,0.268008,0.221642}+R3{0.754957,0.112717,0.232434,2.77441,0.0126087,21.4165}
+   9  SYM+I+G4       0.8182  SYM{2.83906,6.87282,1.10369,1.84427,15.6421}+FQ+I{0.339452}+G4{0.627318}
+  10  TIM2+F+R3      0.9146  TIM2{1.28087,5.18263,8.08877}+F{0.210892,0.306284,0.272806,0.210018}+R3{0.671772,0.0881393,0.299532,2.12304,0.0286955,10.6244}
+
+MAXIMUM LIKELIHOOD TREE
+-----------------------
+
+Log-likelihood of the tree: -239906.2894 (s.e. 844.8037)
+Unconstrained log-likelihood (without tree): -300921.8750
+Number of free parameters (#branches + #model parameters): 108
+Akaike information criterion (AIC) score: 480028.5788
+Corrected Akaike information criterion (AICc) score: 480029.0055
+Bayesian information criterion (BIC) score: 480991.9685
+
+Marginal log-likelihood of the tree: -242051.0215
+Marginal Akaike information criterion (mAIC) score: 484318.0429
+
+Total tree length (sum of branch lengths): 1.3416
+Sum of internal branch lengths: 0.1528 (11.3875% of tree length)
+
+NOTE: Tree is UNROOTED although outgroup taxon 'Canis_familiaris' is drawn at root
+Numbers in parentheses are  ultrafast bootstrap support (%)
+
++-------Canis_familiaris
+|
+|           +-----Pongo_abelii
+|        +--| (58)
+|        |  +--------Tupaia_belangeri
+|     +--| (100)
+|     |  +----------------Mus_musculus
+|  +--| (100)
+|  |  |  +------Loxodonta_africana
+|  |  +--| (100)
+|  |     |  +------Dasypus_novemcinctus
+|  |     +--| (72)
+|  |        |            +-------------------Monodelphis_domestica
+|  |        +------------| (100)
+|  |                     +------------------------------------------Ornithorhynchus_anatinus
++--| (52)
+|  +--------Myotis_brandtii
+|
++------Tursiops_truncatus
+
+Tree in newick format:
+
+(Canis_familiaris:0.0731830867,((((Pongo_abelii:0.0574956922,Tupaia_belangeri:0.0843125878)58:0.0038916620,Mus_musculus:0.1512340284)100:0.0072886532,(Loxodonta_africana:0.0658592060,(Dasypus_novemcinctus:0.0618831210,(Monodelphis_domestica:0.1795387744,Ornithorhynchus_anatinus:0.3714571321)100:0.1116395312)72:0.0041122044)100:0.0117928255)100:0.0115442425,Myotis_brandtii:0.0817666929)52:0.0025075287,Tursiops_truncatus:0.0621044695);
+
+CONSENSUS TREE
+--------------
+
+Consensus tree is constructed from 1000 bootstrap trees
+Log-likelihood of consensus tree: -239906.289442
+Robinson-Foulds distance between ML tree and consensus tree: 0
+
+Branches with support >0.000000% are kept (extended consensus)
+Branch lengths are optimized by maximum likelihood on original alignment
+Numbers in parentheses are bootstrap supports (%)
+
++-------Canis_familiaris
+|
+|           +-----Pongo_abelii
+|        +--| (58)
+|        |  +--------Tupaia_belangeri
+|     +--| (100)
+|     |  +----------------Mus_musculus
+|  +--| (100)
+|  |  |  +------Loxodonta_africana
+|  |  +--| (100)
+|  |     |  +------Dasypus_novemcinctus
+|  |     +--| (72)
+|  |        |            +--------------------Monodelphis_domestica
+|  |        +------------| (100)
+|  |                     +------------------------------------------Ornithorhynchus_anatinus
++--| (52)
+|  +--------Myotis_brandtii
+|
++------Tursiops_truncatus
+
+
+Consensus tree in newick format: 
+
+(Canis_familiaris:0.0731810772,((((Pongo_abelii:0.0574926850,Tupaia_belangeri:0.0843087258)58:0.0038926565,Mus_musculus:0.1512261215)100:0.0072890502,(Loxodonta_africana:0.0658554746,(Dasypus_novemcinctus:0.0618727625,(Monodelphis_domestica:0.1795605727,Ornithorhynchus_anatinus:0.3714291711)100:0.1116085282)72:0.0041143074)100:0.0117925903)100:0.0115433655,Myotis_brandtii:0.0817640787)52:0.0025078766,Tursiops_truncatus:0.0621029455);
+
+ALISIM COMMAND
+--------------
+To simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis, you can use the following command:
+
+--alisim simulated_MSA -t results/04_concat/concat.treefile -p results/04_concat/concat.best_model.nex
+
+To mimic the alignment used to produce this analysis, i.e. simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis *and* copying the same gap positions as the original alignment, you can use the following command:
+
+iqtree -s <alignment.phy> --alisim mimicked_MSA
+
+To simulate any number of alignments in either of the two commandlines above, use the --num-alignments options, for example mimic 100 alignments you would use the command line:
+
+iqtree -s <alignment.phy> --alisim mimicked_MSA --num-alignments 100
+
+For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
+
+TIME STAMP
+----------
+
+Date and time: Sun Dec  6 18:40:23 2026
+Total CPU time used: 353.46134 seconds (0h:5m:53s)
+Total wall-clock time used: 99.63698602 seconds (0h:1m:39s)
+

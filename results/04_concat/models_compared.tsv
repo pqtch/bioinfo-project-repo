@@ -1,0 +1,11 @@
+locus	gene_tree_model	concat_model	same
+locus_51	HKY+F+G4		no
+locus_52	HKY+F+G4		no
+locus_53	TPM3u+F+G4		no
+locus_54	GTR+F+G4		no
+locus_55	GTR+F+I+G4		no
+locus_56	TVM+F+G4		no
+locus_57	TVM+F+I+G4		no
+locus_58	GTR+F+I+R2		no
+locus_59	GTR+I+G4		no
+locus_60	TIM3+F+I+R2		no
