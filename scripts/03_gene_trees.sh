@@ -8,7 +8,7 @@
 ### what this step does: picks a substitution model and infers one ML tree with ultrafast bootstrap support per locus
 ### reads:   results/02_mafft/*_aligned.fasta; THREADS and SEED from config.sh
 ### writes:  results/03_gene_trees/
-### software: IQ-TREE 2 (command iqtree2 or iqtree); the version used is written to results/03_gene_trees/versions.txt
+### software: IQ-TREE 3.1.4 tested (command iqtree3, iqtree2 or iqtree); the version used is written to results/03_gene_trees/versions.txt
 ### install:  conda install -c conda-forge -c bioconda iqtree
 ### run:      bash scripts/03_gene_trees.sh   (on erdos, after conda activate bioinformatics)
 
@@ -24,8 +24,8 @@ source config.sh
 OUT="results/03_gene_trees"
 mkdir -p "$OUT"
 
-### find the IQ-TREE command: conda installs it as iqtree2 or iqtree depending on the version
-IQTREE=$(command -v iqtree2 || command -v iqtree || true)
+### find the IQ-TREE command: conda installs it as iqtree3, iqtree2 or iqtree depending on the version
+IQTREE=$(command -v iqtree3 || command -v iqtree2 || command -v iqtree || true)
 if [ -z "$IQTREE" ]; then
     echo "IQ-TREE not found: install it with conda install -c conda-forge -c bioconda iqtree" >&2
     exit 1

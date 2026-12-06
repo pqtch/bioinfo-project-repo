@@ -115,7 +115,7 @@ mafft --localpair --maxiterate 1000 --thread "$THREADS" "$file" > "$OUT/${locus}
 
 **Script:** [`scripts/03_gene_trees.sh`](scripts/03_gene_trees.sh) · **Writes:** `results/03_gene_trees/` · **Spec step:** 4
 
-**Tool.** IQ-TREE infers maximum likelihood (ML) phylogenies: it searches for the tree and branch lengths that make the alignment most probable under a model of DNA substitution (Minh et al. 2020). Its ModelFinder first fits many substitution models to the alignment and picks the best one (Kalyaanamoorthy et al. 2017), and its ultrafast bootstrap (UFBoot) puts a support value on every branch far faster than the standard bootstrap (Hoang et al. 2018; see Bibliography).
+**Tool.** IQ-TREE infers maximum likelihood (ML) phylogenies: it searches for the tree and branch lengths that make the alignment most probable under a model of DNA substitution (Minh et al. 2020; Wong et al. 2025). Its ModelFinder first fits many substitution models to the alignment and picks the best one (Kalyaanamoorthy et al. 2017), and its ultrafast bootstrap (UFBoot) puts a support value on every branch far faster than the standard bootstrap (Hoang et al. 2018; see Bibliography).
 
 **Why this tool.** The spec names IQ-TREE with ModelFinder and ultrafast bootstrap, and we used it in class (class 25). It chooses the model and builds the tree in one command, and the same program does the partitioned concatenation in step 04, so the gene trees and the concatenation tree come from the same likelihood code. RAxML-NG is the main alternative (see About).
 
@@ -131,7 +131,7 @@ mafft --localpair --maxiterate 1000 --thread "$THREADS" "$file" > "$OUT/${locus}
 | `--prefix` | the name every output file starts with | `results/03_gene_trees/<locus>` |
 | `-redo` | overwrite the outputs of an earlier run (IQ-TREE otherwise refuses) | on, so the script can be re-run |
 
-The script finds IQ-TREE as `iqtree2` or `iqtree` (conda installs it under either name, depending on the version) and records the version in `results/03_gene_trees/versions.txt`.
+We ran IQ-TREE 3.1.4; every option above works the same in IQ-TREE 2. The script finds IQ-TREE as `iqtree3`, `iqtree2` or `iqtree` (conda installs it under one of these names, depending on the version) and records the version in `results/03_gene_trees/versions.txt`.
 
 **Caveats.**
 - UFBoot values are not standard bootstrap values: a branch is usually called well supported at UFBoot ≥ 95, not ≥ 70.
@@ -161,6 +161,7 @@ The script finds IQ-TREE as `iqtree2` or `iqtree` (conda installs it under eithe
 - Minh BQ, Schmidt HA, Chernomor O, Schrempf D, Woodhams MD, von Haeseler A, Lanfear R. 2020. IQ-TREE 2: new models and efficient methods for phylogenetic inference in the genomic era. *Molecular Biology and Evolution* 37(5): 1530–1534. https://doi.org/10.1093/molbev/msaa015
 - O'Leary NA, Cox E, Holmes JB, et al. 2024. Exploring and retrieving sequence and metadata for species across the tree of life with NCBI Datasets. *Scientific Data* 11: 732. https://doi.org/10.1038/s41597-024-03571-y
 - Shah N, Nute MG, Warnow T, Pop M. 2019. Misunderstood parameter of NCBI BLAST impacts the correctness of bioinformatics workflows. *Bioinformatics* 35(9): 1613–1614. https://doi.org/10.1093/bioinformatics/bty833
+- Wong TKF, Ly-Trong N, Ren H, Baños H, Roger AJ, Susko E, Bielow C, De Maio N, Goldman N, Hahn MW, Huttley G, Lanfear R, Minh BQ. 2025. IQ-TREE 3: phylogenomic inference software using complex evolutionary models. Preprint, *EcoEvoRxiv*. https://doi.org/10.32942/X2P62N
 
 ## Use of AI tools
 
