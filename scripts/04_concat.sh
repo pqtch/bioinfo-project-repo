@@ -96,13 +96,16 @@ column -t "$OUT/logL_comparison.tsv"
 awk -F'\t' 'NR == 2 && $3 <= 0 { print "WARNING: the sum of the gene-tree logLs is not higher than the concatenation logL" > "/dev/stderr" }' "$OUT/logL_comparison.tsv"
 
 ### compare the model chosen for each partition with the model chosen for its gene tree in step 03
-### (each partition's line in concat.best_scheme.nex reads "<model>: <locus>_aligned.fasta{<rate>}"; blank if not found)
+### (each line after "charpartition" in concat.best_scheme.nex reads "<model>: <locus>_aligned.fasta,"; blank if not found)
 printf "locus\tgene_tree_model\tconcat_model\tsame\n" > "$OUT/models_compared.tsv"
 for file in results/02_mafft/*_aligned.fasta; do
     locus=$(basename "$file" _aligned.fasta)
     gene_model=$(awk -F'\t' -v locus="$locus" '$1 == locus { print $2 }' results/03_gene_trees/best_models.tsv)
-    concat_model=$(awk -v name="${locus}_aligned" 'index($0, name) && index($0, "{") { sub(/^[ \t]+/, ""); sub(/:.*/, ""); print; exit }' "$OUT/concat.best_scheme.nex")
+    concat_model=$(awk -v name="${locus}_aligned" '/charpartition/ { p = 1; next } p && index($0, name) { sub(/^[ \t]+/, ""); sub(/:.*/, ""); print; exit }' "$OUT/concat.best_scheme.nex")
     same=$([ "$gene_model" = "$concat_model" ] && echo yes || echo no)
     printf "%s\t%s\t%s\t%s\n" "$locus" "$gene_model" "$concat_model" "$same" >> "$OUT/models_compared.tsv"
 done
 column -t "$OUT/models_compared.tsv"
+
+### stop if a partition's model could not be read (IQ-TREE changed the format of concat.best_scheme.nex)
+awk -F'\t' 'NR > 1 && $3 == "" { print "no model for " $1 " in concat.best_scheme.nex" > "/dev/stderr"; bad = 1 } END { exit bad }' "$OUT/models_compared.tsv"

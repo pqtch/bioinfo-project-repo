@@ -140,7 +140,7 @@ We ran IQ-TREE 3.1.4; every option above works the same in IQ-TREE 2. The script
 - IQ-TREE tests whether each sequence's base composition fits the alignment's average (a chi-square test). The models assume one composition for the whole tree, and 0 to 5 sequences per locus fail this test; the script copies each log's per-sequence table (percent gaps, test result, p-value) into `results/03_gene_trees/sequence_checks.tsv`; the treeshrew fails in loci 54, 55, 56 and 60. Composition bias can pull together unrelated sequences that happen to have similar composition.
 - With short alignments IQ-TREE warns that the thread count is too high; this changes the speed, not the tree.
 - The gene trees are unrooted; they are rooted on the outgroup only for plotting (step 06).
-- The seed makes a run reproducible only with the same IQ-TREE version and the same number of threads.
+- The seed makes a run reproducible only with the same IQ-TREE version and the same number of threads, and with several threads not exactly. Our second run, with the same seed and 4 threads, gave the same topology and model for every locus. One UFBoot value changed by 1 in loci 53, 58 and 60, and one log-likelihood in the fourth decimal place.
 - The script takes each locus's best model from the `.iqtree` report and the log-likelihood of its ML tree from the `.log` into `results/03_gene_trees/best_models.tsv` and `log_likelihoods.tsv` (for the locus table), adds the log-likelihoods into `sum_logL.txt` (for step 04), and stops if any locus lacks either value or its per-sequence table.
 
 **Command.**
@@ -177,8 +177,8 @@ We ran IQ-TREE 3.1.4; every option above works the same in IQ-TREE 2. The script
 - `-p` reads every file in the folder as a partition, so the script empties the folder and copies in only the alignments from step 02. The taxon names must be the same in every alignment.
 - The sum of the gene-tree log-likelihoods (step 03) should be slightly higher (less negative) than the concatenation log-likelihood: the concatenation forces all loci onto one tree, while each gene tree is free to fit its own locus. If the sum is lower, the inputs differ from step 03's or a search failed, and the script warns.
 - Concatenation assumes all loci share one history. Incomplete lineage sorting breaks that assumption, and concatenation can then give a wrong tree with high support. That is why we also build an ASTRAL tree (step 05).
-- UFBoot on thousands of concatenated sites often gives 100 on every branch. That measures how consistent the sites are, not whether the loci agree; step 07 asks how many gene trees support each arrangement.
-- The script writes the concatenation logL, the gene-tree sum and their difference to `results/04_concat/logL_comparison.tsv`, and IQ-TREE's warnings to `warnings.tsv`. It also writes each partition's model next to step 03's model for the same locus to `models_compared.tsv`. ModelFinder fits each partition on the shared tree rather than on its own gene tree, so a model can differ from step 03's. A blank model means the script could not read it from `concat.best_scheme.nex`; check that file by hand.
+- UFBoot on thousands of concatenated sites tends to give high support. That measures how consistent the sites are, not whether the loci agree; step 07 asks how many gene trees support each arrangement.
+- The script writes the concatenation logL, the gene-tree sum and their difference to `results/04_concat/logL_comparison.tsv`, and IQ-TREE's warnings to `warnings.tsv`. It also writes each partition's model next to step 03's model for the same locus to `models_compared.tsv`. ModelFinder fits each partition on the shared tree rather than on its own gene tree, so a model can differ from step 03's. The script stops if it cannot read a partition's model from `concat.best_scheme.nex`. To force step 03's models instead, give IQ-TREE a NEXUS partition file that names each locus's model; we let ModelFinder choose, as the spec's example does.
 
 **Command.**
 ```bash
@@ -188,7 +188,15 @@ cp results/02_mafft/*_aligned.fasta "$OUT/alignments/"
 "$IQTREE" -p "$OUT/alignments" -m MFP -B 1000 -bnni -T "$THREADS" --seed "$SEED" --prefix "$OUT/concat" -redo > /dev/null
 ```
 
-**Result.** *To be written after the run on erdos:* the concatenation logL against the gene-tree sum (`results/04_concat/logL_comparison.tsv`), whether the partition models match step 03 (`models_compared.tsv`), any warnings (`warnings.tsv`), and the support values in `concat.treefile`.
+**Result.** The concatenation tree has a log-likelihood of −239,906.29. The ten gene trees sum to −239,249.49, which is higher by 656.80 log-likelihood units (`results/04_concat/logL_comparison.tsv`). This is the expected sign and size: the two are close, and the sum is higher because each gene tree may fit its own locus. ModelFinder chose the same model as step 03 for six loci and a different one for four (`models_compared.tsv`):
+- locus 55: GTR+F+I+G4 in step 03, GTR+F+I+R2 here
+- locus 58: GTR+F+I+R2 in step 03, GTR+F+R3 here
+- locus 59: GTR+I+G4 in step 03, SYM+I+G4 here
+- locus 60: TIM3+F+I+R2 in step 03, TIM2+F+R3 here
+
+All four are close variants. Loci 55 and 58 keep the GTR rate matrix and change only how rates vary across sites. Locus 59 keeps everything but the base frequencies (SYM is GTR with equal frequencies). Locus 60 swaps TIM3 for TIM2, which has as many parameters but ties a different pair of rates together, and changes its rate variation. The only warnings (`warnings.tsv`) are the three loci whose sequences are more than 50% gaps, as in step 03.
+
+In the concatenation tree (`concat.treefile`) the treeshrew groups with the orangutan, with UFBoot 58, below the 95 threshold. The clade of treeshrew, orangutan and mouse has UFBoot 100. So the concatenation puts the three focal taxa together with confidence, but does not resolve which two are closest. Steps 05 and 07 ask whether the gene trees and ASTRAL agree.
 
 ## Challenges
 
