@@ -79,7 +79,7 @@ blastn -task blastn -query "$file" -db "$DB" -evalue 1e-10 -max_target_seqs 5 -n
 ```
 The script then writes two tables. `results/01_blast/species_best_hits.tsv` has one row per locus and species: the gene of that species' best hit, with its `pident`, `length`, `evalue` and `bitscore` (gene `none` if the species has no hit). `results/01_blast/gene_identifications.tsv` gives each locus the gene most of its species hit best: `locus`, `gene`, `species_agreeing` (e.g. `10/10`) and `other_genes` (each species that disagrees, as `species:gene`, or `-`).
 
-**Result.** *To be written after the run on erdos:* the gene of each locus, from `results/01_blast/gene_identifications.tsv`.
+**Result.** Every locus was identified with e-values of 0 or below 1e-100, and in nine of the ten loci all ten species hit the same mouse gene. In locus 56 nine species hit *Cacna1f* and the opossum hit *Cacna1c* (see Caveats), so the locus is *Cacna1f*. The gene of each locus is in `results/01_blast/gene_identifications.tsv`, and each species' best hit is in `results/01_blast/species_best_hits.tsv`. The genes agree with an earlier run of the same search made with the first version of this script. Each gene's function, for the locus table, comes from NCBI Gene (step 08).
 
 ### Step 02 — align each locus with MAFFT
 
