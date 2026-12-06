@@ -34,9 +34,10 @@ mafft --version 2>&1 | tee "$OUT/versions.txt"
 ### align the unaligned sequences of each locus; MAFFT's progress report goes to a log per locus
 for file in "$DATA_DIR"/*.fasta; do
     locus=$(basename "$file" .fasta)
-    ### --auto: MAFFT picks the alignment strategy (L-INS-i, FFT-NS-i or FFT-NS-2) from the data size
+    ### --localpair --maxiterate 1000: L-INS-i, the most accurate strategy, for every locus
+    ### (--auto would pick a faster, less accurate one for the longer loci, so loci would differ in method)
     ### --thread: number of CPU threads
-    mafft --auto --thread "$THREADS" "$file" > "$OUT/${locus}_aligned.fasta" 2> "$OUT/${locus}_mafft.log"
+    mafft --localpair --maxiterate 1000 --thread "$THREADS" "$file" > "$OUT/${locus}_aligned.fasta" 2> "$OUT/${locus}_mafft.log"
     echo "finished ${locus}"
 done
 
@@ -50,7 +51,7 @@ ls "$OUT"/*_aligned.fasta | wc -l
 ### count the sequences in each alignment (should equal the number of species)
 grep -c '^>' "$OUT"/*_aligned.fasta
 
-### record the strategy --auto chose for each locus (the first word of the line after "Strategy:" in the log; blank if MAFFT printed none)
+### record the strategy MAFFT reports for each locus (should be L-INS-i for all) (the first word of the line after "Strategy:" in the log; blank if MAFFT printed none)
 printf "locus\tstrategy\n" > "$OUT/strategies.tsv"
 for file in "$DATA_DIR"/*.fasta; do
     locus=$(basename "$file" .fasta)

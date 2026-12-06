@@ -87,13 +87,13 @@ The script then writes two tables. `results/01_blast/species_best_hits.tsv` has 
 
 **Tool.** MAFFT builds a multiple sequence alignment: it inserts gaps so that homologous positions of all sequences line up in the same column. Its fast strategies (FFT-NS-2, FFT-NS-i) find matching regions quickly with a fast Fourier transform and then build a progressive alignment, which FFT-NS-i refines over several rounds. Its accurate strategy (L-INS-i) refines the alignment iteratively using local pairwise alignments of every pair of sequences (Katoh & Standley 2013; see Bibliography).
 
-**Why this tool.** The spec names MAFFT, and we used it in class (class 25). It is fast and accurate for a few sequences thousands of sites long. A codon-aware aligner is the alternative (see About).
+**Why this tool.** The spec names MAFFT, and we used it in class (class 25). It is accurate for a few sequences thousands of sites long. We force its most accurate strategy, L-INS-i, on every locus so all ten are aligned the same way; with ten sequences per locus the extra run time is affordable. A codon-aware aligner is the alternative (see About).
 
 **Options.**
 | Option | What it does | Our value |
 |---|---|---|
-| `--auto` | MAFFT picks a strategy from the data size: L-INS-i for small data, FFT-NS-i or FFT-NS-2 for larger | on; the script records the choice for each locus in `results/02_mafft/strategies.tsv` |
-| `--localpair --maxiterate 1000` | forces L-INS-i (accurate, slow) | not used: `--auto` decides |
+| `--localpair --maxiterate 1000` | L-INS-i: local pairwise alignments of every pair of sequences, then up to 1000 rounds of iterative refinement; the most accurate strategy, and slow | on, for every locus; the script records the strategy MAFFT reports in `results/02_mafft/strategies.tsv` |
+| `--auto` | MAFFT picks a strategy from the data size: L-INS-i for small data, FFT-NS-i or FFT-NS-2 for larger | not used: on our data it chose L-INS-i for the three shortest loci, FFT-NS-i for six and FFT-NS-2 for the longest, so the loci would be aligned by different methods |
 | `--globalpair --maxiterate 1000` | G-INS-i, for sequences that align along their whole length | not used |
 | `--thread` | CPU threads | `THREADS` from `config.sh` |
 
@@ -106,7 +106,7 @@ The script then writes two tables. `results/01_blast/species_best_hits.tsv` has 
 
 **Command.**
 ```bash
-mafft --auto --thread "$THREADS" "$file" > "$OUT/${locus}_aligned.fasta" 2> "$OUT/${locus}_mafft.log"
+mafft --localpair --maxiterate 1000 --thread "$THREADS" "$file" > "$OUT/${locus}_aligned.fasta" 2> "$OUT/${locus}_mafft.log"
 ```
 
 **Result.** *To be written after the run on erdos:* alignment lengths from `results/02_mafft/alignment_lengths.tsv`, strategies from `results/02_mafft/strategies.tsv`.
