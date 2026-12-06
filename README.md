@@ -111,6 +111,43 @@ mafft --localpair --maxiterate 1000 --thread "$THREADS" "$file" > "$OUT/${locus}
 
 **Result.** MAFFT reported L-INS-i for all ten loci (`results/02_mafft/strategies.tsv`), and every alignment holds all ten species. The alignments range from about 1,000 to 10,600 sites; each locus's length is in `results/02_mafft/alignment_lengths.tsv`. Compared with an earlier run using `--auto`, seven loci came out the same length and three (loci 55, 56 and 58, all aligned with FFT-NS-i under `--auto`) came out shorter, by 64, 1 and 1 sites.
 
+### Step 03 — one ML gene tree per locus with IQ-TREE
+
+**Script:** [`scripts/03_gene_trees.sh`](scripts/03_gene_trees.sh) · **Writes:** `results/03_gene_trees/` · **Spec step:** 4
+
+**Tool.** IQ-TREE infers maximum likelihood (ML) phylogenies: it searches for the tree and branch lengths that make the alignment most probable under a model of DNA substitution (Minh et al. 2020). Its ModelFinder first fits many substitution models to the alignment and picks the best one (Kalyaanamoorthy et al. 2017), and its ultrafast bootstrap (UFBoot) puts a support value on every branch far faster than the standard bootstrap (Hoang et al. 2018; see Bibliography).
+
+**Why this tool.** The spec names IQ-TREE with ModelFinder and ultrafast bootstrap, and we used it in class (class 25). It chooses the model and builds the tree in one command, and the same program does the partitioned concatenation in step 04, so the gene trees and the concatenation tree come from the same likelihood code. RAxML-NG is the main alternative (see About).
+
+**Options.**
+| Option | What it does | Our value |
+|---|---|---|
+| `-s` | the input alignment | each `results/02_mafft/<locus>_aligned.fasta` |
+| `-m MFP` | ModelFinder Plus: fits substitution models (with base frequencies, invariant sites, gamma or FreeRate rate variation) and uses the best by BIC for the tree search | on; `-m TEST` would test fewer models, a named model (`-m GTR+G`) would skip the test |
+| `-B 1000` | ultrafast bootstrap with this many replicates | 1000, the minimum IQ-TREE allows |
+| `-bnni` | optimizes each bootstrap tree by nearest-neighbour interchange (NNI), which reduces UFBoot's overestimation of support when the model is violated | on |
+| `-T` | CPU threads | `THREADS` from `config.sh` |
+| `--seed` | random seed for the tree search and bootstrap | `SEED` from `config.sh`, so a re-run gives the same trees |
+| `--prefix` | the name every output file starts with | `results/03_gene_trees/<locus>` |
+| `-redo` | overwrite the outputs of an earlier run (IQ-TREE otherwise refuses) | on, so the script can be re-run |
+
+The script finds IQ-TREE as `iqtree2` or `iqtree` (conda installs it under either name, depending on the version) and records the version in `results/03_gene_trees/versions.txt`.
+
+**Caveats.**
+- UFBoot values are not standard bootstrap values: a branch is usually called well supported at UFBoot ≥ 95, not ≥ 70.
+- Each gene tree has only ten taxa and comes from one locus, so short or partial sequences (the treeshrew in every locus; the platypus in loci 53, 54 and 57; the elephant in locus 57) can give weakly supported or wrong branches. This gene tree estimation error carries into ASTRAL (step 05), which takes the gene trees as given; step 07 discusses it.
+- IQ-TREE treats gaps and `N` as missing data, and warns about identical sequences and about sequences with many gaps. The script counts the warnings in each log.
+- The gene trees are unrooted; they are rooted on the outgroup only for plotting (step 06).
+- The seed makes a run reproducible only with the same IQ-TREE version and the same number of threads.
+- The script takes each locus's best model from the `.iqtree` report and the log-likelihood of its ML tree from the `.log` into `results/03_gene_trees/best_models.tsv` and `log_likelihoods.tsv` (for the locus table), adds the log-likelihoods into `sum_logL.txt` (for step 04), and stops if any locus lacks either value.
+
+**Command.**
+```bash
+"$IQTREE" -s "$file" -m MFP -B 1000 -bnni -T "$THREADS" --seed "$SEED" --prefix "$OUT/${locus}" -redo > /dev/null
+```
+
+**Result.** *To be written after the run on erdos:* the models chosen (`results/03_gene_trees/best_models.tsv`), the range of log-likelihoods (`log_likelihoods.tsv`) and their sum (`sum_logL.txt`), and any warnings worth noting.
+
 ## Challenges
 
 *To be written.*
@@ -118,7 +155,10 @@ mafft --localpair --maxiterate 1000 --thread "$THREADS" "$file" > "$OUT/${locus}
 ## Bibliography
 
 - Camacho C, Coulouris G, Avagyan V, Ma N, Papadopoulos J, Bealer K, Madden TL. 2009. BLAST+: architecture and applications. *BMC Bioinformatics* 10: 421. https://doi.org/10.1186/1471-2105-10-421
+- Hoang DT, Chernomor O, von Haeseler A, Minh BQ, Vinh LS. 2018. UFBoot2: improving the ultrafast bootstrap approximation. *Molecular Biology and Evolution* 35(2): 518–522. https://doi.org/10.1093/molbev/msx281
+- Kalyaanamoorthy S, Minh BQ, Wong TKF, von Haeseler A, Jermiin LS. 2017. ModelFinder: fast model selection for accurate phylogenetic estimates. *Nature Methods* 14(6): 587–589. https://doi.org/10.1038/nmeth.4285
 - Katoh K, Standley DM. 2013. MAFFT multiple sequence alignment software version 7: improvements in performance and usability. *Molecular Biology and Evolution* 30(4): 772–780. https://doi.org/10.1093/molbev/mst010
+- Minh BQ, Schmidt HA, Chernomor O, Schrempf D, Woodhams MD, von Haeseler A, Lanfear R. 2020. IQ-TREE 2: new models and efficient methods for phylogenetic inference in the genomic era. *Molecular Biology and Evolution* 37(5): 1530–1534. https://doi.org/10.1093/molbev/msaa015
 - O'Leary NA, Cox E, Holmes JB, et al. 2024. Exploring and retrieving sequence and metadata for species across the tree of life with NCBI Datasets. *Scientific Data* 11: 732. https://doi.org/10.1038/s41597-024-03571-y
 - Shah N, Nute MG, Warnow T, Pop M. 2019. Misunderstood parameter of NCBI BLAST impacts the correctness of bioinformatics workflows. *Bioinformatics* 35(9): 1613–1614. https://doi.org/10.1093/bioinformatics/bty833
 
