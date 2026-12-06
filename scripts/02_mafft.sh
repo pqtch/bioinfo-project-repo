@@ -9,7 +9,7 @@
 ### reads:   data/raw/*.fasta; THREADS from config.sh
 ### writes:  results/02_mafft/
 ### software: MAFFT; the version used is written to results/02_mafft/versions.txt
-### install:  conda install -c bioconda -c conda-forge mafft
+### install:  conda install -c conda-forge -c bioconda mafft
 ### run:      bash scripts/02_mafft.sh   (on erdos, after conda activate bioinformatics)
 
 set -euo pipefail
