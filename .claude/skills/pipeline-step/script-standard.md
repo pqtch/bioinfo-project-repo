@@ -18,6 +18,7 @@ Built from Jose Barba's class tutorials (`fordham_bioinformatics`, classes 17, 1
 - **`set -euo pipefail`**, so a failed command stops the run instead of feeding an empty file to the next step.
 - **Software in the header:** the tool, the version it was tested with, and the `conda install` line.
 - **Writes only to `results/NN_<step>/`**; reads only `data/raw/`, `config.sh` and earlier steps' `results/`.
+- **Warnings and errors go into a table,** not just onto the screen: each distinct `WARNING`/error line of the tool's log with its count, in `results/NN_<step>/warnings.tsv` (`locus`, `count`, `warning`, or `count`, `warning` for a single run), plus any per-sequence checks the tool prints. The README's Result cites these files, so nobody has to read the logs by hand. Stop the script (`exit 1`) when an expected value is missing, rather than writing an empty field.
 - **Safe to re-run:** `mkdir -p`, overwrite its own outputs, and skip slow one-time setup (a BLAST database) when it already exists.
 - **No trailing `\\`** at the end of a block (it leaves the shell waiting at a `>` prompt).
 
