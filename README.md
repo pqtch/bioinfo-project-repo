@@ -137,6 +137,8 @@ We ran IQ-TREE 3.1.4; every option above works the same in IQ-TREE 2. The script
 - UFBoot values are not standard bootstrap values: a branch is usually called well supported at UFBoot ≥ 95, not ≥ 70.
 - Each gene tree has only ten taxa and comes from one locus, so short or partial sequences (the treeshrew in every locus; the platypus in loci 53, 54 and 57; the elephant in locus 57) can give weakly supported or wrong branches. This gene tree estimation error carries into ASTRAL (step 05), which takes the gene trees as given; step 07 discusses it.
 - IQ-TREE treats gaps and `N` as missing data, and warns about identical sequences and about sequences with many gaps. The script counts the warnings in each log.
+- IQ-TREE tests whether each sequence's base composition fits the alignment's average (a chi-square test). The models assume one composition for the whole tree, and 0 to 5 sequences per locus fail this test (the per-sequence table near the top of each `.log`); the treeshrew fails in loci 54, 55, 56 and 60. Composition bias can pull together unrelated sequences that happen to have similar composition.
+- With short alignments IQ-TREE warns that the thread count is too high; this changes the speed, not the tree.
 - The gene trees are unrooted; they are rooted on the outgroup only for plotting (step 06).
 - The seed makes a run reproducible only with the same IQ-TREE version and the same number of threads.
 - The script takes each locus's best model from the `.iqtree` report and the log-likelihood of its ML tree from the `.log` into `results/03_gene_trees/best_models.tsv` and `log_likelihoods.tsv` (for the locus table), adds the log-likelihoods into `sum_logL.txt` (for step 04), and stops if any locus lacks either value.
@@ -146,7 +148,10 @@ We ran IQ-TREE 3.1.4; every option above works the same in IQ-TREE 2. The script
 "$IQTREE" -s "$file" -m MFP -B 1000 -bnni -T "$THREADS" --seed "$SEED" --prefix "$OUT/${locus}" -redo > /dev/null
 ```
 
-**Result.** *To be written after the run on erdos:* the models chosen (`results/03_gene_trees/best_models.tsv`), the range of log-likelihoods (`log_likelihoods.tsv`) and their sum (`sum_logL.txt`), and any warnings worth noting.
+**Result.** IQ-TREE 3.1.4 built a tree for all ten loci. ModelFinder chose nine different models for the ten loci (`results/03_gene_trees/best_models.tsv`). Only loci 51 and 52 share one, HKY+F+G4, and every model includes rate variation across sites (`+G4` gamma or `+R2` FreeRate), so the loci evolve differently enough to be fitted separately in step 04. Locus 59's model, GTR+I+G4, has no `+F` in its name, but its report shows base frequencies counted from the alignment, as with `+F`. The log-likelihoods run from −4,718.3 (locus 51, the shortest alignment) to −43,806.5 (locus 60, the longest) (`log_likelihoods.tsv`), and they sum to −239,249.49 (`sum_logL.txt`), which step 04 compares with the concatenation tree. The warnings in the logs:
+- Locus 51's 106 warnings are all the same hint, that 4 threads are more than such a short alignment needs. This affects speed, not the tree. We keep `-T` fixed rather than use `-T AUTO` because the seed only reproduces a run with the same number of threads.
+- Loci 53, 54 and 57 warn that a sequence is more than 50% gaps: the platypus in all three (70%, 81% and 91%) and also the elephant in locus 57 (53%), the partial sequences known from the data.
+- In locus 54 the NNI tree search needed an unusually large number of steps to converge (five warnings), a sign that its likelihood surface is flat and its tree less certain.
 
 ## Challenges
 
