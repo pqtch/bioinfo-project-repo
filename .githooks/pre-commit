@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Refuses a commit when README.md shows a command that no script runs (rules.md 1: one source per fact).
+# Every line inside a ```bash block in README.md must appear, as written, in some scripts/*.sh.
+# A one-off command no script runs (git clone, conda activate) goes in a ```console block instead.
+# On once per clone: git config core.hooksPath .githooks
+cd "$(git rev-parse --show-toplevel)" || exit 1
+python3 - <<'PY'
+import glob, re, sys
+try:
+    readme = open("README.md").read()
+except FileNotFoundError:
+    sys.exit(0)
+script_lines = set()
+for s in glob.glob("scripts/*.sh"):
+    for line in open(s):
+        script_lines.add(line.strip().rstrip("\\").strip())
+missing = []
+for block in re.findall(r"^```bash\n(.*?)^```", readme, re.S | re.M):
+    for line in block.splitlines():
+        l = line.strip().rstrip("\\").strip()
+        if l and l not in script_lines:
+            missing.append(l)
+if missing:
+    print("commit refused: README.md shows commands that no script in scripts/ runs:", file=sys.stderr)
+    for l in missing:
+        print("  " + l, file=sys.stderr)
+    print("copy them from the script exactly, or put a one-off command in a ```console block", file=sys.stderr)
+    sys.exit(1)
+PY

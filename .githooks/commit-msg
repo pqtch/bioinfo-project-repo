@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Agent commits only (Claude Code sets CLAUDECODE=1 in its shell): refuses a message that breaks
+# .claude/rules/commit.md — one line "<area>: <what changed>", area one of step NN, readme, config, agent,
+# docs, data — then adds the trailers "Agent: Claude Code" and "Agent-Session: <id>", which tie the
+# commit to docs/ai-use-log.md and tell .githooks/pre-push which commits to check. People commit freely.
+# On once per clone: git config core.hooksPath .githooks
+[ "${CLAUDECODE:-}" = "1" ] || exit 0
+subject=$(grep -v '^#' "$1" | head -n 1)
+case "$subject" in
+  "Merge "*|"Revert "*) exit 0 ;;
+esac
+if ! printf '%s\n' "$subject" | grep -Eq '^(step [0-9]{2}|readme|config|agent|docs|data): [a-z0-9].{0,68}$'; then
+  echo "commit refused: \"$subject\"" >&2
+  echo "write '<area>: <what changed>', lowercase, under 72 characters; areas: step NN, readme, config, agent, docs, data" >&2
+  echo "see .claude/rules/commit.md" >&2
+  exit 1
+fi
+git interpret-trailers --in-place \
+  --trailer "Agent: Claude Code" \
+  --trailer "Agent-Session: ${CLAUDE_CODE_SESSION_ID:0:8}" "$1"
