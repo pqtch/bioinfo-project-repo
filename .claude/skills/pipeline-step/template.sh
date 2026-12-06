@@ -9,7 +9,7 @@
 ### reads:   <data/raw/*.fasta or results/MM_<previous step>/>
 ### writes:  results/NN_<step>/
 ### software: <tool> <version tested>
-### install:  conda install -c bioconda -c conda-forge <package>
+### install:  conda install -c conda-forge -c bioconda <package>
 ### run:      bash scripts/NN_<step>.sh   (on erdos, after conda activate bioinformatics)
 
 set -euo pipefail
