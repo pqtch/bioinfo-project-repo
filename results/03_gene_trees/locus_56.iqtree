@@ -136,10 +136,10 @@ JC+G4            -24649.822   49335.643 -        0   49335.759 -        0   4945
 F81+I+G4         -24648.326   49334.652 -        0   49334.780 -        0   49461.771 -        0
 JC+I+G4          -24648.327   49334.653 -        0   49334.782 -        0   49461.772 -        0
 JC+I+G4          -24648.327   49334.653 -        0   49334.782 -        0   49461.772 -        0
-JC+R2            -24652.346   49342.691 -        0   49342.819 -        0   49469.810 -        0
-JC+I+R2          -24650.953   49341.906 -        0   49342.047 -        0   49475.715 -        0
+JC+R2            -24652.345   49342.689 -        0   49342.818 -        0   49469.808 -        0
+JC+I+R2          -24650.952   49341.904 -        0   49342.046 -        0   49475.713 -        0
 JC+R3            -24648.924   49339.848 -        0   49340.004 -        0   49480.348 -        0
-JC+I+R3          -24648.535   49341.070 -        0   49341.241 -        0   49488.261 -        0
+JC+I+R3          -24648.535   49341.070 -        0   49341.241 -        0   49488.260 -        0
 JC+I             -24680.265   49396.529 -        0   49396.645 -        0   49516.958 -        0
 JC               -25343.472   50720.944 -        0   50721.048 -        0   50834.682 -        0
 
@@ -226,7 +226,7 @@ Numbers in parentheses are  ultrafast bootstrap support (%)
 
 Tree in newick format:
 
-(Dasypus_novemcinctus:0.0617325919,(Loxodonta_africana:0.0606472403,(((Canis_familiaris:0.0594833211,Tursiops_truncatus:0.0401233491)46:0.0015978605,Myotis_brandtii:0.0505890691)100:0.0095481416,((Tupaia_belangeri:0.0631344178,Pongo_abelii:0.0473589429)93:0.0066018136,Mus_musculus:0.1342635840)74:0.0064353383)75:0.0118918293)56:0.0092675046,(Monodelphis_domestica:0.2197934826,Ornithorhynchus_anatinus:0.2772254779)100:0.1657017162);
+(Dasypus_novemcinctus:0.0617325924,(Loxodonta_africana:0.0606472407,(((Canis_familiaris:0.0594833214,Tursiops_truncatus:0.0401233492)46:0.0015978606,Myotis_brandtii:0.0505890695)100:0.0095481416,((Tupaia_belangeri:0.0631344181,Pongo_abelii:0.0473589432)93:0.0066018135,Mus_musculus:0.1342635856)74:0.0064353384)75:0.0118918293)56:0.0092675046,(Monodelphis_domestica:0.2197934874,Ornithorhynchus_anatinus:0.2772254844)100:0.1657017198);
 
 CONSENSUS TREE
 --------------
@@ -262,13 +262,13 @@ Numbers in parentheses are bootstrap supports (%)
 
 Consensus tree in newick format: 
 
-(Dasypus_novemcinctus:0.0616909870,(Loxodonta_africana:0.0606638077,(((Canis_familiaris:0.0594953466,Tursiops_truncatus:0.0401304777)46:0.0015978046,Myotis_brandtii:0.0505998212)100:0.0095503852,((Tupaia_belangeri:0.0631470790,Pongo_abelii:0.0473676425)93:0.0066035849,Mus_musculus:0.1342934173)74:0.0064368444)75:0.0118811210)56:0.0093351460,(Monodelphis_domestica:0.2198402363,Ornithorhynchus_anatinus:0.2772716349)100:0.1656506050);
+(Dasypus_novemcinctus:0.0616909875,(Loxodonta_africana:0.0606638081,(((Canis_familiaris:0.0594953469,Tursiops_truncatus:0.0401304778)46:0.0015978047,Myotis_brandtii:0.0505998216)100:0.0095503852,((Tupaia_belangeri:0.0631470793,Pongo_abelii:0.0473676427)93:0.0066035849,Mus_musculus:0.1342934188)74:0.0064368445)75:0.0118811210)56:0.0093351460,(Monodelphis_domestica:0.2198402410,Ornithorhynchus_anatinus:0.2772716414)100:0.1656506086);
 
 ALISIM COMMAND
 --------------
 To simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis, you can use the following command:
 
---alisim simulated_MSA -t results/03_gene_trees/locus_56.treefile -m "TVM{2.00414,6.62147,1.10492,0.862954}+F{0.215354,0.287498,0.269228,0.22792}+G4{0.294313}" --length 5946
+--alisim simulated_MSA -t results/03_gene_trees/locus_56.treefile -m "TVM{2.00414,6.62148,1.10492,0.862954}+F{0.215354,0.287498,0.269228,0.22792}+G4{0.294313}" --length 5946
 
 To mimic the alignment used to produce this analysis, i.e. simulate an alignment of the same length as the original alignment, using the tree and model parameters estimated from this analysis *and* copying the same gap positions as the original alignment, you can use the following command:
 
@@ -283,7 +283,7 @@ For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
 TIME STAMP
 ----------
 
-Date and time: Sun Dec  6 18:32:51 2026
-Total CPU time used: 41.756717 seconds (0h:0m:41s)
-Total wall-clock time used: 10.55648804 seconds (0h:0m:10s)
+Date and time: Sun Dec  6 18:47:54 2026
+Total CPU time used: 42.421363 seconds (0h:0m:42s)
+Total wall-clock time used: 10.72663021 seconds (0h:0m:10s)
 

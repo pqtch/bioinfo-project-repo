@@ -22,7 +22,7 @@ FORMAT labels=no weights=yes confidences=no intervals=no;
 MATRIX
 	100	 2,
 	100	 9,
-	77	 2 9,
+	76	 2 9,
 	100	 5,
 	46	 2 5 9,
 	100	 8,

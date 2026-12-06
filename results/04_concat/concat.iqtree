@@ -69,16 +69,16 @@ Best-fit model according to BIC: HKY+F+G4:locus_51_aligned.fasta,HKY+F+G4:locus_
 List of best-fit models per partition:
 
   ID  Model                  LogL         AIC      w-AIC        AICc     w-AICc         BIC      w-BIC
-   1  HKY+F+G4          -4731.014    9474.028 - 6.95e-310    9474.114 - 6.95e-310    9503.415 - 4.94e-324
-   2  HKY+F+G4          -8367.484   16746.967 - 6.95e-310   16747.010 - 6.95e-310   16780.567 - 4.94e-324
-   3  TPM3u+F+G4       -15209.391   30432.781 - 6.95e-310   30432.818 - 6.95e-310   30474.870 - 4.94e-324
-   4  GTR+F+G4         -19865.458   39750.916 - 6.95e-310   39750.971 - 6.95e-310   39813.824 - 4.94e-324
-   5  GTR+F+I+R2       -26260.311   52544.621 - 6.95e-310   52544.683 - 6.95e-310   52622.858 - 4.94e-324
-   6  TVM+F+G4         -23754.974   47527.948 - 6.95e-310   47527.978 - 6.95e-310   47588.162 - 4.94e-324
-   7  TVM+F+I+G4       -36883.828   73787.656 - 6.95e-310   73787.683 - 6.95e-310   73857.678 - 4.94e-324
-   8  GTR+F+R3         -25555.475   51136.950 - 6.95e-310   51137.003 - 6.95e-310   51225.951 - 4.94e-324
-   9  SYM+I+G4         -35341.652   70699.304 - 6.95e-310   70699.321 - 6.95e-310   70755.804 - 4.94e-324
-  10  TIM2+F+R3        -43938.007   87898.015 - 6.95e-310   87898.040 - 6.95e-310   87978.010 - 4.94e-324
+   1  HKY+F+G4          -4731.014    9474.028 - 6.95e-310    9474.114 - 6.93e-310    9503.415 - 4.94e-324
+   2  HKY+F+G4          -8367.484   16746.967 - 6.95e-310   16747.010 - 6.93e-310   16780.567 - 4.94e-324
+   3  TPM3u+F+G4       -15209.391   30432.781 - 6.95e-310   30432.818 - 6.93e-310   30474.870 - 4.94e-324
+   4  GTR+F+G4         -19865.458   39750.916 - 6.95e-310   39750.971 - 6.93e-310   39813.824 - 4.94e-324
+   5  GTR+F+I+R2       -26260.311   52544.621 - 6.95e-310   52544.683 - 6.93e-310   52622.858 - 4.94e-324
+   6  TVM+F+G4         -23754.974   47527.948 - 6.95e-310   47527.978 - 6.93e-310   47588.162 - 4.94e-324
+   7  TVM+F+I+G4       -36883.828   73787.656 - 6.95e-310   73787.683 - 6.93e-310   73857.678 - 4.94e-324
+   8  GTR+F+R3         -25555.480   51136.961 - 6.95e-310   51137.013 - 6.93e-310   51225.962 - 4.94e-324
+   9  SYM+I+G4         -35341.652   70699.304 - 6.95e-310   70699.321 - 6.93e-310   70755.804 - 4.94e-324
+  10  TIM2+F+R3        -43938.013   87898.027 - 6.95e-310   87898.052 - 6.93e-310   87978.022 - 4.94e-324
 
 AIC, w-AIC   : Akaike information criterion scores and weights.
 AICc, w-AICc : Corrected AIC scores and weights.
@@ -93,32 +93,32 @@ SUBSTITUTION PROCESS
 Edge-linked-proportional partition model with separate substitution models and separate rates across sites
 
   ID  Model           Speed  Parameters
-   1  HKY+F+G4       1.0258  HKY{4.73175}+F{0.201301,0.324835,0.21837,0.255494}+G4{0.377817}
-   2  HKY+F+G4       0.7346  HKY{5.97798}+F{0.210195,0.289857,0.281141,0.218806}+G4{0.426136}
-   3  TPM3u+F+G4     1.2727  TPM3u{1.39426,5.7386}+F{0.24254,0.271262,0.272342,0.213856}+G4{0.700696}
-   4  GTR+F+G4       1.3108  GTR{1.15358,3.6241,0.554004,0.935904,4.57983}+F{0.330942,0.215557,0.217343,0.236158}+G4{1.23993}
-   5  GTR+F+I+R2     1.3316  GTR{1.66465,3.06776,2.41395,0.471618,7.04383}+F{0.235102,0.26995,0.325619,0.16933}+I{0.411191}+R2{0.471311,0.857821,0.117498,5.06986}
-   6  TVM+F+G4       0.8519  TVM{1.96322,6.30705,1.08114,0.903644}+F{0.215354,0.287498,0.269228,0.22792}+G4{0.311285}
-   7  TVM+F+I+G4     1.2423  TVM{1.05724,4.40904,0.607342,1.09812}+F{0.322191,0.197045,0.217468,0.263296}+I{0.243105}+G4{1.73218}
-   8  GTR+F+R3       0.7365  GTR{1.59352,5.5386,0.643385,1.01955,9.22393}+F{0.232533,0.277817,0.268008,0.221642}+R3{0.754957,0.112717,0.232434,2.77441,0.0126087,21.4165}
-   9  SYM+I+G4       0.8182  SYM{2.83906,6.87282,1.10369,1.84427,15.6421}+FQ+I{0.339452}+G4{0.627318}
-  10  TIM2+F+R3      0.9146  TIM2{1.28087,5.18263,8.08877}+F{0.210892,0.306284,0.272806,0.210018}+R3{0.671772,0.0881393,0.299532,2.12304,0.0286955,10.6244}
+   1  HKY+F+G4       1.0258  HKY{4.73134}+F{0.201301,0.324835,0.21837,0.255494}+G4{0.377815}
+   2  HKY+F+G4       0.7347  HKY{5.97792}+F{0.210195,0.289857,0.281141,0.218806}+G4{0.426133}
+   3  TPM3u+F+G4     1.2728  TPM3u{1.39418,5.73885}+F{0.24254,0.271262,0.272342,0.213856}+G4{0.700683}
+   4  GTR+F+G4       1.3109  GTR{1.15364,3.62419,0.554028,0.935963,4.57998}+F{0.330942,0.215557,0.217343,0.236158}+G4{1.23988}
+   5  GTR+F+I+R2     1.3326  GTR{1.67323,3.08249,2.4269,0.473892,7.08058}+F{0.235102,0.26995,0.325619,0.16933}+I{0.411275}+R2{0.471481,0.858281,0.117244,5.07775}
+   6  TVM+F+G4       0.8520  TVM{1.96297,6.30645,1.08101,0.903005}+F{0.215354,0.287498,0.269228,0.22792}+G4{0.311284}
+   7  TVM+F+I+G4     1.2418  TVM{1.06163,4.42837,0.60984,1.10362}+F{0.322191,0.197045,0.217468,0.263296}+I{0.243382}+G4{1.73513}
+   8  GTR+F+R3       0.7364  GTR{1.59401,5.53819,0.64373,1.02157,9.22567}+F{0.232533,0.277817,0.268008,0.221642}+R3{0.754902,0.112683,0.232462,2.77395,0.0126363,21.3746}
+   9  SYM+I+G4       0.8175  SYM{2.79339,6.76516,1.08468,1.80953,15.3786}+FQ+I{0.339453}+G4{0.627643}
+  10  TIM2+F+R3      0.9151  TIM2{1.28093,5.18668,8.09523}+F{0.210892,0.306284,0.272806,0.210018}+R3{0.671632,0.0879662,0.299593,2.12077,0.028775,10.6186}
 
 MAXIMUM LIKELIHOOD TREE
 -----------------------
 
-Log-likelihood of the tree: -239906.2894 (s.e. 844.8037)
+Log-likelihood of the tree: -239906.2779 (s.e. 844.8080)
 Unconstrained log-likelihood (without tree): -300921.8750
 Number of free parameters (#branches + #model parameters): 108
-Akaike information criterion (AIC) score: 480028.5788
-Corrected Akaike information criterion (AICc) score: 480029.0055
-Bayesian information criterion (BIC) score: 480991.9685
+Akaike information criterion (AIC) score: 480028.5559
+Corrected Akaike information criterion (AICc) score: 480028.9826
+Bayesian information criterion (BIC) score: 480991.9456
 
-Marginal log-likelihood of the tree: -242051.0215
-Marginal Akaike information criterion (mAIC) score: 484318.0429
+Marginal log-likelihood of the tree: -242051.3314
+Marginal Akaike information criterion (mAIC) score: 484318.6628
 
 Total tree length (sum of branch lengths): 1.3416
-Sum of internal branch lengths: 0.1528 (11.3875% of tree length)
+Sum of internal branch lengths: 0.1528 (11.3881% of tree length)
 
 NOTE: Tree is UNROOTED although outgroup taxon 'Canis_familiaris' is drawn at root
 Numbers in parentheses are  ultrafast bootstrap support (%)
@@ -145,13 +145,13 @@ Numbers in parentheses are  ultrafast bootstrap support (%)
 
 Tree in newick format:
 
-(Canis_familiaris:0.0731830867,((((Pongo_abelii:0.0574956922,Tupaia_belangeri:0.0843125878)58:0.0038916620,Mus_musculus:0.1512340284)100:0.0072886532,(Loxodonta_africana:0.0658592060,(Dasypus_novemcinctus:0.0618831210,(Monodelphis_domestica:0.1795387744,Ornithorhynchus_anatinus:0.3714571321)100:0.1116395312)72:0.0041122044)100:0.0117928255)100:0.0115442425,Myotis_brandtii:0.0817666929)52:0.0025075287,Tursiops_truncatus:0.0621044695);
+(Canis_familiaris:0.0731840569,((((Pongo_abelii:0.0574935618,Tupaia_belangeri:0.0843139607)58:0.0038933900,Mus_musculus:0.1512353301)100:0.0072915327,(Loxodonta_africana:0.0658568644,(Dasypus_novemcinctus:0.0618819544,(Monodelphis_domestica:0.1795295792,Ornithorhynchus_anatinus:0.3714162466)100:0.1116342787)72:0.0041126382)100:0.0117928037)100:0.0115451527,Myotis_brandtii:0.0817681510)52:0.0025084923,Tursiops_truncatus:0.0621055141);
 
 CONSENSUS TREE
 --------------
 
 Consensus tree is constructed from 1000 bootstrap trees
-Log-likelihood of consensus tree: -239906.289442
+Log-likelihood of consensus tree: -239906.277944
 Robinson-Foulds distance between ML tree and consensus tree: 0
 
 Branches with support >0.000000% are kept (extended consensus)
@@ -181,7 +181,7 @@ Numbers in parentheses are bootstrap supports (%)
 
 Consensus tree in newick format: 
 
-(Canis_familiaris:0.0731810772,((((Pongo_abelii:0.0574926850,Tupaia_belangeri:0.0843087258)58:0.0038926565,Mus_musculus:0.1512261215)100:0.0072890502,(Loxodonta_africana:0.0658554746,(Dasypus_novemcinctus:0.0618727625,(Monodelphis_domestica:0.1795605727,Ornithorhynchus_anatinus:0.3714291711)100:0.1116085282)72:0.0041143074)100:0.0117925903)100:0.0115433655,Myotis_brandtii:0.0817640787)52:0.0025078766,Tursiops_truncatus:0.0621029455);
+(Canis_familiaris:0.0731861671,((((Pongo_abelii:0.0574961697,Tupaia_belangeri:0.0843172569)58:0.0038931519,Mus_musculus:0.1512420111)100:0.0072904744,(Loxodonta_africana:0.0658595721,(Dasypus_novemcinctus:0.0618783460,(Monodelphis_domestica:0.1795714275,Ornithorhynchus_anatinus:0.3714440226)100:0.1116210268)72:0.0041144459)100:0.0117932198)100:0.0115443960,Myotis_brandtii:0.0817703127)52:0.0025076499,Tursiops_truncatus:0.0621073335);
 
 ALISIM COMMAND
 --------------
@@ -202,7 +202,7 @@ For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
 TIME STAMP
 ----------
 
-Date and time: Sun Dec  6 18:40:23 2026
-Total CPU time used: 353.46134 seconds (0h:5m:53s)
-Total wall-clock time used: 99.63698602 seconds (0h:1m:39s)
+Date and time: Sun Dec  6 18:54:55 2026
+Total CPU time used: 365.555394 seconds (0h:6m:5s)
+Total wall-clock time used: 102.7930281 seconds (0h:1m:42s)
 

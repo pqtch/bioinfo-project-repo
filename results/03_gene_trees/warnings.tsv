@@ -1,0 +1,6 @@
+locus	count	warning
+locus_51	106	WARNING: Number of threads seems too high for short alignments. Use -T AUTO to determine best number of threads.
+locus_53	1	WARNING: 1 sequences contain more than 50% gaps/ambiguity
+locus_54	1	WARNING: 1 sequences contain more than 50% gaps/ambiguity
+locus_54	5	WARNING: NNI search needs unusual large number of steps (10) to converge!
+locus_57	1	WARNING: 2 sequences contain more than 50% gaps/ambiguity
