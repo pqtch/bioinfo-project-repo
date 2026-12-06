@@ -9,7 +9,7 @@
 ### reads:   data/raw/*.fasta; BLAST_REF_ACCESSION, BLAST_DB_DIR, THREADS from config.sh
 ### writes:  results/01_blast/ (and, once, the BLAST database in BLAST_DB_DIR, outside the repo)
 ### software: BLAST+ and NCBI Datasets CLI; the versions used are written to results/01_blast/versions.txt
-### install:  conda install -c bioconda -c conda-forge blast ncbi-datasets-cli unzip
+### install:  conda install -c conda-forge -c bioconda blast ncbi-datasets-cli unzip
 ### run:      bash scripts/01_blast.sh   (on erdos, after conda activate bioinformatics)
 
 set -euo pipefail
