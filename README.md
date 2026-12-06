@@ -63,10 +63,11 @@ Check that the tools are found: `blastn -version`, `datasets --version`, `mafft 
 | `-num_threads` | CPU threads | `THREADS` from `config.sh` |
 
 **Caveats.**
-- A single reference names each locus by its **mouse ortholog**. Close paralogs (for example `Cacna1e` and `Cacna1f`) can score almost as well, so the table reports the best hit's identity and e-value, and how many species agree on the gene, not only the name.
+- A single reference names each locus by its **mouse ortholog**. Close paralogs (for example `Cacna1e` and `Cacna1f`) can score almost as well, so the script reports every species' best hit and how many species agree on the gene, not only the name. In our data the opossum's best hit in locus 56 is *Cacna1c*, a related calcium-channel gene, while the other nine species hit *Cacna1f*.
 - `-max_target_seqs` is not a "best N" filter: BLAST applies it during the search, so it can drop a better hit (Shah et al. 2019). We keep five and read the first row (the best e-value), which is enough to name the gene.
 - BLAST names the gene, not its function. Each gene's function in the locus table comes from NCBI Gene or UniProt, cited there.
-- The mouse sequence in each locus finds itself at about 100% identity. That is expected and does not affect the other species.
+- A hit can cover only part of a sequence: BLAST reports separate matching stretches (HSPs), and the first row is the best one. So `pident` and `length` describe that stretch, not the whole sequence (in locus 54 the orangutan's best hit covers 761 of its 3,645 bases).
+- The mouse sequence in a locus need not match its own reference exactly. OrthoMaM's mouse *Map3k19* (locus 54) matches the GRCm39 coding sequence at 93.9%, so it is probably a different gene model or isoform; we have not checked which. This does not change the gene's name.
 - The database (several hundred MB) is built once, in `BLAST_DB_DIR` outside the repository. The script skips the download and the build when they already exist.
 
 **Command.**
@@ -76,7 +77,7 @@ unzip -o "$REF_DIR/cds.zip" -d "$REF_DIR"
 makeblastdb -in "$CDS" -dbtype nucl -parse_seqids -out "$DB"
 blastn -task blastn -query "$file" -db "$DB" -evalue 1e-10 -max_target_seqs 5 -num_threads "$THREADS" -outfmt "6 qseqid sseqid pident length evalue bitscore stitle" > "$OUT/${locus}_blast.tsv"
 ```
-The script then gives each locus the gene that most of its species hit best, and writes it to `results/01_blast/gene_identifications.tsv` (`locus`, `gene`, `top_hit_pident`, `top_hit_evalue`, `species_agreeing`).
+The script then writes two tables. `results/01_blast/species_best_hits.tsv` has one row per locus and species: the gene of that species' best hit, with its `pident`, `length`, `evalue` and `bitscore` (gene `none` if the species has no hit). `results/01_blast/gene_identifications.tsv` gives each locus the gene most of its species hit best: `locus`, `gene`, `species_agreeing` (e.g. `10/10`) and `other_genes` (each species that disagrees, as `species:gene`, or `-`).
 
 **Result.** *To be written after the run on erdos:* the gene of each locus, from `results/01_blast/gene_identifications.tsv`.
 

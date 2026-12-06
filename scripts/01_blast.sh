@@ -66,30 +66,62 @@ for file in "$DATA_DIR"/*.fasta; do
     echo "finished ${locus}"
 done
 
+#################################################
+##### each species' best hit, in every locus ####
+#################################################
+
+### for each locus: list every species in the FASTA file and its best hit (its first row; BLAST sorts
+### each query's hits best first), with the gene read from the hit's [gene=...] tag;
+### a species with no hit at all gets gene "none" and empty columns
+### note: a hit can cover only part of a sequence, so pident and length describe that part
+printf "locus\tspecies\tgene\tpident\tlength\tevalue\tbitscore\n" > "$OUT/species_best_hits.tsv"
+for file in "$DATA_DIR"/*.fasta; do
+    locus=$(basename "$file" .fasta)
+    awk -F'\t' -v locus="$locus" '
+        FNR == NR {
+            if (/^>/) { sp = substr($0, 2); sub(/[ \t].*/, "", sp); order[++n] = sp }
+            next
+        }
+        !($1 in row) {
+            gene = "none"
+            if (match($7, /\[gene=[^]]+\]/)) gene = substr($7, RSTART + 6, RLENGTH - 7)
+            row[$1] = gene "\t" $3 "\t" $4 "\t" $5 "\t" $6
+        }
+        END {
+            for (i = 1; i <= n; i++) print locus "\t" order[i] "\t" ((order[i] in row) ? row[order[i]] : "none\t\t\t\t")
+        }' "$file" "$OUT/${locus}_blast.tsv" >> "$OUT/species_best_hits.tsv"
+done
+
 ######################################
 ##### name the gene of each locus ####
 ######################################
 
-### for each locus: take each species' best hit (its first row), read the gene from [gene=...],
-### and keep the gene most species hit best; report that gene's best identity and e-value,
-### and how many species agree on it
-printf "locus\tgene\ttop_hit_pident\ttop_hit_evalue\tspecies_agreeing\n" > "$OUT/gene_identifications.tsv"
-for file in "$DATA_DIR"/*.fasta; do
-    locus=$(basename "$file" .fasta)
-    awk -F'\t' -v locus="$locus" '
-        !($1 in seen) {
-            seen[$1] = 1; nspecies++
-            gene = "none"
-            if (match($7, /\[gene=[^]]+\]/)) gene = substr($7, RSTART + 6, RLENGTH - 7)
-            votes[gene]++
-            if (!(gene in bits) || $6 + 0 > bits[gene] + 0) { bits[gene] = $6; pident[gene] = $3; evalue[gene] = $5 }
+### from the species table: the gene of each locus is the one most of its species hit best;
+### species_agreeing counts them, other_genes lists any species whose best hit is another gene ("-" if none)
+### (the table is read twice: the first pass counts the votes, the second finds the species that disagree)
+printf "locus\tgene\tspecies_agreeing\tother_genes\n" > "$OUT/gene_identifications.tsv"
+awk -F'\t' '
+    FNR == 1 { next }
+    FNR == NR {
+        if (!($1 in total)) order[++k] = $1
+        total[$1]++
+        if (!(($1, $3) in votes)) genes[$1] = genes[$1] " " $3
+        votes[$1, $3]++
+        next
+    }
+    {
+        if (!($1 in best)) {
+            m = split(genes[$1], g, " "); best[$1] = g[1]
+            for (i = 2; i <= m; i++) if (votes[$1, g[i]] > votes[$1, best[$1]]) best[$1] = g[i]
         }
-        END {
-            best = "none"
-            for (g in votes) if (best == "none" || votes[g] > votes[best]) best = g
-            print locus "\t" best "\t" pident[best] "\t" evalue[best] "\t" votes[best] + 0 "/" nspecies + 0
-        }' "$OUT/${locus}_blast.tsv" >> "$OUT/gene_identifications.tsv"
-done
+        if ($3 != best[$1]) other[$1] = other[$1] (other[$1] == "" ? "" : ",") $2 ":" $3
+    }
+    END {
+        for (i = 1; i <= k; i++) {
+            L = order[i]
+            print L "\t" best[L] "\t" votes[L, best[L]] "/" total[L] "\t" (other[L] == "" ? "-" : other[L])
+        }
+    }' "$OUT/species_best_hits.tsv" "$OUT/species_best_hits.tsv" >> "$OUT/gene_identifications.tsv"
 
 ##############################
 ##### inspect the output #####
@@ -98,5 +130,8 @@ done
 ### count the BLAST tables (should equal the number of loci)
 ls "$OUT"/*_blast.tsv | wc -l
 
-### show the gene table; every species should agree (e.g. 10/10) for each locus
+### count the rows of the species table (should equal loci x species)
+tail -n +2 "$OUT/species_best_hits.tsv" | wc -l
+
+### show the gene table; every species should agree (e.g. 10/10), or other_genes names the ones that do not
 column -t "$OUT/gene_identifications.tsv"
