@@ -109,7 +109,7 @@ The script then writes two tables. `results/01_blast/species_best_hits.tsv` has 
 mafft --localpair --maxiterate 1000 --thread "$THREADS" "$file" > "$OUT/${locus}_aligned.fasta" 2> "$OUT/${locus}_mafft.log"
 ```
 
-**Result.** *To be written after the run on erdos:* alignment lengths from `results/02_mafft/alignment_lengths.tsv`, strategies from `results/02_mafft/strategies.tsv`.
+**Result.** MAFFT reported L-INS-i for all ten loci (`results/02_mafft/strategies.tsv`), and every alignment holds all ten species. The alignments range from about 1,000 to 10,600 sites; each locus's length is in `results/02_mafft/alignment_lengths.tsv`. Compared with an earlier run using `--auto`, seven loci came out the same length and three (loci 55, 56 and 58, all aligned with FFT-NS-i under `--auto`) came out shorter, by 64, 1 and 1 sites.
 
 ## Challenges
 
