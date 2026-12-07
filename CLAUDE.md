@@ -7,7 +7,10 @@ A row points at a path and says only enough to decide whether to open it; open t
 
 | Path | What it is |
 |---|---|
-| `README.md` | the tutorial: the graded write-up, step by step |
+| `README.md` | the tutorial in brief: the graded write-up, one short entry per step, results |
+| `docs/tutorial/` | the tutorial in full: one page per step (tool, options, caveats, commands, result), plus setup and data |
+| `docs/about.md`, `docs/challenges.md`, `docs/ai-use.md` | the full About, Challenges and Use of AI tools sections; the README summarizes them |
+| `docs/claude-code.md` | how the agent setup works (CLAUDE.md, rules, skill, hooks, git checks) and how to reuse it |
 | `config.sh` | the one file a group edits: data folder, outgroup, focal taxa, threads |
 | `data/raw/` | the input loci, one unaligned FASTA per locus; read-only (`data/CLAUDE.md`) |
 | `docs/assignment.md` | the professor's project spec, verbatim |
@@ -19,7 +22,7 @@ A row points at a path and says only enough to decide whether to open it; open t
 | `.claude/skills/pipeline-step/` | how to write one step: script standard, templates, one instruction file per step |
 | `.claude/hooks/` | guards (protected paths, pipeline tools) and the AI-use logger; `test_guards.sh` tests them |
 | `.claude/settings.json` | registers the hooks |
-| `.githooks/` | commit-message, README-command and pre-push checks; on with `git config core.hooksPath .githooks` |
+| `.githooks/` | commit-message, tutorial-command (README and `docs/tutorial/`) and pre-push checks; on with `git config core.hooksPath .githooks` |
 
 ## Rules
 In [.claude/rules/](.claude/rules/): `rules.md` (how work is done here), `commit.md` (the commit standard), `lean.md` (working habits). Claude Code loads them automatically.
@@ -38,5 +41,4 @@ In [.claude/rules/](.claude/rules/): `rules.md` (how work is done here), `commit
 - **Step 06:** run on erdos 2026-12-06, Result written; both rooted trees have the same seven clades. Figures reworked after two runs (Bio.Phylo's own mid-branch labels turned off; both support figures drawn as cladograms; a third, `concat_tree_lengths`, to scale without support): re-run once, check the three figures, copy `results/06_plot/` back.
 - **Step 07:** run on erdos 2026-12-06; Result and discussion written: RF 0; gene-tree vote 4 (Tupaia, Pongo) / 4 (Tupaia, Mus) / 2 (Pongo, Mus), none UFBoot ≥ 95; the (Tupaia, Pongo) loci hold 55% of the sites. Re-run with `--lengths` (sites per vote); the results match the README. Step 06's gotree version now comes from `conda list`; re-running 06 would refresh `versions.txt`.
 - **Step 08:** run on erdos 2026-12-06, Result written; ten rows, no empty cells. Its table is pasted into the README from `locus_table.md`; re-paste after any re-run. `docs/gene_functions.tsv` is the one hand-written input: functions summarized from NCBI Gene (mouse GeneIDs from step 01's hits), fetched 2026-12-06.
-- **README:** About, Challenges and Use of AI tools drafted 2026-12-06. The AI section has one marked gap for the group: AI use the log does not cover (commit `fdb83d5`, the 2026-12-03 scripts, any chat assistant).
-- **Next:** the group fills that gap and reviews the three sections; prepare the talk. (Steps 03 and 04 were re-run on 2026-12-06 with the fixed scripts; all their result files are in and match the README.)
+- **README:** split 2026-12-06 into a short README (about 160 lines) and full pages in `docs/tutorial/`, `docs/challenges.md` and `docs/ai-use.md`, moved word for word.- **Next:** the group reviews the three sections; prepare the talk. (Steps 03 and 04 were re-run on 2026-12-06 with the fixed scripts; all their result files are in and match the README.)

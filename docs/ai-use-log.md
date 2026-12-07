@@ -2,6 +2,38 @@
 
 Written automatically by `.claude/hooks/log_ai_use.sh` (prompts, file changes, commands, skills) and by the guards (blocked calls). Agents cannot edit it. The README's "Use of AI tools" section summarizes it.
 
+- *Restored 2026-12-06: the entries from 17:15 to 17:40 were lost when this file was accidentally reset in a group member's terminal. They were rebuilt from session a6121e05's transcript with the logger's own rules, and checked against a copy of this log seen earlier that evening (the 28 entries from 17:23 to 17:29 match it line for line; the session start, 17:15, is taken from that copy). The entries from 17:30 to 17:40 come from the transcript alone.*
+- 2026-12-06 17:15 · a6121e05 · session start (startup, claude-opus-5-5)
+- 2026-12-06 17:23 · a6121e05 · prompt · "Rewrite scripts/run_blast.sh and run_mafft.sh as 01_blast.sh and 02_mafft.sh using the pipeline-step skill, and write their README sections."
+- 2026-12-06 17:23 · a6121e05 · Skill · pipeline-step
+- 2026-12-06 17:23 · a6121e05 · Bash · cd /home/patch/bioinfo-project-repo; S=.claude/skills/pipeline-step; for f in $S/steps/01_blast.md $S/steps/02_mafft.md $S/script-standard.md $S/template.sh $S…
+- 2026-12-06 17:23 · a6121e05 · BLOCKED Bash · agents don't run pipeline tools here (mafft); write it into a script and a group member runs it on erdos (rules.md 5).
+- 2026-12-06 17:23 · a6121e05 · Bash · cd /home/patch/bioinfo-project-repo; cat README.md; echo ====; cat results/sequence_identification_and_alignment/README.md results/sequence_identification_and_…
+- 2026-12-06 17:23 · a6121e05 · BLOCKED Bash · agents may not skip or change the commit checks; if a check refused your commit, fix what it named (.claude/rules/commit.md).
+- 2026-12-06 17:23 · a6121e05 · Bash · cd /home/patch/bioinfo-project-repo; cat docs/assignment.md; cat data/CLAUDE.md; head -c 600 results/sequence_identification_and_alignment/blast/locus_51_top_h…
+- 2026-12-06 17:24 · a6121e05 · Write · scripts/01_blast.sh
+- 2026-12-06 17:24 · a6121e05 · Write · scripts/02_mafft.sh
+- 2026-12-06 17:24 · a6121e05 · Bash · cd /home/patch/bioinfo-project-repo; bash -n scripts/01_blast.sh && echo ok01; bash -n scripts/02_mafft.sh && echo ok02
+- 2026-12-06 17:24 · a6121e05 · Bash · cd /tmp/claude-1000/-home-patch-bioinfo-project-repo/a6121e05-948c-4a41-952f-9203dac37d7b/scratchpad # extract the two awk programs from the scripts so the tes…
+- 2026-12-06 17:24 · a6121e05 · Bash · D=/tmp/claude-1000/-home-patch-bioinfo-project-repo/a6121e05-948c-4a41-952f-9203dac37d7b/scratchpad; mkdir -p $D; cd $D python3 - <<'PY' import re s1=open('/ho…
+- 2026-12-06 17:25 · a6121e05 · Edit · scripts/02_mafft.sh
+- 2026-12-06 17:25 · a6121e05 · Edit · scripts/02_mafft.sh
+- 2026-12-06 17:25 · a6121e05 · Write · README.md
+- 2026-12-06 17:25 · a6121e05 · Bash · cd /home/patch/bioinfo-project-repo; git rm -q scripts/run_blast.sh && git add scripts/01_blast.sh README.md && git commit -q -m "step 01: blast script to the …
+- 2026-12-06 17:25 · a6121e05 · Edit · README.md
+- 2026-12-06 17:25 · a6121e05 · Edit · README.md
+- 2026-12-06 17:25 · a6121e05 · Bash · cd /home/patch/bioinfo-project-repo; git rm -q scripts/run_mafft.sh && git add scripts/02_mafft.sh README.md && git commit -q -m "step 02: mafft script to the …
+- 2026-12-06 17:25 · a6121e05 · Bash · cd /home/patch/bioinfo-project-repo; rm bad.fa empty.tsv gene.awk len.awk ok.fa t.tsv; git status --short
+- 2026-12-06 17:28 · a6121e05 · prompt · "we need to setup a conda environment before running. add that to the readme steps"
+- 2026-12-06 17:28 · a6121e05 · Bash · cd /home/patch/bioinfo-project-repo; grep -n -B2 -A8 'All steps run on erdos' README.md
+- 2026-12-06 17:28 · a6121e05 · Edit · README.md
+- 2026-12-06 17:28 · a6121e05 · Bash · cd /home/patch/bioinfo-project-repo; git add README.md && git commit -q -m "readme: add setup section with the conda environment Co-Authored-By: Claude Opus 5.…
+- 2026-12-06 17:29 · a6121e05 · prompt · "yeah fix the headers"
+- 2026-12-06 17:29 · a6121e05 · Bash · cd /home/patch/bioinfo-project-repo; sed -i 's/conda install -c bioconda -c conda-forge/conda install -c conda-forge -c bioconda/' scripts/01_blast.sh scripts/…
+- 2026-12-06 17:29 · a6121e05 · Bash · cd /home/patch/bioinfo-project-repo; git diff --stat; C="Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" git commit -q -m "step 01: list conda-forge b…
+- 2026-12-06 17:37 · a6121e05 · prompt · "i already have a conda evironment set up. how do i check what it has and what it still needs for the stuff we are doing"
+- 2026-12-06 17:39 · a6121e05 · prompt · "<pasted_content id="3d73"> _openmp_mutex 4.5 20_gnu conda-forge _r-mutex 1.0.1 anacondar_1 conda-forge abyss 2.3.7 hec08913_1 bioconda alsa-lib 1.2.16.1 h7cc23…"
+- 2026-12-06 17:40 · a6121e05 · prompt · "okay the env is set. what commands do i run now?"
 - 2026-12-06 17:43 · a6121e05 · prompt · "<pasted_content id="3d73"> blastn: 2.17.0+ datasets version: 18.39.0 New version of client (18.42.0) available at https://ftp.ncbi.nlm.nih.gov/pub/datasets/com…"
 - 2026-12-06 17:43 · a6121e05 · Bash · cd /home/patch/bioinfo-project-repo; for l in 51 54 56 57; do awk -v l=$l '/^>/{if(n)print l, n, len, ns; n=substr($0,2); len=0; ns=0; next}{len+=length($0); n…
 - 2026-12-06 17:44 · a6121e05 · prompt · "<pasted_content id="3d73"> == locus_54 Tupaia_belangeri 69.149 2632 0.0 1054 Map3k19 Monodelphis_domestica 77.948 1111 0.0 892 Map3k19 Myotis_brandtii 72.189 4…"
@@ -198,3 +230,77 @@ Written automatically by `.claude/hooks/log_ai_use.sh` (prompts, file changes, c
 - 2026-12-06 20:02 · 65748c82 · prompt · "its fine we shouldn't assume from a picture"
 - 2026-12-06 20:02 · 65748c82 · Bash · git add CLAUDE.md && git commit -q -m "agent: record the treeshrew's place in the reference tree" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" …
 - 2026-12-06 20:02 · 65748c82 · Bash · git revert --no-edit 760a6e7 >/dev/null && git log --oneline -3 && grep -c 'Reference tree' CLAUDE.md
+- 2026-12-06 20:06 · 65748c82 · prompt · "okay i ran 07, here's the output <pasted_content id="6464"> python 3.14.7 biopython 1.88 gotree 0.5.2 ok clades do not depend on how the tree is written ok A+B…"
+- 2026-12-06 20:06 · 65748c82 · Bash · cat results/02_mafft/alignment_lengths.tsv; git status --short; ls results/07_compare; cat results/07_compare/rf_gotree.txt
+- 2026-12-06 20:06 · 65748c82 · Bash · grep -n 'add_argument("--out"\|votes = \[\]\|f.write("tree\\tarrangement\|votes.append\|f.write(f"{name}\\t{arrangement}\|f.write("arrangement\\tgene_trees\|st…
+- 2026-12-06 20:06 · 65748c82 · Edit · scripts/07_compare_trees.py
+- 2026-12-06 20:06 · 65748c82 · Edit · scripts/07_compare_trees.py
+- 2026-12-06 20:06 · 65748c82 · Edit · scripts/07_compare_trees.py
+- 2026-12-06 20:06 · 65748c82 · Bash · grep -n '^python3 scripts/07_compare_trees.py --gene' scripts/07_compare.sh README.md
+- 2026-12-06 20:07 · 65748c82 · BLOCKED Bash · this command changes results/, which agents may not change (data/CLAUDE.md, docs/CLAUDE.md, rules 2-3).
+- 2026-12-06 20:07 · 65748c82 · Edit · scripts/07_compare.sh
+- 2026-12-06 20:07 · 65748c82 · Bash · bash -n scripts/07_compare.sh && S=/tmp/claude-1000/s/268734128203/scratchpad/toy && printf 'locus\tsites\nl1\t100\nl2\t300\nl3\t600\n' > $S/len.tsv && V=/tmp/…
+- 2026-12-06 20:07 · 65748c82 · Edit · README.md
+- 2026-12-06 20:07 · 65748c82 · Edit · README.md
+- 2026-12-06 20:07 · 65748c82 · Edit · README.md
+- 2026-12-06 20:07 · 65748c82 · Edit · CLAUDE.md
+- 2026-12-06 20:07 · 65748c82 · Bash · git add scripts/07_compare.sh scripts/07_compare_trees.py README.md CLAUDE.md && git commit -q -m "step 07: add sites per vote and write the result and discuss…
+- 2026-12-06 20:09 · 65748c82 · prompt · "okay check the new 07 results"
+- 2026-12-06 20:09 · 65748c82 · Bash · git status --short && git log --oneline -3 && for f in rf.tsv rf_gotree.txt focal_votes.tsv focal_tally.tsv gene_tree_rf.tsv versions.txt; do echo "== $f"; col…
+- 2026-12-06 20:10 · 65748c82 · Edit · CLAUDE.md
+- 2026-12-06 20:10 · 65748c82 · Bash · git add CLAUDE.md && git commit -q -m "agent: update state after the step 07 re-run" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git log -1…
+- 2026-12-06 20:10 · 65748c82 · prompt · "okay go ahead with step 08"
+- 2026-12-06 20:10 · 65748c82 · Bash · cat .claude/skills/pipeline-step/steps/08_locus_table.md && grep -n -i 'table\|locus' docs/assignment.md | head -20 && ls results/01_blast results/02_mafft | h…
+- 2026-12-06 20:10 · 65748c82 · Bash · cat results/01_blast/gene_identifications.tsv && for f in results/01_blast/locus_*_blast.tsv; do head -1 $f | grep -o '\[gene=[^]]*\] \[db_xref=[^]]*\] \[prote…
+- 2026-12-06 20:10 · 65748c82 · Bash · cd /tmp/claude-1000/s/268734128203/scratchpad && mkdir -p ncbi && curl -s --max-time 60 -A "generic-client" "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esum…
+- 2026-12-06 20:11 · 65748c82 · Write · docs/gene_functions.tsv
+- 2026-12-06 20:11 · 65748c82 · Write · scripts/08_locus_table.sh
+- 2026-12-06 20:11 · 65748c82 · BLOCKED Bash · this command changes results/, which agents may not change (data/CLAUDE.md, docs/CLAUDE.md, rules 2-3).
+- 2026-12-06 20:11 · 65748c82 · BLOCKED Bash · agents don't run pipeline scripts (scripts/08_locus_table.sh); check syntax with 'bash -n scripts/08_locus_table.sh' and leave the run to a group member on erdos (rules.md 5).
+- 2026-12-06 20:11 · 65748c82 · Bash · bash -n scripts/08_locus_table.sh && echo ok
+- 2026-12-06 20:11 · 65748c82 · Bash · grep -n -i 'locus table\|step 08' README.md
+- 2026-12-06 20:11 · 65748c82 · Edit · README.md
+- 2026-12-06 20:11 · 65748c82 · Edit · README.md
+- 2026-12-06 20:12 · 65748c82 · Edit · README.md
+- 2026-12-06 20:12 · 65748c82 · Edit · CLAUDE.md
+- 2026-12-06 20:12 · 65748c82 · Bash · git add scripts/08_locus_table.sh docs/gene_functions.tsv README.md CLAUDE.md && git commit -q -m "step 08: locus table from earlier steps and gene functions" …
+- 2026-12-06 20:23 · 65748c82 · prompt · "error: results/03_gene_trees/best_models.tsv not found: run the step that writes it (or, for docs/gene_functions.tsv, write one row per gene: gene, function, s…"
+- 2026-12-06 20:23 · 65748c82 · Edit · scripts/08_locus_table.sh
+- 2026-12-06 20:23 · 65748c82 · Bash · bash -n scripts/08_locus_table.sh && git add scripts/08_locus_table.sh && git commit -q -m "step 08: name the fix for each missing input" -m "Co-Authored-By: C…
+- 2026-12-06 20:32 · 65748c82 · prompt · "which checks?"
+- 2026-12-06 20:40 · 65748c82 · prompt · "okay i just reran 03 and 08 and brought over the new results"
+- 2026-12-06 20:40 · 65748c82 · Bash · git status --short | head -30 && git diff --stat -- results/03_gene_trees | tail -3 && git diff -- results/03_gene_trees/best_models.tsv results/03_gene_trees/…
+- 2026-12-06 20:41 · 65748c82 · Bash · for f in results/03_gene_trees/locus_*.treefile; do a=$(git show HEAD:$f | sed -E 's/:[0-9.eE-]+//g'); b=$(sed -E 's/:[0-9.eE-]+//g' $f); ta=$(echo "$a" | sed …
+- 2026-12-06 20:41 · 65748c82 · Edit · README.md
+- 2026-12-06 20:41 · 65748c82 · Edit · CLAUDE.md
+- 2026-12-06 20:41 · 65748c82 · Edit · CLAUDE.md
+- 2026-12-06 20:41 · 65748c82 · Bash · git add README.md CLAUDE.md && git commit -q -m "step 08: write the locus table result" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" && git log…
+- 2026-12-06 20:42 · 65748c82 · prompt · "should we rerun 04-07 on the new 03 results? its the best option if things changed."
+- 2026-12-06 20:44 · 65748c82 · prompt · "does this output look right for 05? <pasted_content id="6464"> 10 finished ASTRAL tree finished annotated ASTRAL tree finished scoring the concatenation tree A…"
+- 2026-12-06 20:47 · 65748c82 · prompt · "okay i brought them over"
+- 2026-12-06 20:47 · 65748c82 · Bash · git status --short | grep -v 'results/03_gene_trees/locus_' ; echo ---; git diff --stat -- results/05_astral results/06_plot results/07_compare results/08_locu…
+- 2026-12-06 20:47 · 65748c82 · Bash · cat results/03_gene_trees/locus_*.treefile | cmp - results/05_astral/gene_trees.nwk && echo "05 input = current 03 trees"; for f in rf.tsv rf_gotree.txt focal_…
+- 2026-12-06 20:47 · 65748c82 · Edit · README.md
+- 2026-12-06 20:47 · 65748c82 · Bash · git add README.md && git commit -q -m "step 03: note the third re-run and the steps re-run after it" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com…
+- 2026-12-06 20:47 · 65748c82 · Edit · README.md
+- 2026-12-06 20:47 · 65748c82 · Bash · git add README.md && git commit -q -m "step 03: limit the re-run claim to the runs that were checked" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.co…
+- 2026-12-06 21:40 · 65748c82 · prompt · "yes go ahead"
+- 2026-12-06 21:40 · 65748c82 · Bash · wc -l docs/ai-use-log.md && head -30 docs/ai-use-log.md && git log --format='%h %ad %an | %s' --date=short | head -80 && git log --format='%(trailers:key=Agent…
+- 2026-12-06 21:40 · 65748c82 · Bash · awk -F' · ' '/^- 20/{split($1,d," "); s=$2; t=$3; sub(/ .*/,"",t); key=s; first[key]=first[key]?first[key]:d[2]" "d[3]; last[key]=d[2]" "d[3]; c[key" "t]++} EN…
+- 2026-12-06 21:41 · 65748c82 · Bash · git log --format='%h %ad %an | %s | %(trailers:key=Agent,valueonly,separator=%x2C)' --date=format:'%m-%d %H:%M' | awk -F'|' '{print}' | sed -n '40,70p'; git sh…
+- 2026-12-06 21:41 · 65748c82 · Edit · README.md
+- 2026-12-06 21:41 · 65748c82 · Edit · README.md
+- 2026-12-06 21:42 · 65748c82 · Edit · README.md
+- 2026-12-06 21:42 · 65748c82 · Edit · README.md
+- 2026-12-06 21:42 · 65748c82 · Edit · README.md
+- 2026-12-06 21:42 · 65748c82 · Edit · README.md
+- 2026-12-06 21:42 · 65748c82 · Edit · CLAUDE.md
+- 2026-12-06 21:42 · 65748c82 · Bash · sed -i 's/^README has a Setup section; About, Challenges and Use of AI tools are still placeholders\. //' CLAUDE.md; grep -n 'placeholders' CLAUDE.md; grep -n …
+- 2026-12-06 21:42 · 65748c82 · Edit · CLAUDE.md
+- 2026-12-06 21:42 · 65748c82 · Bash · git add README.md CLAUDE.md && git commit -q -m "readme: draft about, challenges and use of ai tools" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.co…
+- 2026-12-06 21:44 · 65748c82 · prompt · "go ahead and put the locus table in the readme"
+- 2026-12-06 21:44 · 65748c82 · Bash · cat results/08_locus_table/locus_table.md && git diff --quiet HEAD -- results/08_locus_table && git ls-files results/08_locus_table
+- 2026-12-06 21:45 · 65748c82 · Edit · README.md
+- 2026-12-06 21:45 · 65748c82 · Edit · README.md
+- 2026-12-06 21:45 · 65748c82 · Bash · python3 -I -c " r=open('README.md').read(); t=open('results/08_locus_table/locus_table.md').read() print('pasted copy matches file:', t in r)" && sed -i 's/ Th…
+- 2026-12-06 22:39 · 65748c82 · session start (compact, claude-opus-5-5)
