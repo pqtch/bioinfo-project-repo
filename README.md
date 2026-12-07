@@ -416,7 +416,7 @@ awk -F'\t' -v sum_logL="$sum_logL" '
 ' "$OUT/locus_table.tsv" > "$OUT/locus_table.md"
 ```
 
-**Result.** *To be written after the run on erdos;* the table will be [`results/08_locus_table/locus_table.md`](results/08_locus_table/locus_table.md).
+**Result.** The locus table is [`results/08_locus_table/locus_table.md`](results/08_locus_table/locus_table.md) (and `locus_table.tsv`): ten rows, one per locus, with no empty cells. The ten loci are ten different genes, with functions ranging from structural proteins of the extracellular matrix (*Col4a1*, *Fbn1*) to calcium channels (*Cacna1e*, *Cacna1f*), signalling (*Paqr5*, *Map3k19*), the synapse (*Csmd2*) and RNA processing (*Angel1*, *Setx*). The alignments run from 990 to 10,639 sites, 55,286 in all, and the sum of the ten gene-tree log-likelihoods is −239,249.49, the value step 04 compares with the concatenation. Every gene was identified by all ten species but *Cacna1f* (locus 56, 9/10; step 01).
 
 ## Challenges
 
