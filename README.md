@@ -401,7 +401,7 @@ The tree's other uncertain clades are also weak in both trees, so the agreement 
 - A join drops a row silently when its key is missing from one table. The script instead stops and names the locus or gene, and it checks that the table has as many rows as step 01 found loci.
 - The functions are summaries of database records, mostly predicted from sequence similarity (NCBI Gene says "predicted to" for Paqr5, Angel1, Map3k19 and Setx), and they describe the mouse gene, which is the BLAST reference.
 - Locus 56 is *Cacna1f* in nine species but the opossum hit *Cacna1c*, a paralog (step 01). The table's BLAST agreement column (9/10) keeps that visible.
-- `locus_table.md` is generated: the README links to it instead of keeping a hand-made copy that could fall behind.
+- `locus_table.md` is generated. The table in the Result below is pasted from it, so it falls behind if a step is re-run; after a re-run, paste the file in again.
 
 **Command.**
 The join, into `locus_table.tsv` (the input file names are set at the top of the script):
@@ -441,7 +441,23 @@ awk -F'\t' -v sum_logL="$sum_logL" '
 ' "$OUT/locus_table.tsv" > "$OUT/locus_table.md"
 ```
 
-**Result.** The locus table is [`results/08_locus_table/locus_table.md`](results/08_locus_table/locus_table.md) (and `locus_table.tsv`): ten rows, one per locus, with no empty cells. The ten loci are ten different genes, with functions ranging from structural proteins of the extracellular matrix (*Col4a1*, *Fbn1*) to calcium channels (*Cacna1e*, *Cacna1f*), signalling (*Paqr5*, *Map3k19*), the synapse (*Csmd2*) and RNA processing (*Angel1*, *Setx*). The alignments run from 990 to 10,639 sites, 55,286 in all, and the sum of the ten gene-tree log-likelihoods is −239,249.49, the value step 04 compares with the concatenation. Every gene was identified by all ten species but *Cacna1f* (locus 56, 9/10; step 01).
+**Result.** The locus table, pasted from [`results/08_locus_table/locus_table.md`](results/08_locus_table/locus_table.md) (also as `locus_table.tsv`):
+
+| Locus | Gene | Function | BLAST agreement | Sites | Best model (BIC) | Log-likelihood |
+|---|---|---|---|---|---|---|
+| locus_51 | *Paqr5* | membrane progestin receptor gamma, a member of the progestin and adipoQ receptor family; predicted signaling receptor in the plasma membrane | 10/10 | 990 | HKY+F+G4 | -4718.298 |
+| locus_52 | *Angel1* | angel homolog 1; predicted to bind mRNA 3' UTRs and the translation initiation factor eIF4E, with roles in mRNA processing and decay | 10/10 | 1998 | HKY+F+G4 | -8346.394 |
+| locus_53 | *Snx19* | sorting nexin 19; binds phosphatidylinositol 3-phosphate on early endosome membranes; involved in dense core granule maturation and insulin secretion | 10/10 | 3019 | TPM3u+F+G4 | -15149.303 |
+| locus_54 | *Map3k19* | mitogen-activated protein kinase kinase kinase 19; predicted protein kinase in signal transduction | 10/10 | 3987 | GTR+F+G4 | -19817.690 |
+| locus_55 | *Col4a1* | alpha-1 chain of type IV collagen, an essential component of basement membranes | 10/10 | 5013 | GTR+F+I+G4 | -26180.263 |
+| locus_56 | *Cacna1f* | alpha-1F subunit of an L-type voltage-gated calcium channel; needed for retinal development and vision (human mutations cause congenital stationary night blindness) | 9/10 | 5946 | TVM+F+G4 | -23694.724 |
+| locus_57 | *Setx* | senataxin, a predicted DNA/RNA helicase involved in terminating RNA polymerase II transcription (human mutations cause ALS type 4 and an ataxia) | 10/10 | 8121 | TVM+F+I+G4 | -36763.347 |
+| locus_58 | *Cacna1e* | alpha-1E subunit of the R-type voltage-gated calcium channel, which lets calcium into excitable cells such as neurons | 10/10 | 6948 | GTR+F+I+R2 | -25514.737 |
+| locus_59 | *Fbn1* | fibrillin-1, an extracellular-matrix glycoprotein of calcium-binding microfibrils; its precursor also yields the hormone asprosin | 10/10 | 8625 | GTR+I+G4 | -35258.187 |
+| locus_60 | *Csmd2* | CUB and Sushi multiple domains 2; involved in assembling and maintaining the postsynaptic density at glutamatergic synapses | 10/10 | 10639 | TIM3+F+I+R2 | -43806.546 |
+| all loci | | | | 55286 | | -239249.4890 (sum) |
+
+Ten rows, one per locus, with no empty cells. The ten loci are ten different genes, with functions ranging from structural proteins of the extracellular matrix (*Col4a1*, *Fbn1*) to calcium channels (*Cacna1e*, *Cacna1f*), signalling (*Paqr5*, *Map3k19*), the synapse (*Csmd2*) and RNA processing (*Angel1*, *Setx*). The alignments run from 990 to 10,639 sites, 55,286 in all, and the sum of the ten gene-tree log-likelihoods is −239,249.49, the value step 04 compares with the concatenation. Every gene was identified by all ten species but *Cacna1f* (locus 56, 9/10; step 01).
 
 ## Challenges
 
