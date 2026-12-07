@@ -78,10 +78,34 @@ def tip_colour(label):
     return "#c0392b" if label in focal else "black"
 
 ### draw the tree: 0.5 inch per taxon, so ten names sit apart at font size 12
+### (no branch_labels: Bio.Phylo puts them mid-branch, on the line, where short branches hide them)
 plt.rcParams["font.size"] = 12
 n_taxa = len(tree.get_terminals())
 fig, ax = plt.subplots(figsize=(9, 0.5 * n_taxa + 1.5))
-Phylo.draw(tree, axes=ax, do_show=False, label_func=tip_label, branch_labels=support_label, label_colors=tip_colour)
+Phylo.draw(tree, axes=ax, do_show=False, label_func=tip_label, label_colors=tip_colour)
+
+### find where Bio.Phylo drew each node: x is the node's depth, computed as Bio.Phylo does it (unit lengths when there are none);
+### y of a tip is where its name was drawn, and y of an internal node is midway between its first and last child, as in Bio.Phylo
+depths = tree.depths()
+if not max(depths.values()):
+    depths = tree.depths(unit_branch_lengths=True)
+tip_y = {text.get_text().strip(): text.get_position()[1] for text in ax.texts}
+node_y = {}
+def place(clade):
+    if clade.is_terminal():
+        node_y[clade] = tip_y[tip_label(clade)]
+    else:
+        for child in clade.clades:
+            place(child)
+        node_y[clade] = (node_y[clade.clades[0]] + node_y[clade.clades[-1]]) / 2
+place(tree.root)
+
+### write each support value just right of its node, on a white box so no line crosses it
+for clade in tree.get_nonterminals():
+    label = support_label(clade)
+    if label:
+        ax.annotate(label, (depths[clade], node_y[clade]), xytext=(3, 0), textcoords="offset points",
+                    ha="left", va="center", fontsize=10, bbox=dict(facecolor="white", edgecolor="none", pad=0.5))
 
 ### axis labels: branch lengths on a phylogram, none on a cladogram; the taxa need no axis
 ax.set_ylabel("")

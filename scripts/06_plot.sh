@@ -45,7 +45,8 @@ done
 
 ### record the versions this run used
 {
-    echo "gotree $(gotree version)"
+    ### (2>&1: the first run printed no version on the output stream, so it may go to the error stream)
+    echo "gotree $(gotree version 2>&1 | head -n 1)"
     python3 -c "import sys, Bio, matplotlib; print('python', sys.version.split()[0]); print('biopython', Bio.__version__); print('matplotlib', matplotlib.__version__)"
 } | tee "$OUT/versions.txt"
 

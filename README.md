@@ -259,7 +259,7 @@ In `concat_scored.nwk` the terminal branches keep IQ-TREE's lengths (substitutio
 | `--support` (our script) | what the branch labels are: UFBoot, written as whole numbers (0–100), or the LPP, with two decimals (0–1) | `ufboot` for the concatenation tree, `lpp` for the ASTRAL tree |
 | `--focal` (our script) | taxa whose names are drawn in colour | `FOCAL_TAXA` from `config.sh` (treeshrew, orangutan, mouse) |
 | `--cladogram` (our script) | draws every branch one unit long instead of to scale | on for the ASTRAL tree (no terminal branch lengths; internal ones in coalescent units); off for the concatenation tree, drawn to scale in substitutions per site |
-| `Phylo.draw(..., branch_labels=, label_colors=)` | Bio.Phylo's drawing function: a function that gives each branch's label, and one that gives each name's colour | the support value; red for the focal taxa |
+| `Phylo.draw(..., label_func=, label_colors=)` | Bio.Phylo's drawing function: a function that gives each tip's name, and one that gives each name's colour. Its `branch_labels=` option would write the support values, but in the middle of each branch, on the line, where short branches hide them | names with spaces, red for the focal taxa; the script writes each support value itself, just right of its node on a white box |
 | figure size | 9 inches wide, 0.5 inch per taxon plus room for the title, font size 12 | readable on a slide with ten taxa; saved as PNG (300 dpi) and PDF |
 
 **Caveats.**
@@ -277,7 +277,15 @@ python3 scripts/06_plot_trees.py --tree "$OUT/concat_rooted.nwk" --out "$OUT/con
 python3 scripts/06_plot_trees.py --tree "$OUT/astral_rooted.nwk" --out "$OUT/astral_tree" --title "ASTRAL species tree" --support lpp --outgroup "$OUTGROUP" --focal $FOCAL_TAXA --cladogram
 ```
 
-**Result.** *To be written after the run on erdos.*
+**Result.** Both trees rooted on the platypus and drew (`results/06_plot/concat_tree.png` and `astral_tree.png`, with PDFs), and each clade's support is in `concat_tree_supports.tsv` and `astral_tree_supports.tsv`. The two tables list the same seven clades, so the rooted trees have the same topology; step 07 confirms this with the RF distance. Read from the root:
+
+- The opossum branches off after the platypus, then the armadillo, then the elephant; the remaining six species form Boreoeutheria (UFBoot 100, LPP 1.00). The armadillo branching off alone, instead of joining the elephant as Atlantogenata, is weakly supported in both trees (UFBoot 72, LPP 0.45).
+- Within Boreoeutheria, bat, dog and dolphin form one clade (100, 1.00), in which dog + dolphin is weak (52, 0.68).
+- Mouse, orangutan and treeshrew form a clade (100, 1.00), in which treeshrew + orangutan is the weakest branch of either tree (58, 0.42).
+
+So the trees agree on every branch, and both are uncertain at the same three places, the focal one among them. The concatenation tree's branch lengths also show the long branches of the opossum and the mouse, and the short internal branches around the focal clade, the pattern under which a single locus has little signal to resolve the order of splits.
+
+The first run's figures had the support values in the middle of each branch, crossed by the tree's lines; the script now writes them beside each node.
 
 ## Challenges
 
