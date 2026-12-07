@@ -31,12 +31,17 @@ MODELS="results/03_gene_trees/best_models.tsv"
 LOGL="results/03_gene_trees/log_likelihoods.tsv"
 
 ### stop if an input is missing
-for table in "$GENES" "$FUNCTIONS" "$SITES" "$MODELS" "$LOGL" results/03_gene_trees/sum_logL.txt; do
+### (-s: the file exists and is not empty)
+for table in "$GENES" "$SITES" "$MODELS" "$LOGL" results/03_gene_trees/sum_logL.txt; do
     if [ ! -s "$table" ]; then
-        echo "$table not found: run the step that writes it (or, for docs/gene_functions.tsv, write one row per gene: gene, function, source)" >&2
+        echo "$table is missing or empty: run the step that writes it (or restore the committed copy: git checkout -- $table)" >&2
         exit 1
     fi
 done
+if [ ! -s "$FUNCTIONS" ]; then
+    echo "$FUNCTIONS is missing or empty: write one row per gene (gene, function, source), with a header row" >&2
+    exit 1
+fi
 
 ##############################
 ##### join the tables ########
