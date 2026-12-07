@@ -1,0 +1,4 @@
+arrangement	gene_trees	well_supported	sites	share_of_sites
+Pongo_abelii+Tupaia_belangeri	4	0	30223	0.547
+Mus_musculus+Tupaia_belangeri	4	0	9994	0.181
+Mus_musculus+Pongo_abelii	2	0	15069	0.273

@@ -182,7 +182,7 @@ JC+R2             -4914.839    9867.678 - 5.83e-86    9868.461 - 7.34e-86    996
 JC+R2             -4914.839    9867.678 - 5.83e-86    9868.461 - 7.34e-86    9960.734 - 1.05e-81
 JC+I+R2           -4913.810    9867.620 -    6e-86    9868.487 - 7.24e-86    9965.574 -  9.3e-83
 JC+R3             -4913.434    9868.868 - 3.21e-86    9869.822 - 3.71e-86    9971.720 -  4.3e-84
-JC+I+R3           -4913.144    9870.288 - 1.58e-86    9871.335 - 1.74e-86    9978.038 - 1.83e-85
+JC+I+R3           -4913.144    9870.289 - 1.58e-86    9871.335 - 1.74e-86    9978.038 - 1.83e-85
 JC+I              -4932.613    9901.226 - 3.02e-93    9901.930 - 3.96e-93    9989.384 - 6.28e-88
 JC                -5084.907   10203.814 - 5.95e-159   10204.443 - 8.09e-159   10287.075 - 1.43e-152
 
@@ -269,7 +269,7 @@ Numbers in parentheses are  ultrafast bootstrap support (%)
 
 Tree in newick format:
 
-(Canis_familiaris:0.0586762110,(((Pongo_abelii:0.0596722374,(Mus_musculus:0.1112124990,Tupaia_belangeri:0.0718404089)33:0.0093826045)57:0.0117009606,((Loxodonta_africana:0.0567894159,(Monodelphis_domestica:0.2579156976,Ornithorhynchus_anatinus:0.3755807932)93:0.1242034459)74:0.0083920474,Dasypus_novemcinctus:0.0820666932)75:0.0069735461)75:0.0123727668,Myotis_brandtii:0.0771639940)58:0.0078424258,Tursiops_truncatus:0.0712341907);
+(Canis_familiaris:0.0586762110,(((Pongo_abelii:0.0596722374,(Mus_musculus:0.1112124990,Tupaia_belangeri:0.0718404089)33:0.0093826045)57:0.0117009606,((Loxodonta_africana:0.0567894159,(Monodelphis_domestica:0.2579156976,Ornithorhynchus_anatinus:0.3755807933)93:0.1242034459)74:0.0083920474,Dasypus_novemcinctus:0.0820666932)75:0.0069735461)75:0.0123727668,Myotis_brandtii:0.0771639940)58:0.0078424258,Tursiops_truncatus:0.0712341907);
 
 CONSENSUS TREE
 --------------
@@ -305,7 +305,7 @@ Numbers in parentheses are bootstrap supports (%)
 
 Consensus tree in newick format: 
 
-(Canis_familiaris:0.0584215155,((((Pongo_abelii:0.0534046739,Mus_musculus:0.1133894979)50:0.0110492631,Tupaia_belangeri:0.0779509172)57:0.0092220783,((Loxodonta_africana:0.0567529132,(Monodelphis_domestica:0.2569103225,Ornithorhynchus_anatinus:0.3738884073)93:0.1238607663)74:0.0082034312,Dasypus_novemcinctus:0.0820547606)75:0.0068218164)75:0.0120682607,Myotis_brandtii:0.0774682692)58:0.0076801007,Tursiops_truncatus:0.0712153982);
+(Canis_familiaris:0.0584215155,((((Pongo_abelii:0.0534046739,Mus_musculus:0.1133894979)50:0.0110492631,Tupaia_belangeri:0.0779509172)57:0.0092220783,((Loxodonta_africana:0.0567529132,(Monodelphis_domestica:0.2569103225,Ornithorhynchus_anatinus:0.3738884074)93:0.1238607663)74:0.0082034312,Dasypus_novemcinctus:0.0820547606)75:0.0068218164)75:0.0120682607,Myotis_brandtii:0.0774682692)58:0.0076801007,Tursiops_truncatus:0.0712153982);
 
 ALISIM COMMAND
 --------------
@@ -326,7 +326,7 @@ For more information on using AliSim, please visit: www.iqtree.org/doc/AliSim
 TIME STAMP
 ----------
 
-Date and time: Sun Dec  6 18:47:07 2026
-Total CPU time used: 22.792986 seconds (0h:0m:22s)
-Total wall-clock time used: 5.75609684 seconds (0h:0m:5s)
+Date and time: Sun Dec  6 20:34:10 2026
+Total CPU time used: 23.681301 seconds (0h:0m:23s)
+Total wall-clock time used: 5.984171867 seconds (0h:0m:5s)
 

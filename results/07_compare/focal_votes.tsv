@@ -1,0 +1,13 @@
+tree	arrangement	support	well_supported	sites
+locus_51	Mus_musculus+Tupaia_belangeri	33	no	990
+locus_52	Mus_musculus+Tupaia_belangeri	52	no	1998
+locus_53	Mus_musculus+Tupaia_belangeri	86	no	3019
+locus_54	Mus_musculus+Tupaia_belangeri	54	no	3987
+locus_55	Pongo_abelii+Tupaia_belangeri	57	no	5013
+locus_56	Pongo_abelii+Tupaia_belangeri	93	no	5946
+locus_57	Mus_musculus+Pongo_abelii	47	no	8121
+locus_58	Mus_musculus+Pongo_abelii	59	no	6948
+locus_59	Pongo_abelii+Tupaia_belangeri	93	no	8625
+locus_60	Pongo_abelii+Tupaia_belangeri	41	no	10639
+concatenation	Pongo_abelii+Tupaia_belangeri	58	no	
+astral	Pongo_abelii+Tupaia_belangeri	0.42	no	

@@ -1,4 +1,4 @@
-gotree 
+gotree 0.5.2
 python 3.14.7
 biopython 1.88
 matplotlib 3.11.2
