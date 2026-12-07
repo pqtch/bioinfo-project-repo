@@ -1,0 +1,4 @@
+gotree 
+python 3.14.7
+biopython 1.88
+matplotlib 3.11.2

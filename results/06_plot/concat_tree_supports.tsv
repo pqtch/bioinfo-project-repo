@@ -1,0 +1,8 @@
+clade	support
+Canis_familiaris,Dasypus_novemcinctus,Loxodonta_africana,Mus_musculus,Myotis_brandtii,Pongo_abelii,Tupaia_belangeri,Tursiops_truncatus	100
+Canis_familiaris,Loxodonta_africana,Mus_musculus,Myotis_brandtii,Pongo_abelii,Tupaia_belangeri,Tursiops_truncatus	72
+Canis_familiaris,Mus_musculus,Myotis_brandtii,Pongo_abelii,Tupaia_belangeri,Tursiops_truncatus	100
+Canis_familiaris,Myotis_brandtii,Tursiops_truncatus	100
+Canis_familiaris,Tursiops_truncatus	52
+Mus_musculus,Pongo_abelii,Tupaia_belangeri	100
+Pongo_abelii,Tupaia_belangeri	58
