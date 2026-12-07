@@ -1,0 +1,39 @@
+
+================== ASTRAL ===================== 
+
+This is ASTRAL version 5.7.8
+Gene trees are treated as unrooted
+10 trees read from results/05_astral/gene_trees.nwk
+index0
+Scoring results/04_concat/concat.treefile
+Scoring: 1 trees
+Number of taxa: 10 (10 species)
+Taxa: [Canis_familiaris, Pongo_abelii, Mus_musculus, Tupaia_belangeri, Loxodonta_africana, Monodelphis_domestica, Ornithorhynchus_anatinus, Dasypus_novemcinctus, Myotis_brandtii, Tursiops_truncatus]
+Taxon occupancy: {Tupaia_belangeri=10, Pongo_abelii=10, Loxodonta_africana=10, Canis_familiaris=10, Tursiops_truncatus=10, Ornithorhynchus_anatinus=10, Mus_musculus=10, Monodelphis_domestica=10, Dasypus_novemcinctus=10, Myotis_brandtii=10}
+Number of gene trees: 10
+0 trees have missing taxa
+Using tree-based weight calculation.
+Using polytree-based weight calculation.
+Polytree max score: 2100
+Polytree building time: 0.004 seconds.
+Number of quartet trees in the gene trees: 2100
+Final quartet score is: 1857
+Final normalized quartet score is: 0.8842857142857142
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Pongo_abelii, Tupaia_belangeri}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Pongo_abelii, Mus_musculus, Tupaia_belangeri}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Monodelphis_domestica, Ornithorhynchus_anatinus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Monodelphis_domestica, Ornithorhynchus_anatinus, Dasypus_novemcinctus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Loxodonta_africana, Monodelphis_domestica, Ornithorhynchus_anatinus, Dasypus_novemcinctus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Pongo_abelii, Mus_musculus, Tupaia_belangeri, Loxodonta_africana, Monodelphis_domestica, Ornithorhynchus_anatinus, Dasypus_novemcinctus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Pongo_abelii, Mus_musculus, Tupaia_belangeri, Loxodonta_africana, Monodelphis_domestica, Ornithorhynchus_anatinus, Dasypus_novemcinctus, Myotis_brandtii}
+Extended species tree:
+(Canis_familiaris:0.0731840569,((((Pongo_abelii:0.0574935618,Tupaia_belangeri:0.0843139607)0.42:0.04652001563489282,Mus_musculus:0.1512353301)1:1.9924301646902058,(Loxodonta_africana:0.0658568644,(Dasypus_novemcinctus:0.0618819544,(Monodelphis_domestica:0.1795295792,Ornithorhynchus_anatinus:0.3714162466)1:1.299282984130261)0.45:0.04652001563489282)1:1.299282984130261)1:1.7692866133759964,Myotis_brandtii:0.081768151)0.68:0.20067069546215124,Tursiops_truncatus:0.0621055141);
+Weight calculation took 2.35654E-4 secs
+ASTRAL finished in 0.064 secs

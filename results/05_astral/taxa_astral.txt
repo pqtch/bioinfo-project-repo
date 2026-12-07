@@ -1,0 +1,10 @@
+Canis_familiaris
+Dasypus_novemcinctus
+Loxodonta_africana
+Monodelphis_domestica
+Mus_musculus
+Myotis_brandtii
+Ornithorhynchus_anatinus
+Pongo_abelii
+Tupaia_belangeri
+Tursiops_truncatus

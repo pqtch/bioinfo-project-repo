@@ -1,0 +1,72 @@
+
+================== ASTRAL ===================== 
+
+This is ASTRAL version 5.7.8
+Gene trees are treated as unrooted
+10 trees read from results/05_astral/gene_trees.nwk
+index0
+All output trees will be *arbitrarily* rooted at Canis_familiaris
+
+======== Running the main analysis
+Number of taxa: 10 (10 species)
+Taxa: [Canis_familiaris, Pongo_abelii, Mus_musculus, Tupaia_belangeri, Loxodonta_africana, Monodelphis_domestica, Ornithorhynchus_anatinus, Dasypus_novemcinctus, Myotis_brandtii, Tursiops_truncatus]
+Taxon occupancy: {Tupaia_belangeri=10, Pongo_abelii=10, Loxodonta_africana=10, Canis_familiaris=10, Tursiops_truncatus=10, Ornithorhynchus_anatinus=10, Mus_musculus=10, Monodelphis_domestica=10, Dasypus_novemcinctus=10, Myotis_brandtii=10}
+Number of gene trees: 10
+0 trees have missing taxa
+Calculating quartet distance matrix (for completion of X)
+Species tree distances calculated ...
+Building set of clusters (X) from gene trees 
+------------------------------
+gradient0: 59
+Number of Clusters after addition by distance: 59
+calculating extra bipartitions to be added at level 1 ...
+Adding to X using resolutions of greedy consensus ...
+Limit for sigma of degrees:300
+polytomy size limit : 3
+discarded polytomies:  []
+Threshold 0.0:
+Threshold 0.01:
+Threshold 0.02:
+Threshold 0.05:
+Threshold 0.1:
+Threshold 0.2:
+Threshold 0.3333333333333333:
+max k is :0
+Number of Clusters after addition by greedy: 59
+gradient0 in heuristiic: 59
+partitions formed in 0.026 secs
+Dynamic Programming starting after 0.026 secs
+Using tree-based weight calculation.
+Using polytree-based weight calculation.
+Polytree max score: 2100
+Polytree building time: 0.002 seconds.
+Number of quartet trees in the gene trees: 2100
+Size of largest cluster: 10
+Greedy score: 1857
+estimationFactor: 1.1308562197092085
+Sub-optimal score: 1857
+Total Number of elements weighted: 49
+Normalized score (portion of input quartet trees satisfied before correcting for multiple individuals): 0.8842857142857142
+Optimization score: 1857
+Optimal tree inferred in 0.048 secs.
+(Pongo_abelii,(Tupaia_belangeri,(Mus_musculus,((Myotis_brandtii,(Canis_familiaris,Tursiops_truncatus)),(Loxodonta_africana,(Dasypus_novemcinctus,(Monodelphis_domestica,Ornithorhynchus_anatinus)))))));
+Final quartet score is: 1857
+Final normalized quartet score is: 0.8842857142857142
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Monodelphis_domestica, Ornithorhynchus_anatinus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Monodelphis_domestica, Ornithorhynchus_anatinus, Dasypus_novemcinctus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Loxodonta_africana, Monodelphis_domestica, Ornithorhynchus_anatinus, Dasypus_novemcinctus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Pongo_abelii, Tupaia_belangeri}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Pongo_abelii, Mus_musculus, Tupaia_belangeri}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Pongo_abelii, Mus_musculus, Tupaia_belangeri, Loxodonta_africana, Monodelphis_domestica, Ornithorhynchus_anatinus, Dasypus_novemcinctus}
+You may want to ignore posterior probabilities and other statistics related to the following branch branch because the effective number of genes impacting it is only 10:
+	{Pongo_abelii, Mus_musculus, Tupaia_belangeri, Loxodonta_africana, Monodelphis_domestica, Ornithorhynchus_anatinus, Dasypus_novemcinctus, Myotis_brandtii}
+Extended species tree:
+(Canis_familiaris,(Tursiops_truncatus,(Myotis_brandtii,((Loxodonta_africana,(Dasypus_novemcinctus,(Monodelphis_domestica,Ornithorhynchus_anatinus)'[q1=0.9;q2=0.014285714285714285;q3=0.08571428571428572;f1=9.0;f2=0.14285714285714285;f3=0.8571428571428571;pp1=0.9994847125394809;pp2=2.3360477639381387E-4;pp3=2.816826841252159E-4;QC=7;EN=10.0]':1.299282984130261)'[q1=0.4;q2=0.25;q3=0.35;f1=4.0;f2=2.5;f3=3.5;pp1=0.45150727769924953;pp2=0.21060376220172897;pp3=0.33788896009902153;QC=12;EN=10.0]':0.04652001563489282)'[q1=0.9;q2=0.0;q3=0.1;f1=9.0;f2=0.0;f3=1.0;pp1=0.9994808595160708;pp2=2.2571325388226948E-4;pp3=2.9342723004694874E-4;QC=27;EN=10.0]':1.299282984130261,(Mus_musculus,(Tupaia_belangeri,Pongo_abelii)'[q1=0.4;q2=0.2;q3=0.4;f1=4.0;f2=2.0;f3=4.0;pp1=0.41943734015345246;pp2=0.16112531969309504;pp3=0.41943734015345246;QC=7;EN=10.0]':0.04652001563489282)'[q1=1.0;q2=0.0;q3=0.0;f1=10.0;f2=0.0;f3=0.0;pp1=0.9999774202653118;pp2=1.1289867344058769E-5;pp3=1.1289867344058769E-5;QC=24;EN=10.0]':1.9924301646902058)'[q1=0.975;q2=0.0125;q3=0.0125;f1=9.75;f2=0.125;f3=0.125;pp1=0.999945208103396;pp2=2.7395948302024147E-5;pp3=2.7395948302024147E-5;QC=24;EN=10.0]':1.7692866133759964)'[q1=0.5;q2=0.18571428571428572;q3=0.3142857142857143;f1=5.0;f2=1.8571428571428572;f3=3.142857142857143;pp1=0.6756773964953632;pp2=0.11982780640039245;pp3=0.20449479710424434;QC=7;EN=10.0]':0.20067069546215124));
+Weight calculation took 8.95609E-4 secs
+ASTRAL finished in 0.086 secs
