@@ -69,15 +69,18 @@ cat "$OUT/concat_rooted.nwk" "$OUT/astral_rooted.nwk"
 ### draw each rooted tree as PNG and PDF and write its supports to a table (scripts/06_plot_trees.py; it stops if a tree is not rooted on the outgroup)
 ### --support: what the branch labels are, UFBoot (0-100) or local posterior probability (0-1)
 ### --focal: the research question's taxa, drawn in colour ($FOCAL_TAXA unquoted, so each name is a separate argument)
-### --cladogram: every branch drawn one unit long; ASTRAL's tree has no terminal branch lengths and its internal ones are in coalescent units
-python3 scripts/06_plot_trees.py --tree "$OUT/concat_rooted.nwk" --out "$OUT/concat_tree" --title "Partitioned concatenation ML tree (IQ-TREE)" --support ufboot --outgroup "$OUTGROUP" --focal $FOCAL_TAXA
+### --cladogram: every branch drawn one unit long, so both support figures have the same layout and every label has room
+###   (the concatenation tree's internal branches are too short to label at scale; ASTRAL's tree has no terminal lengths)
+### --no-support: the third figure shows the concatenation tree's branch lengths to scale, without support values
+python3 scripts/06_plot_trees.py --tree "$OUT/concat_rooted.nwk" --out "$OUT/concat_tree" --title "Partitioned concatenation ML tree (IQ-TREE)" --support ufboot --outgroup "$OUTGROUP" --focal $FOCAL_TAXA --cladogram
 python3 scripts/06_plot_trees.py --tree "$OUT/astral_rooted.nwk" --out "$OUT/astral_tree" --title "ASTRAL species tree" --support lpp --outgroup "$OUTGROUP" --focal $FOCAL_TAXA --cladogram
+python3 scripts/06_plot_trees.py --tree "$OUT/concat_rooted.nwk" --out "$OUT/concat_tree_lengths" --title "Partitioned concatenation ML tree (IQ-TREE)" --support ufboot --outgroup "$OUTGROUP" --focal $FOCAL_TAXA --no-support
 
 ##############################
 ##### inspect the output #####
 ##############################
 
-### list the figures (should be four: a PNG and a PDF for each tree)
+### list the figures (should be six: a PNG and a PDF for each of the three figures)
 ls "$OUT"/*.png "$OUT"/*.pdf
 
 ### show each tree's clades with their support

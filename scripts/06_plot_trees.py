@@ -27,7 +27,8 @@ parser.add_argument("--title", required=True, help="figure title")
 parser.add_argument("--support", required=True, choices=["ufboot", "lpp"], help="what the branch labels are: UFBoot (0-100) or LPP (0-1)")
 parser.add_argument("--outgroup", required=True, help="the taxon the tree is rooted on")
 parser.add_argument("--focal", nargs="+", default=[], help="taxa drawn in colour")
-parser.add_argument("--cladogram", action="store_true", help="draw every branch the same length (for trees whose branch lengths are incomplete)")
+parser.add_argument("--cladogram", action="store_true", help="draw every branch the same length (when lengths are missing, or too short to label)")
+parser.add_argument("--no-support", action="store_true", help="draw no support values (for a figure that shows branch lengths)")
 args = parser.parse_args()
 
 ### read the tree; Bio.Phylo stores a numeric label on an internal node as its support ("confidence"),
@@ -50,12 +51,14 @@ if len(children) != 2 or not any(c.is_terminal() and c.name == args.outgroup for
 tree.ladderize()
 
 ### write each clade's support to a table (the clade named by its taxa, sorted), for the README and step 07
-with open(f"{args.out}_supports.tsv", "w") as table:
-    table.write("clade\tsupport\n")
-    for clade in tree.get_nonterminals():
-        if clade is not tree.root and clade.confidence is not None:
-            taxa = ",".join(sorted(t.name for t in clade.get_terminals()))
-            table.write(f"{taxa}\t{clade.confidence:g}\n")
+### (not for a figure drawn without support: its tree's table is written by the figure that shows support)
+if not args.no_support:
+    with open(f"{args.out}_supports.tsv", "w") as table:
+        table.write("clade\tsupport\n")
+        for clade in tree.get_nonterminals():
+            if clade is not tree.root and clade.confidence is not None:
+                taxa = ",".join(sorted(t.name for t in clade.get_terminals()))
+                table.write(f"{taxa}\t{clade.confidence:g}\n")
 
 ### a cladogram: drop every branch length, so Bio.Phylo draws each branch one unit long
 if args.cladogram:
@@ -64,7 +67,7 @@ if args.cladogram:
 
 ### the label on each internal branch: UFBoot as a whole number, LPP with two decimals; none on the root or tips
 def support_label(clade):
-    if clade.is_terminal() or clade is tree.root or clade.confidence is None:
+    if args.no_support or clade.is_terminal() or clade is tree.root or clade.confidence is None:
         return None
     return f"{clade.confidence:.0f}" if args.support == "ufboot" else f"{clade.confidence:.2f}"
 
@@ -78,11 +81,12 @@ def tip_colour(label):
     return "#c0392b" if label in focal else "black"
 
 ### draw the tree: 0.5 inch per taxon, so ten names sit apart at font size 12
-### (no branch_labels: Bio.Phylo puts them mid-branch, on the line, where short branches hide them)
+### show_confidence=False: Bio.Phylo would otherwise write each support value mid-branch, on the line;
+### the script writes them itself below, beside each node
 plt.rcParams["font.size"] = 12
 n_taxa = len(tree.get_terminals())
 fig, ax = plt.subplots(figsize=(9, 0.5 * n_taxa + 1.5))
-Phylo.draw(tree, axes=ax, do_show=False, label_func=tip_label, label_colors=tip_colour)
+Phylo.draw(tree, axes=ax, do_show=False, show_confidence=False, label_func=tip_label, label_colors=tip_colour)
 
 ### find where Bio.Phylo drew each node: x is the node's depth, computed as Bio.Phylo does it (unit lengths when there are none);
 ### y of a tip is where its name was drawn, and y of an internal node is midway between its first and last child, as in Bio.Phylo
@@ -122,10 +126,11 @@ if args.cladogram:
 
 ### the title says what the branch labels are
 support_name = "UFBoot (%)" if args.support == "ufboot" else "local posterior probability"
-ax.set_title(f"{args.title}\nrooted on {args.outgroup.replace('_', ' ')}; branch labels: {support_name}", fontsize=12)
+labels = "branch lengths to scale, no support values" if args.no_support else f"branch labels: {support_name}"
+ax.set_title(f"{args.title}\nrooted on {args.outgroup.replace('_', ' ')}; {labels}", fontsize=12)
 
 ### save the figure as PNG (for slides) and PDF (scalable)
 fig.tight_layout()
 fig.savefig(f"{args.out}.png", dpi=300)
 fig.savefig(f"{args.out}.pdf")
-print(f"wrote {args.out}.png, {args.out}.pdf, {args.out}_supports.tsv")
+print(f"wrote {args.out}.png, {args.out}.pdf" + ("" if args.no_support else f", {args.out}_supports.tsv"))
