@@ -244,6 +244,41 @@ ASTRAL warns on all seven internal branches that their support rests on an effec
 
 In `concat_scored.nwk` the terminal branches keep IQ-TREE's lengths (substitutions per site) while the internal ones are ASTRAL's coalescent units, so that file is for its scores, not for plotting; step 06 plots `concat.treefile` and `astral.nwk`.
 
+### Step 06 — root both trees on the outgroup and plot them with their support
+
+**Script:** [`scripts/06_plot.sh`](scripts/06_plot.sh), which calls [`scripts/06_plot_trees.py`](scripts/06_plot_trees.py) · **Writes:** `results/06_plot/` · **Spec step:** 7
+
+**Tool.** gotree is a command-line toolkit for manipulating phylogenetic trees (Lemoine and Gascuel 2021); its `reroot outgroup` command places the root of a tree on the branch leading to the outgroup. Bio.Phylo, Biopython's tree module (Cock et al. 2009; Talevich et al. 2012), reads the rooted Newick tree and draws it with matplotlib (Hunter 2007; see Bibliography). A short Python script, `scripts/06_plot_trees.py`, does the drawing, so the figure's options are in a file rather than typed into an interactive session.
+
+**Why this tool.** We used gotree for rooting and Biopython with matplotlib for plotting in class (class 25), and all three are in the conda environment. A script makes the figures reproducible, unlike FigTree, which is clicked through by hand; ggtree in R is the main alternative.
+
+**Options.**
+| Option | What it does | Our value |
+|---|---|---|
+| `gotree reroot outgroup -i` | the tree to root; the outgroup's name follows as an argument, and the rooted tree goes to the screen (redirected to a file) | each tree, rooted on `OUTGROUP` from `config.sh` (the platypus) |
+| `--support` (our script) | what the branch labels are: UFBoot, written as whole numbers (0–100), or the LPP, with two decimals (0–1) | `ufboot` for the concatenation tree, `lpp` for the ASTRAL tree |
+| `--focal` (our script) | taxa whose names are drawn in colour | `FOCAL_TAXA` from `config.sh` (treeshrew, orangutan, mouse) |
+| `--cladogram` (our script) | draws every branch one unit long instead of to scale | on for the ASTRAL tree (no terminal branch lengths; internal ones in coalescent units); off for the concatenation tree, drawn to scale in substitutions per site |
+| `Phylo.draw(..., branch_labels=, label_colors=)` | Bio.Phylo's drawing function: a function that gives each branch's label, and one that gives each name's colour | the support value; red for the focal taxa |
+| figure size | 9 inches wide, 0.5 inch per taxon plus room for the title, font size 12 | readable on a slide with ten taxa; saved as PNG (300 dpi) and PDF |
+
+**Caveats.**
+- Both trees were inferred unrooted (IQ-TREE and ASTRAL both work on unrooted trees). Rooting changes how a tree is read (which group branched off first), not its topology or support. It is right only if the outgroup really is outside all other taxa; the platypus, a monotreme, is, but its sequences are partial in loci 53, 54 and 57 and very long-branched, which makes its placement within a gene tree less certain.
+- After rooting, the root's two branches are one branch of the unrooted tree split in two, so only one of them can carry that branch's support; a support value next to the root means less than one inside the tree.
+- The two figures' branch lengths mean different things: substitutions per site in the concatenation tree, nothing in the ASTRAL cladogram. Compare their shapes and support, not their lengths.
+- UFBoot (0–100, well supported at ≥ 95) and LPP (0–1, often read as well supported at ≥ 0.95) are different measures; the title of each figure says which one it shows.
+- The Python script stops unless the root's two children are the outgroup and the rest of the tree, so a tree that gotree failed to root is not drawn. It writes each clade's support (the clade named by its taxa) to `<tree>_supports.tsv`.
+
+**Command.**
+```bash
+gotree reroot outgroup -i results/04_concat/concat.treefile "$OUTGROUP" > "$OUT/concat_rooted.nwk"
+gotree reroot outgroup -i results/05_astral/astral.nwk "$OUTGROUP" > "$OUT/astral_rooted.nwk"
+python3 scripts/06_plot_trees.py --tree "$OUT/concat_rooted.nwk" --out "$OUT/concat_tree" --title "Partitioned concatenation ML tree (IQ-TREE)" --support ufboot --outgroup "$OUTGROUP" --focal $FOCAL_TAXA
+python3 scripts/06_plot_trees.py --tree "$OUT/astral_rooted.nwk" --out "$OUT/astral_tree" --title "ASTRAL species tree" --support lpp --outgroup "$OUTGROUP" --focal $FOCAL_TAXA --cladogram
+```
+
+**Result.** *To be written after the run on erdos.*
+
 ## Challenges
 
 *To be written.*
@@ -252,13 +287,17 @@ In `concat_scored.nwk` the terminal branches keep IQ-TREE's lengths (substitutio
 
 - Camacho C, Coulouris G, Avagyan V, Ma N, Papadopoulos J, Bealer K, Madden TL. 2009. BLAST+: architecture and applications. *BMC Bioinformatics* 10: 421. https://doi.org/10.1186/1471-2105-10-421
 - Chernomor O, von Haeseler A, Minh BQ. 2016. Terrace aware data structure for phylogenomic inference from supermatrices. *Systematic Biology* 65(6): 997–1008. https://doi.org/10.1093/sysbio/syw037
+- Cock PJA, Antao T, Chang JT, Chapman BA, Cox CJ, Dalke A, Friedberg I, Hamelryck T, Kauff F, Wilczynski B, de Hoon MJL. 2009. Biopython: freely available Python tools for computational molecular biology and bioinformatics. *Bioinformatics* 25(11): 1422–1423. https://doi.org/10.1093/bioinformatics/btp163
 - Hoang DT, Chernomor O, von Haeseler A, Minh BQ, Vinh LS. 2018. UFBoot2: improving the ultrafast bootstrap approximation. *Molecular Biology and Evolution* 35(2): 518–522. https://doi.org/10.1093/molbev/msx281
+- Hunter JD. 2007. Matplotlib: a 2D graphics environment. *Computing in Science & Engineering* 9(3): 90–95. https://doi.org/10.1109/MCSE.2007.55
 - Kalyaanamoorthy S, Minh BQ, Wong TKF, von Haeseler A, Jermiin LS. 2017. ModelFinder: fast model selection for accurate phylogenetic estimates. *Nature Methods* 14(6): 587–589. https://doi.org/10.1038/nmeth.4285
 - Katoh K, Standley DM. 2013. MAFFT multiple sequence alignment software version 7: improvements in performance and usability. *Molecular Biology and Evolution* 30(4): 772–780. https://doi.org/10.1093/molbev/mst010
+- Lemoine F, Gascuel O. 2021. Gotree/Goalign: toolkit and Go API to facilitate the development of phylogenetic workflows. *NAR Genomics and Bioinformatics* 3(3): lqab075. https://doi.org/10.1093/nargab/lqab075
 - Minh BQ, Schmidt HA, Chernomor O, Schrempf D, Woodhams MD, von Haeseler A, Lanfear R. 2020. IQ-TREE 2: new models and efficient methods for phylogenetic inference in the genomic era. *Molecular Biology and Evolution* 37(5): 1530–1534. https://doi.org/10.1093/molbev/msaa015
 - O'Leary NA, Cox E, Holmes JB, et al. 2024. Exploring and retrieving sequence and metadata for species across the tree of life with NCBI Datasets. *Scientific Data* 11: 732. https://doi.org/10.1038/s41597-024-03571-y
 - Sayyari E, Mirarab S. 2016. Fast coalescent-based computation of local branch support from quartet frequencies. *Molecular Biology and Evolution* 33(7): 1654–1668. https://doi.org/10.1093/molbev/msw079
 - Shah N, Nute MG, Warnow T, Pop M. 2019. Misunderstood parameter of NCBI BLAST impacts the correctness of bioinformatics workflows. *Bioinformatics* 35(9): 1613–1614. https://doi.org/10.1093/bioinformatics/bty833
+- Talevich E, Invergo BM, Cock PJA, Chapman BA. 2012. Bio.Phylo: a unified toolkit for processing, analyzing and visualizing phylogenetic trees in Biopython. *BMC Bioinformatics* 13: 209. https://doi.org/10.1186/1471-2105-13-209
 - Wong TKF, Ly-Trong N, Ren H, Baños H, Roger AJ, Susko E, Bielow C, De Maio N, Goldman N, Hahn MW, Huttley G, Lanfear R, Minh BQ. 2025. IQ-TREE 3: phylogenomic inference software using complex evolutionary models. Preprint, *EcoEvoRxiv*. https://doi.org/10.32942/X2P62N
 - Zhang C, Rabiee M, Sayyari E, Mirarab S. 2018. ASTRAL-III: polynomial time species tree reconstruction from partially resolved gene trees. *BMC Bioinformatics* 19(Suppl 6): 153. https://doi.org/10.1186/s12859-018-2129-y
 
