@@ -289,6 +289,44 @@ So the trees agree on every branch, and both are uncertain at the same three pla
 
 The first figures were hard to read. Bio.Phylo wrote each support value in the middle of its branch, crossed by the tree's lines. The script's own labels beside each node then doubled them, until `show_confidence=False` turned Bio.Phylo's copy off. Even then, the concatenation tree's internal branches were too short at scale for the labels to stay apart, so both support figures are drawn as cladograms and the branch lengths have their own figure.
 
+### Step 07 — compare the trees: Robinson–Foulds distance and the focal-taxa vote
+
+**Script:** [`scripts/07_compare.sh`](scripts/07_compare.sh), which calls [`scripts/07_compare_trees.py`](scripts/07_compare_trees.py) · **Writes:** `results/07_compare/` · **Spec step:** 8
+
+**Tool.** The Robinson–Foulds (RF) distance between two trees on the same taxa is the number of clades found in one tree and not in the other (Robinson and Foulds 1981; see Bibliography). Two trees with the same topology have RF 0. With *n* taxa a rooted, fully resolved tree has *n* − 3 clades besides the single taxa and the clade of all taxa but the outgroup, so the largest possible RF is 2(*n* − 3), 14 for our ten taxa; dividing by it gives the normalized RF, from 0 to 1. Our Python script (`scripts/07_compare_trees.py`, with Bio.Phylo) computes the RF distance, and gotree's `compare trees` computes it a second time. The same script then asks the research question of every tree: which two of the three focal taxa does it put together?
+
+**Why this tool.** The spec suggests the RF distance, and we computed it with gotree in class (class 25). The RF distance alone does not answer our question: it counts disagreements anywhere in the tree, a deep one or a shallow one alike. The focal-taxa vote looks at one node only. With one primate, one rodent and one treeshrew there are three possible arrangements, (treeshrew, orangutan), (treeshrew, mouse) and (orangutan, mouse), and each gene tree votes for one. This is ASTRAL's quartet idea (step 05) applied to the one node we care about, with each vote's support kept.
+
+**Options.**
+| Option | What it does | Our value |
+|---|---|---|
+| `gotree compare trees -i`, `-c` | the reference tree and the tree compared with it | the rooted concatenation and ASTRAL trees from step 06 |
+| `gotree compare trees --rf` | reports the RF distance | on; its output is kept in `rf_gotree.txt` as a second count |
+| `--gene-trees`, `--concat`, `--astral` (our script) | the trees to compare | the ten gene trees of step 03, the rooted trees of step 06 |
+| `--outgroup` (our script) | each tree is read as rooted on this taxon | `OUTGROUP` from `config.sh` (the platypus) |
+| `--focal` (our script) | the three taxa of the vote | `FOCAL_TAXA` from `config.sh` (treeshrew, orangutan, mouse) |
+| `--self-test` (our script) | checks the logic on five-taxon trees with known answers and stops on a failure | run first by `07_compare.sh`, before the real trees |
+| support threshold | a vote counts as well supported at UFBoot ≥ 95 (gene trees, concatenation) or LPP ≥ 0.95 (ASTRAL) | fixed in the script |
+
+**How the script reads a tree.** IQ-TREE and ASTRAL write unrooted trees, starting from an arbitrary taxon. Each internal branch splits the taxa into two sides; the side without the outgroup is the clade that branch defines when the tree is rooted on the outgroup. So the script reads every tree, gene trees included, as rooted on the outgroup without rerooting it, and each clade keeps the support of its branch. Two of the three focal taxa are together when their smallest common clade does not hold the third. If the three meet at one node (a polytomy), the tree votes for no pair.
+
+**Caveats.**
+- RF = 0 means the same topology, not the same support. `clades_compared.tsv` lists every clade of either tree with its support in each, so a shared but weak clade shows.
+- RF treats every disagreement alike: one taxon moved far away can change several clades, one swap of neighbours changes two.
+- A vote is only as good as its gene tree. Gene trees with low support at the focal node may be wrong (gene tree estimation error); the tally counts how many votes are well supported. The discordance it shows has several possible causes the spec asks us to weigh: incomplete lineage sorting, gene tree estimation error (short treeshrew sequences; step 03), limited signal in each locus, and model choice.
+- The script stops unless every tree has the same taxa, with the focal taxa among them, and unless the tally adds up to the number of gene trees.
+
+**Command.**
+```bash
+python3 scripts/07_compare_trees.py --self-test
+python3 scripts/07_compare_trees.py --gene-trees results/03_gene_trees --concat results/06_plot/concat_rooted.nwk --astral results/06_plot/astral_rooted.nwk --outgroup "$OUTGROUP" --focal $FOCAL_TAXA --out "$OUT"
+gotree compare trees --rf -i results/06_plot/concat_rooted.nwk -c results/06_plot/astral_rooted.nwk > "$OUT/rf_gotree.txt"
+```
+
+**Outputs.** `rf.tsv` (RF, its maximum and the normalized RF), `rf_gotree.txt` (gotree's count), `clades_compared.tsv` (every clade of either tree, with its support in each), `gene_tree_rf.tsv` (each gene tree's RF to both trees), `focal_votes.tsv` (every tree's arrangement and support), `focal_tally.tsv` (the gene trees' votes per arrangement, and how many are well supported).
+
+**Result.** *To be written after the run on erdos.*
+
 ## Challenges
 
 *To be written.*
@@ -305,6 +343,7 @@ The first figures were hard to read. Bio.Phylo wrote each support value in the m
 - Lemoine F, Gascuel O. 2021. Gotree/Goalign: toolkit and Go API to facilitate the development of phylogenetic workflows. *NAR Genomics and Bioinformatics* 3(3): lqab075. https://doi.org/10.1093/nargab/lqab075
 - Minh BQ, Schmidt HA, Chernomor O, Schrempf D, Woodhams MD, von Haeseler A, Lanfear R. 2020. IQ-TREE 2: new models and efficient methods for phylogenetic inference in the genomic era. *Molecular Biology and Evolution* 37(5): 1530–1534. https://doi.org/10.1093/molbev/msaa015
 - O'Leary NA, Cox E, Holmes JB, et al. 2024. Exploring and retrieving sequence and metadata for species across the tree of life with NCBI Datasets. *Scientific Data* 11: 732. https://doi.org/10.1038/s41597-024-03571-y
+- Robinson DF, Foulds LR. 1981. Comparison of phylogenetic trees. *Mathematical Biosciences* 53(1–2): 131–147. https://doi.org/10.1016/0025-5564(81)90043-2
 - Sayyari E, Mirarab S. 2016. Fast coalescent-based computation of local branch support from quartet frequencies. *Molecular Biology and Evolution* 33(7): 1654–1668. https://doi.org/10.1093/molbev/msw079
 - Shah N, Nute MG, Warnow T, Pop M. 2019. Misunderstood parameter of NCBI BLAST impacts the correctness of bioinformatics workflows. *Bioinformatics* 35(9): 1613–1614. https://doi.org/10.1093/bioinformatics/bty833
 - Talevich E, Invergo BM, Cock PJA, Chapman BA. 2012. Bio.Phylo: a unified toolkit for processing, analyzing and visualizing phylogenetic trees in Biopython. *BMC Bioinformatics* 13: 209. https://doi.org/10.1186/1471-2105-13-209

@@ -1,6 +1,6 @@
 # 07 — compare the trees: RF distance and the focal-taxa vote
 
-**Spec:** step 8. **Script:** `scripts/07_compare.sh` (with `scripts/07_focal_vote.py` for the vote). **Writes:** `results/07_compare/`.
+**Spec:** step 8. **Script:** `scripts/07_compare.sh` (with `scripts/07_compare_trees.py`, which computes the RF distances and the vote; gotree's RF is kept as a second count in `rf_gotree.txt`). **Writes:** `results/07_compare/`.
 
 **Reads:** the rooted trees from `results/06_plot/`, the gene trees from `results/03_gene_trees/`; `OUTGROUP`, `FOCAL_TAXA`.
 
