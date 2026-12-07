@@ -4,7 +4,32 @@ A reproducible phylogenomics pipeline for ten OrthoMaM loci from ten mammals (CI
 
 ## About
 
-*To be written: research goal, why this approach, alternatives.*
+**Research goal.** Where does the treeshrew (*Tupaia belangeri*) belong: closest to the primates (here the orangutan, *Pongo abelii*), closest to the rodents (the mouse, *Mus musculus*), or outside both? And do the two standard ways of building a species tree from many genes, a concatenated maximum likelihood (ML) tree and a coalescent species tree from ASTRAL, give the same answer? We use ten coding loci from the OrthoMaM database, each with the same ten mammals, and root every tree on the platypus (*Ornithorhynchus anatinus*). With one primate, one rodent and one treeshrew there are three possible arrangements, so every tree, and every gene tree, can be asked which one it supports (step 07).
+
+**Why this approach.** The spec fixes the pipeline: identify the loci (BLAST), align them (MAFFT), infer an ML tree per locus (IQ-TREE with ModelFinder and ultrafast bootstrap), a partitioned concatenation tree (IQ-TREE) and an ASTRAL species tree, plot both rooted, and compare them. The two species-tree methods answer the question in different ways:
+- **Concatenation** pools all 55,286 sites into one tree, so long loci weigh more, and it assumes every locus shares one history.
+- **ASTRAL** gives each gene tree one vote and allows the genes to disagree, as incomplete lineage sorting makes them do.
+
+Comparing the two, and looking at the gene trees' own votes, separates "the methods agree because the data are clear" from "the methods agree although the data are not".
+
+Each step is one script that reads `config.sh` and loops over whatever loci are in `data/raw/`, so another group can run the same pipeline on its own loci. A group member ran every script on erdos; the README's numbers are read from the files the scripts wrote.
+
+**Alternatives.**
+- **Identification:** BLAST against the whole NCBI nucleotide database instead of one genome's coding sequences (step 01 explains the choice).
+- **Alignment:** a codon-aware aligner (MACSE, or translating, aligning as protein and back-translating), which keeps reading frames intact (step 02).
+- **Gene trees:** RAxML-NG instead of IQ-TREE; codon or amino-acid models instead of nucleotide models.
+- **Concatenation:** merging similar partitions (`-m MFP+MERGE`), or giving each partition its own branch lengths (`-Q`; step 04).
+- **Species tree:**
+  - collapsing poorly supported gene-tree branches before ASTRAL (step 05);
+  - a version of ASTRAL that weights gene trees by their support;
+  - SVDquartets, which works from site patterns rather than gene trees;
+  - a Bayesian coalescent method (*BEAST/StarBEAST) that estimates gene trees and species tree together, too slow to be practical here.
+- **Plotting:** FigTree, which is clicked through by hand rather than scripted; ggtree in R.
+
+**Alternatives we tested and rejected.**
+- MAFFT's `--auto`. It aligned our loci with three different strategies depending on their size, so we force L-INS-i on every locus (step 02).
+- IQ-TREE's `-T AUTO`. The seed reproduces a run only with a fixed number of threads (step 03).
+- Drawing the concatenation tree to scale with its support values. The internal branches are too short to label, so both support figures are cladograms and the branch lengths have their own figure (step 06).
 
 ## Step-by-step
 
@@ -65,7 +90,7 @@ Check that the tools are found: `blastn -version`, `datasets --version`, `mafft 
 **Caveats.**
 - A single reference names each locus by its **mouse ortholog**. Close paralogs (for example `Cacna1e` and `Cacna1f`) can score almost as well, so the script reports every species' best hit and how many species agree on the gene, not only the name. In our data the opossum's best hit in locus 56 is *Cacna1c*, a related calcium-channel gene, while the other nine species hit *Cacna1f*.
 - `-max_target_seqs` is not a "best N" filter: BLAST applies it during the search, so it can drop a better hit (Shah et al. 2019). We keep five and read the first row (the best e-value), which is enough to name the gene.
-- BLAST names the gene, not its function. Each gene's function in the locus table comes from NCBI Gene or UniProt, cited there.
+- BLAST names the gene, not its function. Each gene's function in the locus table comes from NCBI Gene, cited in `docs/gene_functions.tsv` (step 08).
 - A hit can cover only part of a sequence: BLAST reports separate matching stretches (HSPs), and the first row is the best one. So `pident` and `length` describe that stretch, not the whole sequence (in locus 54 the orangutan's best hit covers 761 of its 3,645 bases).
 - The mouse sequence in a locus need not match its own reference exactly. OrthoMaM's mouse *Map3k19* (locus 54) matches the GRCm39 coding sequence at 93.9%, so it is probably a different gene model or isoform; we have not checked which. This does not change the gene's name.
 - The database (several hundred MB) is built once, in `BLAST_DB_DIR` outside the repository. The script skips the download and the build when they already exist.
@@ -420,7 +445,22 @@ awk -F'\t' -v sum_logL="$sum_logL" '
 
 ## Challenges
 
-*To be written.*
+Each challenge and how we resolved it, in pipeline order; the commit history (`git log`) holds the changes.
+
+- **First scripts written in the class tutorials' style.** The first BLAST and MAFFT scripts (2026-12-03) followed the class tutorials, which had to be run one section at a time, with paths tied to one account on erdos. We rewrote every step as one script that runs top to bottom from any clone, reads `config.sh`, stops on an error, and writes its warnings and the numbers the README reports to files. The superseded results folder was removed.
+- **Naming the loci.** A locus's top BLAST hit alone can mislead when paralogs score almost as well, so step 01 records every species' best hit. That showed the opossum's best hit in locus 56 is *Cacna1c*, a paralog, while the other nine species hit *Cacna1f*; the locus table keeps the 9/10.
+- **Alignment strategy.** MAFFT's `--auto` aligned our loci with three different strategies, depending on their size. We now force L-INS-i on all ten, which made three alignments shorter (step 02).
+- **Results out of step with the scripts.** Twice a run on erdos used an older version of a script:
+  - the first re-run of step 03 did not write its warnings and per-sequence tables;
+  - step 04's first run left the concatenation model column of `models_compared.tsv` empty, because its parser did not match IQ-TREE 3's partition file.
+
+  We fixed the parser, pulled before each run, and re-ran steps 03 and 04.
+- **Reproducibility of IQ-TREE.** With a fixed seed and 4 threads, re-runs still changed a few UFBoot values by 1. Each re-run gave the same topologies, models and log-likelihoods, so we document the variation (step 03) instead of chasing it.
+- **A missing file on erdos.** Step 08 stopped because `results/03_gene_trees/best_models.tsv` was missing in the erdos clone. We re-ran step 03, then steps 05 to 07 on the new gene trees so that every results folder comes from the same trees; the results did not change (step 03).
+- **Warnings that do not say "warning".** ASTRAL's main warning, that a branch's support rests on only ten genes, reads "You may want to ignore posterior probabilities…". Our first search for "warn" missed it, so `warnings.tsv` came out empty; the script now searches for that phrase too (step 05).
+- **Readable figures.** The first concatenation figure was illegible. Bio.Phylo writes each support value in the middle of its branch, our script wrote a second copy beside each node, and the internal branches are too short at scale for any label to fit. We turned Bio.Phylo's copy off, drew both support figures as cladograms, and added a separate figure with the branch lengths to scale (step 06). gotree's own version command printed nothing on erdos, so the version is read from conda.
+- **Reading unrooted trees as rooted.** IQ-TREE and ASTRAL write unrooted trees from an arbitrary taxon. Instead of rerooting each gene tree, step 07 reads each branch's clade as the side without the outgroup. A built-in self-test checks this on small trees with known answers, and it fails when the outgroup step is removed.
+- **Interpreting the comparison.** RF = 0 suggested the two methods agree. The vote showed the gene trees split 4–4–2 on the treeshrew, and the alignment lengths showed why concatenation and ASTRAL still choose the same pair (step 07). We did not compare our trees with the OrthoMaM reference tree (Figure 1 of the spec): it is available to us only as a picture, and we chose not to draw conclusions from reading one.
 
 ## Bibliography
 
@@ -444,4 +484,31 @@ awk -F'\t' -v sum_logL="$sum_logL" '
 
 ## Use of AI tools
 
-*To be written from [`docs/ai-use-log.md`](docs/ai-use-log.md).*
+**Tool.** Claude Code (Anthropic's coding agent, model Claude Opus 5.5), run in this repository on our own computers.
+
+**What it did.** It wrote and revised the scripts in `scripts/` and this README, ran the plain text and git commands that inspect files, and committed its changes. It did not run the pipeline: guards in `.claude/hooks/` block the bioinformatics tools (BLAST, MAFFT, IQ-TREE, ASTRAL, gotree) and the pipeline scripts for the agent. A group member ran every step on erdos and pasted the output back. It looked up each gene's function in NCBI Gene (step 08), read through NCBI's public E-utilities interface.
+
+**The record.** [`docs/ai-use-log.md`](docs/ai-use-log.md) is written automatically, not by the agent: every prompt, file change, command and blocked call, by date and session. Every agent commit names its session (`Agent-Session:` in `git log`). In the logged sessions:
+
+| Session | When (2026-12-06) | Group member | Work |
+|---|---|---|---|
+| `a6121e05` | 17:25–18:01 | Patch Shields | steps 01–02: scripts to the standard, Setup section, results written up |
+| `70b7849a` | 18:09–18:49 | Sam Watson | steps 03–04: scripts, README sections, the step 04 parser fix |
+| `65748c82` | 18:59 onward | Patch Shields | checks of the 03–04 re-runs; steps 05–08; About, Challenges and this section |
+
+The guards blocked 11 agent commands in these sessions (each one is in the log): running MAFFT, ASTRAL or gotree; running a pipeline script; changing `results/`; and once skipping the commit checks.
+
+**What the record does not cover.**
+- The log's first entry is at 17:43; six agent commits of session `a6121e05` (17:25–17:29) precede it. Their changes are in `git log`.
+- The commit that added the Claude Code setup (`fdb83d5`, 17:08) carries no session.
+- The work before 2026-12-06 (the first BLAST and MAFFT scripts of 2026-12-03, the repository layout) carries no session.
+
+*To be completed by the group: whether AI tools were used for those commits, or anywhere else in the project (for example a chat assistant), and for what.*
+
+**How we checked its output.**
+- **Every number in the README comes from a results file** that a script wrote on erdos, and the README names the file. After each run we compared the README with those files; when a re-run changed a number (step 04's log-likelihood, from −239,906.29 to −239,906.28), the README was corrected.
+- **The README's commands are the scripts' commands.** A commit check (`.githooks/pre-commit`) refuses a README whose `bash` blocks differ from the scripts.
+- **The logic that is not a tool call was tested.** Step 07's comparison has a self-test on small trees with known answers, which caught a deliberately planted error. Step 08 stops when a locus or gene is missing, rather than leaving a blank cell.
+- **The outputs were read, not just produced.** We looked at every figure; the first version was illegible, and we had it redrawn (Challenges). The rooted trees' support tables were compared with the unrooted trees, to confirm every support value stayed on its branch. Each re-run's trees were compared with the previous run's, topology by topology.
+- **Claims were checked against sources.** Gene functions come from NCBI Gene, cited per gene. When the agent read the treeshrew's position off the reference tree picture, we had it remove the claim: a picture is not a source we can cite. A claim it could not support (that a re-run's changes were never at the focal node, for a run nobody had checked) was narrowed.
+- **People push, after review.** The agent cannot push; our procedure is that a group member reads every new commit (`git log origin/main..HEAD`, `git show`) before pushing it. Our rule is that every group member must be able to explain every command and option in the part they present, without the AI.
