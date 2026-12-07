@@ -102,8 +102,10 @@ done
 column -t "$OUT/quartet_scores.tsv"
 
 ### record ASTRAL's warnings and errors, each distinct line with how often it appears (|| true: grep fails when there are none)
+### ASTRAL words its main warning "You may want to ignore posterior probabilities ... of the following branch", one per branch
+### whose support rests on few genes; the branch's taxa are on the next line of the log
 printf "log\tcount\twarning\n" > "$OUT/warnings.tsv"
 for name in astral astral_annotated concat_scored; do
-    grep -iE 'warn|error' "$OUT/${name}.log" | sort | uniq -c | awk -v lg="$name" '{ n = $1; sub(/^ *[0-9]+ /, ""); print lg "\t" n "\t" $0 }' >> "$OUT/warnings.tsv" || true
+    grep -iE 'warn|error|you may want to ignore' "$OUT/${name}.log" | sort | uniq -c | awk -v lg="$name" '{ n = $1; sub(/^ *[0-9]+ /, ""); print lg "\t" n "\t" $0 }' >> "$OUT/warnings.tsv" || true
 done
 cat "$OUT/warnings.tsv"
