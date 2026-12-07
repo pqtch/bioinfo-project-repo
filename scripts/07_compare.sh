@@ -69,7 +69,8 @@ python3 scripts/07_compare_trees.py --self-test
 
 ### compare the trees (each read as rooted on the outgroup) and write the tables listed below
 ### --focal: the three taxa of the research question ($FOCAL_TAXA unquoted, so each name is a separate argument)
-python3 scripts/07_compare_trees.py --gene-trees results/03_gene_trees --concat results/06_plot/concat_rooted.nwk --astral results/06_plot/astral_rooted.nwk --outgroup "$OUTGROUP" --focal $FOCAL_TAXA --out "$OUT"
+### --lengths: each locus's alignment sites (step 02), added to the vote tables: concatenation weighs a locus by its sites
+python3 scripts/07_compare_trees.py --gene-trees results/03_gene_trees --concat results/06_plot/concat_rooted.nwk --astral results/06_plot/astral_rooted.nwk --outgroup "$OUTGROUP" --focal $FOCAL_TAXA --out "$OUT" --lengths results/02_mafft/alignment_lengths.tsv
 
 ### the same RF distance from gotree (class 25), as a second, independent count
 ### -i: the reference tree; -c: the tree compared with it; --rf: report the RF distance

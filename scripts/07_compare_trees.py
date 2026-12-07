@@ -113,6 +113,7 @@ def main():
     parser.add_argument("--outgroup")
     parser.add_argument("--focal", nargs=3, metavar="TAXON")
     parser.add_argument("--out", help="output folder")
+    parser.add_argument("--lengths", help="optional table locus<TAB>sites (step 02's alignment_lengths.tsv): adds each vote's sites")
     args = parser.parse_args()
 
     if args.self_test:
@@ -165,15 +166,27 @@ def main():
         for name, kind, _, c in trees[:-2]:
             f.write(f"{name}\t{rf_distance(c, clades['concatenation'])}\t{rf_distance(c, clades['astral'])}\t{max_rf}\n")
 
-    ### 3. the focal-taxa vote: every tree's arrangement and support
+    ### each locus's number of alignment sites, if given: concatenation weighs a locus by its sites, ASTRAL counts each gene tree once
+    sites = {}
+    if args.lengths:
+        with open(args.lengths) as f:
+            next(f)
+            for line in f:
+                locus, count = line.rstrip("\n").split("\t")
+                sites[locus] = int(count)
+        missing = [name for name, _, _, _ in trees[:-2] if name not in sites]
+        if missing:
+            sys.exit(f"no length in {args.lengths} for {missing}")
+
+    ### 3. the focal-taxa vote: every tree's arrangement and support (and a gene tree's sites, blank for the other two)
     votes = []
     with open(os.path.join(args.out, "focal_votes.tsv"), "w") as f:
-        f.write("tree\tarrangement\tsupport\twell_supported\n")
+        f.write("tree\tarrangement\tsupport\twell_supported\tsites\n")
         for name, kind, _, c in trees:
             arrangement, value = focal_arrangement(c, args.focal)
             well = value is not None and value >= THRESHOLD[kind]
             votes.append((name, arrangement, well))
-            f.write(f"{name}\t{arrangement}\t{fmt(value)}\t{'yes' if well else 'no'}\n")
+            f.write(f"{name}\t{arrangement}\t{fmt(value)}\t{'yes' if well else 'no'}\t{sites.get(name, '')}\n")
 
     ### the tally of the gene trees: every arrangement, even one with no votes, so the table always has the three rows
     a, b, c = args.focal
@@ -182,11 +195,14 @@ def main():
     if any(v[1] == "unresolved" for v in gene_votes):
         arrangements.append("unresolved")
     with open(os.path.join(args.out, "focal_tally.tsv"), "w") as f:
-        f.write("arrangement\tgene_trees\twell_supported\n")
+        f.write("arrangement\tgene_trees\twell_supported\tsites\tshare_of_sites\n")
+        total = sum(sites.get(v[0], 0) for v in gene_votes)
         for arrangement in arrangements:
             count = sum(1 for v in gene_votes if v[1] == arrangement)
             strong = sum(1 for v in gene_votes if v[1] == arrangement and v[2])
-            f.write(f"{arrangement}\t{count}\t{strong}\n")
+            arr_sites = sum(sites.get(v[0], 0) for v in gene_votes if v[1] == arrangement)
+            share = f"{arr_sites / total:.3f}" if total else ""
+            f.write(f"{arrangement}\t{count}\t{strong}\t{arr_sites if sites else ''}\t{share}\n")
 
     ### check: the tally adds up to the number of gene trees
     if sum(1 for v in gene_votes if v[1] in arrangements) != len(gene_files):
