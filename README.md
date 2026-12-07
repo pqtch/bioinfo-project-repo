@@ -198,6 +198,42 @@ All four are close variants. Loci 55 and 58 keep the GTR rate matrix and change 
 
 In the concatenation tree (`concat.treefile`) the treeshrew groups with the orangutan, with UFBoot 58, below the 95 threshold. The clade of treeshrew, orangutan and mouse has UFBoot 100. So the concatenation puts the three focal taxa together with confidence, but does not resolve which two are closest. Steps 05 and 07 ask whether the gene trees and ASTRAL agree.
 
+### Step 05 — a species tree under the multispecies coalescent with ASTRAL
+
+**Script:** [`scripts/05_astral.sh`](scripts/05_astral.sh) · **Writes:** `results/05_astral/` · **Spec step:** 6
+
+**Tool.** ASTRAL-III estimates a species tree from a set of unrooted gene trees (Zhang et al. 2018). It breaks every gene tree into quartets (the unrooted tree of each set of four taxa) and finds the species tree that agrees with the most gene-tree quartets. Under the multispecies coalescent the most common arrangement of each quartet is the species tree's, so ASTRAL stays consistent when incomplete lineage sorting makes gene trees disagree. Each branch gets a local posterior probability (LPP), computed from how often the gene trees show its arrangement rather than the two alternatives (Sayyari and Mirarab 2016; see Bibliography).
+
+**Why this tool.** The spec names ASTRAL, and we used it in class (class 25). It needs only the gene trees from step 03, and its quartet counts speak to the research question: at the branch that joins two of the focal taxa it reports what share of the gene-tree quartets supports each of the three arrangements. Concatenation (step 04) pools the sites into one tree; ASTRAL lets each locus have its own history.
+
+**Options.**
+| Option | What it does | Our value |
+|---|---|---|
+| `-i` | the gene trees, one Newick tree per line | `results/05_astral/gene_trees.nwk`, the `.treefile`s of step 03 joined with `cat` |
+| `-o` | the output species tree | `astral.nwk` |
+| `-t` | what to write on each branch. By default the LPP (0–1); `-t 2` writes full annotations: `q1`, `q2`, `q3` (the share of quartets supporting the tree's arrangement and the two alternatives), `pp1`, `pp2`, `pp3` (their posterior probabilities) and `EN` (the effective number of gene trees) | default for `astral.nwk`, which step 06 plots; `-t 2` for `astral_annotated.nwk`, which shows the quartet support of the focal-taxa branch |
+| `-q` | scores a given tree against the gene trees instead of searching: its quartet score, with ASTRAL branch lengths and LPP on its branches | the concatenation tree of step 04, so both trees are measured against the same gene trees |
+| collapsing weak branches | gene-tree branches with low support (e.g. UFBoot < 10) can be collapsed into polytomies before ASTRAL, which reduces the effect of gene-tree error (Zhang et al. 2018); ASTRAL has no flag for it, it is done to the input trees | not used: the spec asks for the ML gene trees as they are |
+
+The script records the ASTRAL version from its log in `results/05_astral/versions.txt`.
+
+**Caveats.**
+- Ten gene trees are little evidence: each is a tenth of it, so LPP values will be modest and one wrong gene tree can move a weak branch.
+- ASTRAL takes the gene trees as correct and ignores their UFBoot support. A poorly supported gene tree (short treeshrew sequences, partial platypus and elephant; step 03) counts as much as a well-supported one. This gene tree estimation error is discussed in step 07.
+- Branch lengths are in coalescent units (short means much discordance among gene trees), not substitutions per site as in the concatenation tree. Terminal branches have no length, because one sequence per species says nothing about them.
+- The species tree is unrooted; ASTRAL writes it starting from an arbitrary taxon. Step 06 roots it on the outgroup.
+- The script stops unless the species tree has exactly the taxa of the gene trees, and unless each log gives a normalized quartet score (the share of all gene-tree quartets that the tree agrees with). It writes both trees' scores to `quartet_scores.tsv` and ASTRAL's warnings to `warnings.tsv`.
+
+**Command.**
+```bash
+cat results/03_gene_trees/*.treefile > "$OUT/gene_trees.nwk"
+astral -i "$OUT/gene_trees.nwk" -o "$OUT/astral.nwk" 2> "$OUT/astral.log"
+astral -i "$OUT/gene_trees.nwk" -o "$OUT/astral_annotated.nwk" -t 2 2> "$OUT/astral_annotated.log"
+astral -q results/04_concat/concat.treefile -i "$OUT/gene_trees.nwk" -o "$OUT/concat_scored.nwk" 2> "$OUT/concat_scored.log"
+```
+
+**Result.** *To be written after the run on erdos.*
+
 ## Challenges
 
 *To be written.*
@@ -211,8 +247,10 @@ In the concatenation tree (`concat.treefile`) the treeshrew groups with the oran
 - Katoh K, Standley DM. 2013. MAFFT multiple sequence alignment software version 7: improvements in performance and usability. *Molecular Biology and Evolution* 30(4): 772–780. https://doi.org/10.1093/molbev/mst010
 - Minh BQ, Schmidt HA, Chernomor O, Schrempf D, Woodhams MD, von Haeseler A, Lanfear R. 2020. IQ-TREE 2: new models and efficient methods for phylogenetic inference in the genomic era. *Molecular Biology and Evolution* 37(5): 1530–1534. https://doi.org/10.1093/molbev/msaa015
 - O'Leary NA, Cox E, Holmes JB, et al. 2024. Exploring and retrieving sequence and metadata for species across the tree of life with NCBI Datasets. *Scientific Data* 11: 732. https://doi.org/10.1038/s41597-024-03571-y
+- Sayyari E, Mirarab S. 2016. Fast coalescent-based computation of local branch support from quartet frequencies. *Molecular Biology and Evolution* 33(7): 1654–1668. https://doi.org/10.1093/molbev/msw079
 - Shah N, Nute MG, Warnow T, Pop M. 2019. Misunderstood parameter of NCBI BLAST impacts the correctness of bioinformatics workflows. *Bioinformatics* 35(9): 1613–1614. https://doi.org/10.1093/bioinformatics/bty833
 - Wong TKF, Ly-Trong N, Ren H, Baños H, Roger AJ, Susko E, Bielow C, De Maio N, Goldman N, Hahn MW, Huttley G, Lanfear R, Minh BQ. 2025. IQ-TREE 3: phylogenomic inference software using complex evolutionary models. Preprint, *EcoEvoRxiv*. https://doi.org/10.32942/X2P62N
+- Zhang C, Rabiee M, Sayyari E, Mirarab S. 2018. ASTRAL-III: polynomial time species tree reconstruction from partially resolved gene trees. *BMC Bioinformatics* 19(Suppl 6): 153. https://doi.org/10.1186/s12859-018-2129-y
 
 ## Use of AI tools
 
