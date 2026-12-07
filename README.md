@@ -140,7 +140,7 @@ We ran IQ-TREE 3.1.4; every option above works the same in IQ-TREE 2. The script
 - IQ-TREE tests whether each sequence's base composition fits the alignment's average (a chi-square test). The models assume one composition for the whole tree, and 0 to 5 sequences per locus fail this test; the script copies each log's per-sequence table (percent gaps, test result, p-value) into `results/03_gene_trees/sequence_checks.tsv`; the treeshrew fails in loci 54, 55, 56 and 60. Composition bias can pull together unrelated sequences that happen to have similar composition.
 - With short alignments IQ-TREE warns that the thread count is too high; this changes the speed, not the tree.
 - The gene trees are unrooted; they are rooted on the outgroup only for plotting (step 06).
-- The seed makes a run reproducible only with the same IQ-TREE version and the same number of threads, and with several threads not exactly. Our second run, with the same seed and 4 threads, gave the same topology and model for every locus. One UFBoot value changed by 1 in loci 53, 58 and 60, and one log-likelihood in the fourth decimal place.
+- The seed makes a run reproducible only with the same IQ-TREE version and the same number of threads, and with several threads not exactly. Our two re-runs, with the same seed and 4 threads, gave the same topology, model and log-likelihood (to two decimals) for every locus. Each time a few UFBoot values changed by 1 (loci 53, 58 and 60 in the first re-run; 53, 54 and 58 in the second).
 - The script takes each locus's best model from the `.iqtree` report and the log-likelihood of its ML tree from the `.log` into `results/03_gene_trees/best_models.tsv` and `log_likelihoods.tsv` (for the locus table), adds the log-likelihoods into `sum_logL.txt` (for step 04), and stops if any locus lacks either value or its per-sequence table.
 
 **Command.**
@@ -188,7 +188,7 @@ cp results/02_mafft/*_aligned.fasta "$OUT/alignments/"
 "$IQTREE" -p "$OUT/alignments" -m MFP -B 1000 -bnni -T "$THREADS" --seed "$SEED" --prefix "$OUT/concat" -redo > /dev/null
 ```
 
-**Result.** The concatenation tree has a log-likelihood of −239,906.29. The ten gene trees sum to −239,249.49, which is higher by 656.80 log-likelihood units (`results/04_concat/logL_comparison.tsv`). This is the expected sign and size: the two are close, and the sum is higher because each gene tree may fit its own locus. ModelFinder chose the same model as step 03 for six loci and a different one for four (`models_compared.tsv`):
+**Result.** The concatenation tree has a log-likelihood of −239,906.28. The ten gene trees sum to −239,249.49, which is higher by 656.79 log-likelihood units (`results/04_concat/logL_comparison.tsv`). A re-run with the same seed and threads gave the same topology and support values, and a log-likelihood 0.01 higher. This is the expected sign and size: the two are close, and the sum is higher because each gene tree may fit its own locus. ModelFinder chose the same model as step 03 for six loci and a different one for four (`models_compared.tsv`):
 - locus 55: GTR+F+I+G4 in step 03, GTR+F+I+R2 here
 - locus 58: GTR+F+I+R2 in step 03, GTR+F+R3 here
 - locus 59: GTR+I+G4 in step 03, SYM+I+G4 here
